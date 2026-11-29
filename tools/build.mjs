@@ -227,7 +227,8 @@ pages.push({
 <option data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.72">주민등록증·운전면허 3.5×4.5cm</option>
 <option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" selected>반명함(이력서·원서) 3×4cm</option>
 <option data-w="600" data-h="600" data-mw="51" data-mh="51" data-head="0.6">미국 비자 5×5cm</option>
-<option data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 3.3×4.8cm</option>
+<option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" data-kb="110" data-minkb="40">중국 비자 온라인 신청 354×472</option>
+<option data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 인화 3.3×4.8cm</option>
 <option data-w="531" data-h="531" data-mw="45" data-mh="45" data-head="0.7">일본 비자 4.5×4.5cm</option>
 <option value="custom">직접 입력 (픽셀)</option>
 </select>
@@ -251,7 +252,8 @@ ${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 밝은 벽 앞
 <tr><td>주민등록증·운전면허증</td><td>3.5×4.5cm</td><td>413×531</td></tr>
 <tr><td>반명함(이력서·원서·학생증)</td><td>3×4cm</td><td>354×472</td></tr>
 <tr><td>미국 비자</td><td>5×5cm(2×2인치)</td><td>600×600</td></tr>
-<tr><td>중국 비자</td><td>3.3×4.8cm</td><td>390×567</td></tr>
+<tr><td>중국 비자 온라인 신청</td><td>파일 규격</td><td>354×472, 40~120KB</td></tr>
+<tr><td>중국 비자 인화 사진</td><td>3.3×4.8cm</td><td>390×567</td></tr>
 <tr><td>일본 비자</td><td>4.5×4.5cm</td><td>531×531</td></tr>
 </table></div>
 <h2>찍는 법</h2>

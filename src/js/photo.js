@@ -21,6 +21,8 @@ function sizeStage() {
   stage.width = W * 2; stage.height = H * 2;           // 선명하게 2배로 그리고
   stage.style.aspectRatio = `${p.w} / ${p.h}`;
   $('#custom-box').hidden = sel.value !== 'custom';
+  const kb = sel.selectedOptions[0].dataset.kb; // 용량 상한이 정해진 규격(중국 비자 온라인 40~120KB → 110KB)은 칸을 채워 둔다
+  if (kb) $('#maxkb').value = kb;
   $('#spec').textContent = p.mm ? `${p.mm[0] / 10}×${p.mm[1] / 10}cm · ${p.w}×${p.h}px (300dpi)` : `${p.w}×${p.h}px`;
   if (src) fitCover();
   draw();
@@ -146,10 +148,28 @@ async function toJpeg(c) {
   return best;
 }
 
+/* 최소 용량이 정해진 규격(중국 비자 온라인 40KB 이상) — 화질을 최고로 올리고, 그래도 모자라면
+ * JPEG 주석 칸(FFFE)으로 채운다. 그림은 그대로이고 파일 크기만 커진다 */
+async function atLeast(c, b, minKB) {
+  const min = (minKB + 2) * 1024; // 경계값에서 걸리지 않게 2KB 여유
+  if (!minKB || b.size >= min) return b;
+  b = await canvasBlob(c, 'image/jpeg', 1);
+  if (b.size >= min) return b;
+  const buf = new Uint8Array(await b.arrayBuffer()), parts = [buf.subarray(0, 2)];
+  let need = min - buf.length + 16;
+  while (need > 0) {
+    const n = Math.min(65533, Math.max(1, need)), seg = new Uint8Array(n + 4);
+    seg[0] = 0xff; seg[1] = 0xfe; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(32, 4);
+    parts.push(seg); need -= n + 4;
+  }
+  parts.push(buf.subarray(2));
+  return new Blob(parts, { type: 'image/jpeg' });
+}
+
 $('#save').addEventListener('click', async () => {
   if (!src) return;
   try {
-    const p = preset(), b = await toJpeg(await render());
+    const p = preset(), c = await render(), b = await atLeast(c, await toJpeg(c), Number(sel.selectedOptions[0].dataset.minkb || 0));
     download(b, `${srcName}_${p.w}x${p.h}.jpg`);
     status(st, `${p.w}×${p.h}px, ${fmtBytes(b.size)} 사진 완료`, 'ok');
   } catch (e) { status(st, e.message, 'err'); }
