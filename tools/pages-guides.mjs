@@ -90,6 +90,242 @@ ${src([['광진구청 여권 사진 규격 안내', 'https://www.gwangjin.go.kr/
 ${src([['카카오 고객센터(PC 파일 전송)', 'https://cs.kakao.com/helps_html/1073181265?locale=ko'], ['카카오 고객센터(모바일 동영상)', 'https://cs.kakao.com/helps_html/1073182376?locale=en'], ['아이뉴스24(2026.8.30.)', 'https://inews24.com/view/1999617']])}`,
   },
   {
+    path: '/guide/us-visa-photo/',
+    title: '미국 비자 사진 규격 600×600, DS-160 사진 업로드 240KB 정리',
+    h1: '미국 비자(DS-160) 사진 규격',
+    desc: 'DS-160 사진은 정사각형 JPEG, 600×600~1200×1200px, 240KB 이하, sRGB 컬러입니다. 머리는 사진 높이의 50~69%를 차지해야 합니다.',
+    lead: '미국 국무부 비자 사진 안내(Digital Image Requirements, Photo Composition Template)에 적힌 기준입니다.',
+    body: `<h2>파일 규격</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>형식</td><td>JPEG(.jpg)</td></tr>
+<tr><td>픽셀</td><td>가로세로가 같은 정사각형. 최소 600×600, 최대 1200×1200</td></tr>
+<tr><td>용량</td><td>240KB 이하</td></tr>
+<tr><td>색</td><td>컬러(24비트), sRGB</td></tr>
+<tr><td>머리 크기</td><td>턱부터 머리 꼭대기(머리카락 포함)까지 사진 높이의 50~69%</td></tr>
+<tr><td>눈 높이</td><td>사진 아래쪽에서 잰 높이가 전체의 56~69%</td></tr>
+<tr><td>인화 사진을 스캔할 때</td><td>2×2인치(51×51mm) 사진을 300ppi로 스캔</td></tr>
+<tr><td>촬영 시점</td><td>6개월 이내</td></tr></table></div>
+<p>사진을 받아 줄지는 신청하는 미국 대사관·영사관이 정합니다. 국무부 안내는 외모를 바꾸는 디지털 보정을 허용하지 않으므로 피부 보정이나 배경 합성은 하지 않는 편이 안전합니다.</p>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>240KB를 넘어 거절되면 픽셀을 600 아래로 줄이지 말고 화질만 낮추세요. <a href="/photo/">증명사진 규격 맞추기</a>에서 「미국 비자 5×5cm」(600×600px)를 고르고 「용량 제한」에 230을 넣으면 픽셀은 그대로 두고 용량만 줄어듭니다.</li>
+<li>세로로 긴 한국식 증명사진 파일은 정사각형이 아니라서 걸립니다. 위 도구에서 머리 위와 어깨까지 여유를 두고 정사각형으로 다시 자르세요.</li>
+<li>메신저로 주고받은 사진이나 화면 캡처는 600px보다 작은 경우가 많습니다. 키우면 흐려지므로 원본 파일에서 다시 만드세요.</li>
+<li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a>, PNG는 <a href="/convert/">이미지 형식 바꾸기</a>로 JPEG로 바꾼 뒤 올리세요.</li>
+</ul>
+${src([['미국 국무부: Digital Image Requirements', 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html'], ['미국 국무부: Photo Composition Template', 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/photo-composition-template.html']])}`,
+  },
+  {
+    path: '/guide/china-visa-photo/',
+    title: '중국 비자 온라인 신청서 사진 규격, 354×472 40~120KB 정리',
+    h1: '중국 비자 온라인 신청서 사진 규격',
+    desc: '중국 비자 온라인 신청서 사진은 JPEG, 40~120KB, 354×472px, 흰 배경, 6개월 이내 촬영입니다. 영문·중문 안내가 달라 둘 다 맞는 크기를 적었습니다.',
+    lead: '중국비자신청서비스센터(visaforchina.cn)의 영문 FAQ와 중문 사진 규격 공지(2026년 8월)에서 확인한 기준입니다.',
+    body: `<h2>규격</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>형식</td><td>JPEG만</td></tr>
+<tr><td>용량</td><td>40KB 이상 120KB 이하</td></tr>
+<tr><td>픽셀 (영문 FAQ)</td><td>354×472를 넘으면 안 됨</td></tr>
+<tr><td>픽셀 (중문 공지)</td><td>354×472보다 작으면 안 됨</td></tr>
+<tr><td>둘 다 맞는 값</td><td><b>354×472px</b></td></tr>
+<tr><td>배경</td><td>흰색 또는 흰색에 가까운 색</td></tr>
+<tr><td>촬영 시점</td><td>6개월 이내</td></tr></table></div>
+<p>용량에 아래쪽 한도(40KB)가 있는 점이 다른 곳과 다릅니다. 너무 세게 압축한 파일도 거절됩니다.</p>
+<h2>파일첩에서 만드는 법</h2>
+<p><a href="/photo/">증명사진 규격 맞추기</a>의 「중국 비자 3.3×4.8cm」 항목은 390×567px로 저장되어 온라인 신청서 기준과 맞지 않습니다. 「직접 입력 (픽셀)」을 고르고 354×472를 넣은 뒤 「용량 제한」에 110을 넣으세요.</p>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>120KB를 넘으면 위처럼 「용량 제한」을 110으로 두고 다시 저장하세요.</li>
+<li>40KB보다 작다고 거절되면 다른 앱에서 여러 번 압축한 파일일 가능성이 큽니다. 원본 사진에서 다시 만들고 용량 제한은 비워 두세요.</li>
+<li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a>, PNG는 <a href="/convert/">이미지 형식 바꾸기</a>로 바꾸세요.</li>
+<li>세 번 넘게 실패하면, 중문 공지는 규격에 맞는 흰 배경 사진을 가지고 센터에 와서 제출하라고 안내합니다.</li>
+<li>신청서에 다른 사람 사진이 들어가면 센터가 접수를 거절하고 신청서를 새로 쓰게 합니다. 가족 신청서를 한꺼번에 쓸 때 사진이 바뀌지 않았는지 보세요.</li>
+</ul>
+${src([['중국비자신청서비스센터 FAQ(영문)', 'https://www.visaforchina.cn/MAN4_EN/qianzhengyewu/jichuzhishi/changjianwenti/552365353674608655.html'], ['중국비자신청서비스센터 사진 규격 공지(중문)', 'https://visaforchina.cn/MES4_ZH/tongzhigonggao/551660259878506522.html']])}`,
+  },
+  {
+    path: '/guide/topik-photo/',
+    title: 'TOPIK 접수 사진 규격, 200KB 이하 jpg 3.5×4.5cm 정리',
+    h1: 'TOPIK(한국어능력시험) 접수 사진 규격',
+    desc: 'TOPIK 접수 사진은 가로 3.5cm×세로 4.5cm, 200KB 이하 jpg·jpeg, 흰 바탕, 6개월 이내 촬영입니다. 해외 접수 공지에는 354×472px도 적혀 있습니다.',
+    lead: '국민콜110에 실린 TOPIK 누리집 안내, 주미국 대한민국 대사관의 제102회 TOPIK 공지, 법무부 외국인등록용 사진 규격에서 확인한 기준입니다.',
+    body: `<h2>규격</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>적용 기준</td><td>법무부 외국인등록용 사진 규격을 따름</td></tr>
+<tr><td>크기</td><td>가로 3.5cm × 세로 4.5cm</td></tr>
+<tr><td>용량</td><td>200KB 이내</td></tr>
+<tr><td>형식</td><td>jpg, jpeg만 (해외 공지: PNG·GIF 불가)</td></tr>
+<tr><td>픽셀 (해외 공지)</td><td>354×472px</td></tr>
+<tr><td>얼굴 길이</td><td>정수리부터 턱까지 2.5~3.5cm (외국인등록용 기준)</td></tr>
+<tr><td>배경·촬영</td><td>흰색 바탕, 정면, 6개월 이내</td></tr></table></div>
+<p>등록한 사진은 수험표와 성적증명서에 들어갑니다. 시험 당일 얼굴이 사진과 다르다고 판단되면 응시 불가나 성적 무효가 될 수 있습니다. 외국인등록용 기준에 따라 모자, 색안경, 컬러렌즈, 귀를 가린 머리, 보정 프로그램으로 바꾼 사진도 쓰지 않습니다.</p>
+<h2>크기 고르기</h2>
+<p>3.5×4.5cm와 354×472px은 가로세로 비율이 조금 다릅니다(354×472는 3:4). 국내 접수 화면에 cm 기준만 있으면 <a href="/photo/">증명사진 규격 맞추기</a>의 「여권 3.5×4.5cm」를, 해외 접수처가 354×472px을 요구하면 「직접 입력 (픽셀)」에 354×472를 넣으세요. 어느 쪽이든 「용량 제한」에 190을 넣으면 200KB 아래로 저장됩니다.</p>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>휴대폰 원본은 대부분 200KB를 넘습니다. 위 도구의 「용량 제한」을 쓰거나 <a href="/compress/">용량 줄이기</a>에서 「200KB」를 고르세요.</li>
+<li>PNG나 GIF는 <a href="/convert/">이미지 형식 바꾸기</a>로, 아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
+<li>배경이 흰색이 아니면 다시 찍는 것이 확실합니다. 외국인등록용 기준은 보정 프로그램으로 바꾼 사진을 받지 않습니다.</li>
+</ul>
+${src([['국민콜110: TOPIK 사진 규격', 'https://110.go.kr/data/counselView.do?num=A01_660243'], ['주미국 대한민국 대사관: 제102회 TOPIK 공지', 'https://overseas.mofa.go.kr/us-en/brd/m_4513/view.do?seq=761575'], ['출입국·외국인정책본부 외국인등록용 사진 규격', 'https://www.immigration.go.kr/sites/immigration/file/photo-size.html']])}`,
+  },
+  {
+    path: '/guide/toeic-photo/',
+    title: '토익 접수 사진 규격, jpg 6MB 이하 3×4cm 정리',
+    h1: '토익(TOEIC) 접수 사진 규격',
+    desc: '토익 인터넷 접수 사진은 jpg(jpeg)만, 6MB 이하, 3×4cm, 정수리부터 턱까지 3.2~3.6cm, 흰 바탕, 6개월 이내 촬영입니다. 접수 뒤 사진 바꾸는 방법도 적었습니다.',
+    lead: 'YBM 한국TOEIC위원회 고객센터 FAQ에 적힌 기준입니다. 토익스피킹·라이팅 접수 FAQ에도 같은 기준이 있습니다.',
+    body: `<h2>규격</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>형식</td><td>jpg(jpeg)만</td></tr>
+<tr><td>용량</td><td>6MB 이하</td></tr>
+<tr><td>크기</td><td>3×4cm</td></tr>
+<tr><td>머리 길이</td><td>정수리부터 턱까지 3.2~3.6cm</td></tr>
+<tr><td>구도</td><td>상반신 정면, 모자 없이, 두 귀가 보이고 어깨까지만</td></tr>
+<tr><td>배경</td><td>흰색</td></tr>
+<tr><td>촬영 시점</td><td>6개월 이내, 컬러</td></tr></table></div>
+<p>올린 사진이 그대로 성적표에 들어갑니다. 본인이 아닌 사진, 선글라스·목도리·모자로 얼굴을 많이 가린 사진, 두 명 이상 나온 사진을 올리면 시험 당일 응시하지 못할 수 있습니다.</p>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>BMP나 PNG 파일의 이름만 .jpg로 바꾸면 오류가 납니다. FAQ에도 같은 사례가 있습니다. <a href="/convert/">이미지 형식 바꾸기</a>로 실제 JPG로 다시 저장하세요.</li>
+<li>3×4cm로 맞추려면 <a href="/photo/">증명사진 규격 맞추기</a>에서 「반명함(이력서·원서) 3×4cm」(354×472px)를 고르세요.</li>
+<li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
+<li>휴대폰 원본이 6MB를 넘으면 <a href="/compress/">용량 줄이기</a>에서 「1MB」로 줄이세요.</li>
+</ul>
+<h2>접수기간이 지난 뒤 사진 바꾸기</h2>
+<p>지난 회차나 접수기간이 끝난 시험의 사진은 image@ybm.co.kr로 메일을 보내 바꿉니다. 제목은 「사진변경 신청(이름)」, 첨부는 신분증 앞면 스캔 파일과 새 사진(JPG 또는 JPEG), 사진 파일 이름은 「생년월일+이름.jpg」(예: 900405홍길동.jpg)입니다. 본문에 이름, 생년월일, 연락처, 응시일자와 시험 과목을 적습니다. 처리에 주말을 빼고 3~4일 걸립니다.</p>
+<ul>
+<li>신분증 사진의 주민등록번호 뒷자리는 가리거나 지워서 보내야 합니다. <a href="/redact/">개인정보 가리기</a>로 칠하세요.</li>
+<li>휴대폰으로 찍은 신분증이 비뚤면 <a href="/scan/">서류 사진을 스캔처럼</a>으로 반듯하게 편 뒤 가리세요.</li>
+</ul>
+${src([['YBM 한국TOEIC위원회 고객센터 FAQ(어학시험 사진)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=28'], ['YBM 고객센터 FAQ(TOEIC 사진 변경)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=22']])}`,
+  },
+  {
+    path: '/guide/qnet-photo/',
+    title: '큐넷 원서접수 사진 규격, jpg 200KB 이하 픽셀 기준 정리',
+    h1: '큐넷(Q-Net) 원서 사진 규격',
+    desc: '큐넷 원서 사진은 jpg·jpeg, 200KB 이하입니다. 안내마다 최소 크기가 150×200px, 300×400px로 달라 300×400px 이상으로 맞추면 둘 다 충족합니다.',
+    lead: '큐넷 길라잡이, 사이트 이용방법(2025년 12월), 공인중개사 FAQ(2024년 11월)에 적힌 기준입니다. 숫자가 서로 달라 모두 맞는 값을 함께 적었습니다.',
+    body: `<h2>안내별 기준</h2>
+<div class="tbl"><table><tr><th>안내</th><th>기준</th></tr>
+<tr><td>큐넷 길라잡이(사진등록)</td><td>jpg·jpeg, 200KB 이하, 증명사진 2.5×3.5cm 또는 반명함 3×4cm</td></tr>
+<tr><td>사이트 이용방법</td><td>jpeg·jpg, 300×400px 이상</td></tr>
+<tr><td>공인중개사 FAQ</td><td>jpg·jpeg, 200KB 이하, 150×200px 이상, 300DPI 권장, 여권용 3.5×4.5cm 권장, 6개월 이내 촬영</td></tr>
+<tr><td>모두 맞는 값</td><td><b>jpg, 200KB 이하, 300×400px 이상</b></td></tr></table></div>
+<p><a href="/photo/">증명사진 규격 맞추기</a>에서 「반명함(이력서·원서) 3×4cm」(354×472px)를 고르고 「용량 제한」에 190을 넣으면 위 기준을 모두 맞춥니다. 공인중개사 시험은 여권용 사진이 아니면 시·도에 따라 자격증 무방문 택배 발급을 쓰지 못할 수 있다고 안내하므로, 이때는 「여권 3.5×4.5cm」(413×531px)를 고르세요.</p>
+<h2>등록이 안 되는 사진</h2>
+<ul>
+<li>흑백 사진, 셀카, 옆모습, 모자를 쓴 사진, 배경이 보이는 사진</li>
+<li>주민등록증 사진을 잘라 쓴 것처럼 홀로그램이 들어간 사진</li>
+<li>휴대폰으로 찍은 사진은 원본 크기 그대로가 아니라 픽셀을 맞춘 뒤 JPG로 저장해서 올리라고 안내합니다.</li>
+</ul>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>200KB를 넘으면 위 도구의 「용량 제한」을 쓰거나 <a href="/compress/">용량 줄이기</a>에서 「200KB」를 고르세요.</li>
+<li>스캔한 사진에 흰 여백이 붙어 있으면 <a href="/crop/">사진 자르기</a>로 얼굴 사진 부분만 남기세요.</li>
+<li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a>, PNG는 <a href="/convert/">이미지 형식 바꾸기</a>로 바꾸세요.</li>
+</ul>
+<h2>과정평가형 자격은 기준이 다릅니다</h2>
+<p>과정평가형자격·일학습병행 포털(CQ-Net)은 jpg, 200KB 이하에 픽셀이 90×120 이상 150×200 이하입니다. 큐넷용으로 만든 354×472px 사진은 이 상한을 넘으므로 「직접 입력 (픽셀)」에 150×200을 넣어 따로 만드세요.</p>
+${src([['큐넷 길라잡이: 사진등록', 'https://www.q-net.or.kr/qnet/html/guideQnet/guide_02.html'], ['큐넷 사이트 이용방법', 'https://q-net.or.kr/cst002.do?artlSeq=1000033&gId=&gSite=Q&id=cst00202'], ['큐넷 공인중개사 FAQ', 'https://q-net.or.kr/cst002.do?artlSeq=1000800&gId=08&gSite=L&id=cst00202'], ['CQ-Net 홈페이지 길라잡이', 'https://c.q-net.or.kr/support/homepageGidPopup.do']])}`,
+  },
+  {
+    path: '/guide/gosi-photo/',
+    title: '공무원 시험 원서 사진 규격, 국가직 350KB·지방직 100DPI 정리',
+    h1: '공무원 시험 원서 사진 규격',
+    desc: '국가직 원서 사진은 JPG·PNG, 3.5×4.5cm(137×177px) 기준, 350KB 미만입니다. 지방직은 100DPI 이상 3.5×4.5cm, 3개월 이내 촬영입니다.',
+    lead: '국가공무원 채용시스템의 응시원서 제출 안내와 지방자치단체 인터넷원서접수센터의 사진등록 예시·FAQ에서 확인한 기준입니다. 국가직과 지방직은 접수 사이트와 기준이 다릅니다.',
+    body: `<h2>국가직 (국가공무원 채용시스템)</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>형식</td><td>JPG, PNG</td></tr>
+<tr><td>크기</td><td>3.5×4.5cm, 137×177px 기준</td></tr>
+<tr><td>용량</td><td>350KB 미만 (중증장애인 선발시험은 예외)</td></tr></table></div>
+<p>국가직 원서는 국가공무원 채용시스템(gongmuwon.gosi.kr)에서 받습니다. 촬영 시점 등 나머지 조건은 시험 공고문을 확인하세요.</p>
+<h2>지방직 (지방자치단체 인터넷원서접수센터)</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>크기</td><td>3.5×4.5cm. 증명사진·반명함판 모두 가능</td></tr>
+<tr><td>해상도</td><td>100DPI 이상 (이 크기에서 약 138×177px 이상, 계산값)</td></tr>
+<tr><td>촬영 시점</td><td>원서 접수 전 3개월 이내, 모자 없이 상반신</td></tr>
+<tr><td>얼굴</td><td>정면, 화면 전체의 1/3 이상</td></tr>
+<tr><td>형식·용량</td><td>공식 안내 확인. 파일이 너무 크거나 작아 알아보기 어려우면 무효 처리될 수 있음</td></tr></table></div>
+<p>사진 등록 화면의 「자동크기」 버튼으로 여백을 빼고 사진 부분만 보이게 맞춰야 합니다. 여백까지 함께 스캔된 사진, 규격보다 작은 사진, 100DPI 미만 사진, 배경이 있는 사진은 다시 등록해야 합니다.</p>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>국가직에서 350KB를 넘으면 <a href="/photo/">증명사진 규격 맞추기</a>에서 「직접 입력 (픽셀)」에 137×177을 넣거나, 「여권 3.5×4.5cm」를 고르고 「용량 제한」에 300을 넣으세요.</li>
+<li>지방직은 해상도가 모자라 반려되는 경우가 많습니다. 「여권 3.5×4.5cm」(413×531px)로 저장하면 300DPI에 해당해 100DPI 기준을 넉넉히 넘습니다.</li>
+<li>스캔한 사진에 흰 여백이 붙어 있으면 <a href="/crop/">사진 자르기</a>로 사진 부분만 남기세요.</li>
+<li>지방직은 형식이 따로 적혀 있지 않으므로 PNG·HEIC는 <a href="/convert/">이미지 형식 바꾸기</a>·<a href="/heic/">HEIC를 JPG로</a>로 JPG로 바꿔 두면 안전합니다.</li>
+</ul>
+<h2>사진 고치는 기간 (지방직)</h2>
+<p>결제 전에는 마이페이지의 「접수중인 원서」, 결제 후에는 「접수완료 원서」에서 고칩니다. 결제 후 수정 기간은 시·도마다 다르고, 원서접수 기간이 끝나면 사진을 고칠 수 없습니다. 등록 뒤 마이페이지에서 사진이 제대로 보이는지 확인하세요.</p>
+${src([['국가공무원 채용시스템: 응시원서 제출', 'https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do'], ['지방자치단체 인터넷원서접수센터: 사진등록 예시', 'https://local.gosi.go.kr/klid/regs/photoExample.do'], ['지방자치단체 인터넷원서접수센터: FAQ', 'https://local.gosi.go.kr/klid/qa/faq.do']])}`,
+  },
+  {
+    path: '/guide/driver-license-photo/',
+    title: '운전면허 사진 규격, 온라인 갱신 사진 500KB·413×531 정리',
+    h1: '운전면허 온라인 신청 사진 규격',
+    desc: '운전면허 온라인 신청 사진은 500KB 이하 JPG, 413×531px 권장(가로 395~431, 세로 507~550px만 업로드), 3.5×4.5cm, 6개월 이내 흰 배경입니다.',
+    lead: '안전운전 통합민원(도로교통공단) 정기적성검사·갱신 안내의 「허용되는 사진 규격」에서 확인한 기준입니다.',
+    body: `<h2>파일 규격</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>형식</td><td>JPG</td></tr>
+<tr><td>용량</td><td>500KB 이하</td></tr>
+<tr><td>픽셀</td><td>413×531 권장. 가로 395~431px, 세로 507~550px 안에서만 업로드됨</td></tr>
+<tr><td>해상도</td><td>300dpi 권장</td></tr>
+<tr><td>크기</td><td>3.5×4.5cm</td></tr>
+<tr><td>머리 길이</td><td>정수리(머리카락 제외)부터 턱까지 3.2~3.6cm</td></tr>
+<tr><td>배경</td><td>균일한 흰색, 잉크 자국과 테두리 없이</td></tr>
+<tr><td>촬영 시점</td><td>신청일로부터 6개월 이내, 컬러</td></tr></table></div>
+<p>2016년 공단 공지에 있던 350×450px은 지금 업로드 범위(가로 395~431px)에 들지 않습니다. 예전 기준으로 만든 파일은 다시 만들어야 합니다. 2026년 6월 30일부터는 재발급 때 사진 변경도 온라인으로 신청할 수 있습니다(수령은 방문).</p>
+<h2>받지 않는 사진</h2>
+<ul>
+<li>인화한 사진을 휴대전화로 다시 찍은 사진, 여권 등 다른 신분증의 사진을 스캔한 사진</li>
+<li>생성형 AI나 사진 편집 프로그램으로 만들거나 합성·변형한 사진, 본인 확인이 어려울 만큼 보정한 사진</li>
+<li>치아가 보이는 표정, 색안경·컬러렌즈로 눈을 가린 사진, 기울어진 얼굴</li>
+</ul>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>픽셀 범위를 벗어났다고 나오면 <a href="/photo/">증명사진 규격 맞추기</a>에서 「주민등록증·운전면허 3.5×4.5cm」를 고르세요. 413×531px로 저장되어 범위 안에 듭니다. 「배경 바꾸기 (AI)」는 합성 사진으로 볼 수 있으니 쓰지 마세요.</li>
+<li>사진관에서 받은 고해상도 파일은 픽셀이 범위를 넘습니다. 위 도구로 다시 저장하거나 <a href="/resize/">사진 크기 바꾸기</a>에서 413×531을 넣으세요.</li>
+<li>500KB를 넘으면 위 도구의 「용량 제한」에 480을 넣으세요.</li>
+<li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
+</ul>
+${src([['안전운전 통합민원: 정기적성검사·면허갱신(허용되는 사진 규격)', 'https://www.safedriving.or.kr/guide/larGuide011.do?menuCode=MN-PO-1211'], ['도로교통공단 공지(2016.1.)', 'https://www.koroad.or.kr/main/board/1/787/board_view.do?cp=31&listType=list&bdOpenYn=Y&bdNoticeYn=N'], ['정책브리핑(재발급 사진 변경)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148968168']])}`,
+  },
+  {
+    path: '/guide/e-court-file/',
+    title: '전자소송 첨부파일 용량 20MB, 제출 가능한 파일 형식 정리',
+    h1: '전자소송 제출 파일 용량·형식',
+    desc: '전자소송은 1파일 20MB 이하(동영상 등 멀티미디어 100MB), 전자문서 1건 첨부 합계 100MB 이하입니다. 문서는 PDF·HWP·DOCX·JPG 등 14종만 받습니다.',
+    lead: '대법원 재판예규 「민사소송 등에서의 전자문서 이용 등에 관한 업무처리지침」(재일 2012-1) 제3조, 2025년 11월 24일 시행본에서 확인한 기준입니다.',
+    body: `<h2>용량</h2>
+<div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
+<tr><td>파일 하나</td><td>20MB 이하. 넘으면 20MB 이하 파일로 나눠서 제출</td></tr>
+<tr><td>멀티미디어 파일 하나</td><td>100MB까지</td></tr>
+<tr><td>전자문서 1건에 붙이는 파일 합계</td><td>100MB 이하</td></tr>
+<tr><td>민사집행사건 감정평가서</td><td>파일 하나 50MB까지</td></tr></table></div>
+<h2>파일 형식</h2>
+<div class="tbl"><table><tr><th>구분</th><th>형식</th></tr>
+<tr><td>문서</td><td>PDF, HWP, DOC, DOCX, XLS, XLSX, TXT, BMP, JPG, JPEG, GIF, TIF, TIFF, PNG (XLS·XLSX는 첨부파일로만)</td></tr>
+<tr><td>멀티미디어</td><td>AVI, WMV, MPG, MPEG, MP4, ASF, MOV, WMA, MP3, PPT, PPTX, M4A</td></tr></table></div>
+<p>ZIP, HEIC, HWPX는 목록에 없습니다. 압축 파일로 묶어 내거나 아이폰 사진을 그대로 내면 안 됩니다.</p>
+<h2>문서 모양</h2>
+<ul>
+<li>HWP는 글자 12포인트, 줄간격 200% 이상. DOC는 12포인트, 1.5줄 이상. 다른 형식도 이 기준을 따릅니다.</li>
+<li>용지는 A4(210×297mm), 여백은 위 45mm, 왼쪽·오른쪽 20mm, 아래 30mm입니다(쪽 번호 제외).</li>
+</ul>
+<h2>안 올라갈 때</h2>
+<ul>
+<li>스캔한 증거 PDF가 20MB를 넘으면 <a href="/pdf-split/">PDF 나누기</a>에서 「15MB」로 나누거나 <a href="/compress/">용량 줄이기</a>로 줄이세요. 경계값에 걸리지 않게 20MB보다 조금 작게 맞추는 편이 안전합니다.</li>
+<li>휴대폰으로 찍은 계약서·영수증은 <a href="/scan/">서류 사진을 스캔처럼</a>으로 반듯하게 편 뒤 PDF로 저장하세요. 카카오톡 대화 캡처 여러 장은 <a href="/img2pdf/">사진 여러 장을 PDF 하나로</a>로 한 파일로 만들면 증거 번호를 붙이기 쉽습니다.</li>
+<li>B5·레터 크기가 섞인 PDF는 <a href="/pdf-a4/">PDF 쪽 크기 A4로</a>로 쪽 크기를 A4로 통일하세요.</li>
+<li>HWPX 문서는 <a href="/hwp-pdf/">HWP를 PDF로</a>으로 PDF로 바꾸세요. 아이폰 사진은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
+<li>녹음 파일(M4A·MP3)은 그대로 낼 수 있습니다. 동영상이 100MB를 넘으면 <a href="/video/">동영상 용량 줄이기</a>로 줄이세요.</li>
+<li>비밀번호가 걸린 PDF는 <a href="/pdf-lock/">PDF 비밀번호 풀기</a>로 푼 뒤 올리세요.</li>
+</ul>
+${src([['국가법령정보센터: 민사소송 등에서의 전자문서 이용 등에 관한 업무처리지침(재일 2012-1)', 'https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%EB%AF%BC%EC%82%AC%EC%86%8C%EC%86%A1%20%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%20%EC%A0%84%EC%9E%90%EB%AC%B8%EC%84%9C%20%EC%9D%B4%EC%9A%A9%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EC%97%85%EB%AC%B4%EC%B2%98%EB%A6%AC%EC%A7%80%EC%B9%A8(%EC%9E%AC%EC%9D%BC%202012-1)'], ['대법원 행정예고 2022-357(용량 상향)', 'https://scourt.go.kr/portal/legislation/LegislationView.work?gubun=2&searchOption=&searchWord=&seqnum=164']])}`,
+  },
+  {
     path: '/guide/upload-fail/',
     title: '첨부파일이 안 올라갈 때, 확인할 것 5가지',
     h1: '첨부파일이 안 올라갈 때',
@@ -113,8 +349,8 @@ ${src([['카카오 고객센터(PC 파일 전송)', 'https://cs.kakao.com/helps_
 /* 안내 모음 페이지 */
 export const GUIDE_INDEX = {
   path: '/guide/',
-  title: '제출처별 파일 규격 안내 (사람인, 잡코리아, 여권, 카카오톡)',
+  title: '제출처별 파일 규격 안내 (이력서, 여권·비자, 시험 원서, 운전면허, 전자소송)',
   h1: '제출처별 규격',
-  desc: '사람인·잡코리아 이력서 사진, 여권 사진, 카카오톡 파일 용량처럼 자주 막히는 곳의 공식 기준과 맞추는 방법을 모았습니다.',
+  desc: '이력서 사진, 여권·미국·중국 비자 사진, 토익·TOPIK·큐넷·공무원 원서 사진, 운전면허 사진, 전자소송 첨부 용량처럼 자주 막히는 곳의 공식 기준과 맞추는 방법을 모았습니다.',
   lead: '공식 안내에서 확인한 숫자만 적고, 페이지마다 확인한 날과 출처를 남겼습니다.',
 };
