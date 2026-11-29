@@ -32,7 +32,7 @@ const SITE = {
   tagline: '제출 전, 파일첩',
   ga: '', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
   bing: '170CF3A1C37FEB9608FC69B176949846', // 빙 웹마스터 msvalidate.01 확인값
-  naver: '', // 네이버 서치어드바이저 'HTML 태그' 확인값(content="…" 안의 값). 비워 두면 넣지 않는다
+  naver: '46d51c0721dab0256521ec76ef648f2ff8e68cd3', // 네이버 서치어드바이저 'HTML 태그' 확인값(content="…" 안의 값). 비워 두면 넣지 않는다
 };
 const HOST = new URL(SITE.origin).hostname;
 const EMAIL = `help@${HOST}`;
@@ -452,7 +452,7 @@ for (const p of pages) {
 const urls = pages.filter((p) => !p.noIndex && !p.robots).map((p) => p.path);
 const allUrls = pages.filter((p) => !p.noIndex).map((p) => p.path);
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n\n#DaumWebMasterTool:7bb19cba2f96747b0db1ea0ee32b9acaea1cb71b717b61ecbf1e1a472847025f:XWSu46agU1ZL7AzpmFyrow==\n`);
 if (new URL(SITE.origin).hostname) fs.writeFileSync(path.join(DIST, 'CNAME'), new URL(SITE.origin).hostname + '\n');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
