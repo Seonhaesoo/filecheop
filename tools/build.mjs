@@ -31,6 +31,7 @@ const SITE = {
   subId: 'filecheop',
   tagline: '제출 전, 파일첩',
   ga: '', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
+  bing: '170CF3A1C37FEB9608FC69B176949846', // 빙 웹마스터 msvalidate.01 확인값
   naver: '', // 네이버 서치어드바이저 'HTML 태그' 확인값(content="…" 안의 값). 비워 두면 넣지 않는다
 };
 const HOST = new URL(SITE.origin).hostname;
@@ -103,7 +104,8 @@ function shell(o) {
 <meta property="og:image" content="${SITE.origin}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">${SITE.naver ? `
+<meta name="twitter:card" content="summary_large_image">${SITE.bing ? `
+<meta name="msvalidate.01" content="${SITE.bing}">` : ''}${SITE.naver ? `
 <meta name="naver-site-verification" content="${SITE.naver}">` : ''}${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
