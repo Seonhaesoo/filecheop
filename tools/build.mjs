@@ -66,7 +66,7 @@ ${toolList(others.slice(0, 6))}
 };
 
 const NOTE = '<p class="note">파일은 이 기기 밖으로 나가지 않습니다. <a href="/about/#check">직접 확인하는 법</a></p>';
-const BANNER = `<aside class="cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){if(!window.PartnersCoupang)return;var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"${SITE.subId}","template":"carousel","width":String(w),"height":"140"});})();</script></div><p class="cp-note">이 영역은 쿠팡 파트너스 활동의 일환이며, 이에 따라 파일첩이 일정액의 수수료를 받습니다.</p></aside>`;
+const BANNER = `<aside class="cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){if(!window.PartnersCoupang)return;var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"${SITE.subId}","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 영역은 쿠팡 파트너스 활동의 일환이며, 이에 따라 파일첩이 일정액의 수수료를 받습니다.</p></aside>`;
 
 /* 문답 — 늘 펼친 줄 목록. 구조화 데이터(FAQPage)는 질문이 셋 이상일 때만 넣는다 */
 function faqBlock(faq) {
@@ -119,7 +119,7 @@ ${cat ? `<p class="crumb"><a class="btab" href="${cat.path}">${cat.h1}</a><a cla
 ${o.lead ? `<p class="lead">${o.lead}</p>` : ''}</div>${o.bandExtra || ''}</div>
 </div></div>
 <main class="wrap">
-${o.tool ? `<div class="tool">${o.tool.replace(/class="status"/g, 'class="status" aria-live="polite"')}</div>${NOTE}` : ''}
+${o.tool ? `<div class="tool">${o.tool.replace(/class="status"/g, 'class="status" aria-live="polite"')}</div>${NOTE}${o.noBanner ? '' : BANNER}` : ''}
 ${o.body ? `<article class="doc${cat ? '' : ' wide'}">${o.body}${f.html}</article>` : f.html}
 ${relatedHtml(o.path)}
 ${o.noBanner ? '' : BANNER}
@@ -131,7 +131,8 @@ ${o.noBanner ? '' : BANNER}
 <p class="foot-d">최근 고침 ${TODAY} · © ${TODAY.slice(0, 4)} ${SITE.name}</p>
 </div></footer>
 ${o.script ? `<script type="module" src="/js/${o.script}?v=${TODAY}"></script>` : ''}
-<script type="module" src="/js/site.js?v=${TODAY}"></script>
+<script type="module" src="/js/site.js?v=${TODAY}"></script>${o.noBanner ? '' : `
+<script src="/js/cp-stick.js?v=${TODAY}" data-sub="${SITE.subId}" defer></script>`}
 </body>
 </html>
 `;

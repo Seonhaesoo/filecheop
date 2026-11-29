@@ -85,8 +85,12 @@ h1{font-size:32px;line-height:1.2;font-weight:900;letter-spacing:-.05em;margin:0
 main.wrap{padding-bottom:8px}
 
 /* 쿠팡 배너 */
-.cp-dyn{margin:56px 0 0;padding-top:14px;border-top:2px solid var(--navy)}
-.cp-h{font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
+.cp-dyn{margin:40px 0 0;padding:14px 14px 12px;background:#fffaf0;border:1px solid #ecd9a6;border-radius:12px}
+.tool+.note+.cp-dyn,.tool+.cp-dyn{margin-top:24px}
+.cp-h{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;color:var(--ink,#111);margin:0 0 10px}
+.cp-h::before{content:'광고';font-size:11px;font-weight:700;color:#8a6d1f;border:1px solid #e3c77a;border-radius:4px;padding:0 5px;line-height:1.5}
+.cp-dyn-slot{min-height:200px}
+.cp-dyn-slot iframe{display:block;max-width:100%}
 .cp-note{font-size:12px;color:var(--faint);margin:8px 0 0}
 
 /* 바닥글 — 남색 띠 */
