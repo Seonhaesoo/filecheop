@@ -31,6 +31,7 @@ const SITE = {
   subId: 'filecheop',
   tagline: '제출 전, 파일첩',
   ga: '', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
+  naver: '', // 네이버 서치어드바이저 'HTML 태그' 확인값(content="…" 안의 값). 비워 두면 넣지 않는다
 };
 const HOST = new URL(SITE.origin).hostname;
 const EMAIL = `help@${HOST}`;
@@ -102,7 +103,8 @@ function shell(o) {
 <meta property="og:image" content="${SITE.origin}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
+<meta name="twitter:card" content="summary_large_image">${SITE.naver ? `
+<meta name="naver-site-verification" content="${SITE.naver}">` : ''}${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
