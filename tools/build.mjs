@@ -1,0 +1,467 @@
+/* 파일 도구 사이트 빌드 — src/ 를 dist/ 로 복사하고 페이지 HTML·사이트맵을 만든다.
+ * 이름·주소는 SITE 한 곳만 바꾸면 된다(도메인 정해지면) */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import morePages from './pages-more.mjs';
+import morePages2 from './pages-more2.mjs';
+import morePages3 from './pages-more3.mjs';
+import morePages4 from './pages-more4.mjs';
+import morePages5 from './pages-more5.mjs';
+import morePages6 from './pages-more6.mjs';
+import morePages7 from './pages-more7.mjs';
+import morePages8 from './pages-more8.mjs';
+import morePages9 from './pages-more9.mjs';
+import morePages10 from './pages-more10.mjs';
+import morePages11 from './pages-more11.mjs';
+import morePages12 from './pages-more12.mjs';
+import morePages13 from './pages-more13.mjs';
+import morePages14 from './pages-more14.mjs';
+import morePages15 from './pages-more15.mjs';
+import morePages16 from './pages-more16.mjs';
+import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
+import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = path.join(ROOT, 'src'), DIST = path.join(ROOT, 'dist');
+const SITE = {
+  name: '파일첩',
+  origin: 'https://filecheop.com',
+  desc: 'PDF 합치기·나누기·용량 줄이기, 증명사진 규격, 신분증 사본 워터마크, 개인정보 가리기, 전자 도장, HEIC 변환. 설치와 가입 없이 브라우저에서 처리하고 파일은 기기 밖으로 나가지 않습니다.',
+  subId: 'filecheop',
+  tagline: '제출 전, 파일첩',
+  ga: '', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
+};
+const HOST = new URL(SITE.origin).hostname;
+const EMAIL = `help@${HOST}`;
+const TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* 도구 목록·묶음은 catalog.mjs 에 있다. 여기서는 그것으로 목록 HTML 을 만든다 */
+const CAT_OF = Object.fromEntries(CATS.flatMap((c) => c.tools.map((p) => [p, c])));
+const CAT_BY_PATH = Object.fromEntries(CATS.map((c) => [c.path, c]));
+/* 목록 한 줄. full: 형식까지 보여 주는 표 꼴(묶음 안내 쪽), 아니면 이름+설명. search: 첫 화면 검색용 숨은 낱말 */
+const toolLi = (p, { full = false, search = false } = {}) => {
+  const [t, f, d] = TOOLS[p];
+  return `<li${search ? ` data-k="${esc(`${f} ${KW[p] || ''}`)}"` : ''}><a href="${p}"><span class="ix-t">${t}</span>${full ? `<span class="ix-f">${f}</span>` : ''}<span class="ix-d">${d}</span></a></li>`;
+};
+const toolList = (paths, opt = {}) => `<ul class="index${opt.full ? ' full' : ' grid'}">\n${opt.full ? '<li class="ix-h" aria-hidden="true"><span>도구</span><span>형식</span><span>설명</span></li>' : ''}${paths.map((p) => toolLi(p, opt)).join('')}\n</ul>`;
+/* 묶음 제목 줄 — 색인 탭 모양 제목 + (설명) + 오른쪽 링크 */
+const catHead = (name, href, more, blurb = '') => `<div class="cat-h"><h2>${href ? `<a href="${href}">${name}</a>` : name}</h2>${blurb ? `<p>${blurb}</p>` : ''}${more ? `<a class="cat-m" href="${more[0]}">${more[1]}</a>` : ''}</div>`;
+/* 첫 화면: 묶음별 목록 */
+const homeIndex = () => CATS.map((c) => `<section class="cat" id="c-${c.id}">
+${catHead(c.name, c.path, [c.path, `${c.tools.length}개 · 안내`], c.blurb)}
+${toolList(c.tools, { search: true })}
+</section>`).join('\n');
+/* 첫 화면: 자주 찾는 도구 — 이름 + 한 줄 설명 타일 */
+const popTiles = () => `<ul class="pop">${POPULAR.map((p) => `<li><a href="${p}"><b>${TOOLS[p][0]}</b><span>${TOOLS[p][2]}</span></a></li>`).join('')}</ul>`;
+/* 도구 쪽 아래: 같은 묶음의 다른 도구 — 묶음 순서(많이 쓰는 것부터)대로 여섯 개 */
+const relatedHtml = (p) => {
+  const c = CAT_OF[p];
+  if (!c) return '';
+  const others = c.tools.filter((x) => x !== p);
+  return `<nav class="rel" aria-label="같은 묶음 도구">${catHead(`${c.name} 도구`, '', [c.path, `${c.tools.length}개 전체`])}
+${toolList(others.slice(0, 6))}
+</nav>`;
+};
+
+const NOTE = '<p class="note">파일은 이 기기 밖으로 나가지 않습니다. <a href="/about/#check">직접 확인하는 법</a></p>';
+const BANNER = `<aside class="cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){if(!window.PartnersCoupang)return;var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"${SITE.subId}","template":"carousel","width":String(w),"height":"140"});})();</script></div><p class="cp-note">이 영역은 쿠팡 파트너스 활동의 일환이며, 이에 따라 파일첩이 일정액의 수수료를 받습니다.</p></aside>`;
+
+/* 문답 — 늘 펼친 줄 목록. 구조화 데이터(FAQPage)는 질문이 셋 이상일 때만 넣는다 */
+function faqBlock(faq) {
+  if (!faq || !faq.length) return { html: '', ld: null };
+  const html = `<section class="faq"><h2>문답</h2><dl>${faq.map(([q, a]) => `<div class="qa"><dt>${esc(q)}</dt><dd>${a}</dd></div>`).join('')}</dl></section>`;
+  const ld = faq.length >= 3 ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) } : null;
+  return { html, ld };
+}
+
+function shell(o) {
+  const url = SITE.origin + o.path;
+  const f = faqBlock(o.faq);
+  const cat = CAT_OF[o.path], hub = CAT_BY_PATH[o.path], cur = cat || hub;
+  const lds = [
+    o.app && { '@context': 'https://schema.org', '@type': 'WebApplication', name: o.h1, url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: o.desc },
+    f.ld,
+    cat && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE.name, '/'], [cat.h1, cat.path], [o.h1, o.path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.origin + p })) },
+    hub && { '@context': 'https://schema.org', '@type': 'ItemList', name: hub.h1, itemListElement: hub.tools.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: TOOLS[p][0], url: SITE.origin + p })) },
+  ].filter(Boolean);
+  return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(o.path === '/' ? o.title : `${o.title} | ${SITE.name}`)}</title>
+<meta name="description" content="${esc(o.desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.origin}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/style.css?v=${TODAY}">
+${lds.map((l) => `<script type="application/ld+json">${JSON.stringify(l)}</script>`).join('\n')}
+</head>
+<body${o.bodyAttr || ''}${o.app ? ` data-tool="${esc(o.h1)}"` : ''}>
+<header class="top"><div class="wrap"><a class="logo" href="/">${SITE.name}</a><nav class="nav" aria-label="도구 묶음">${CATS.map((c) => `<a href="${c.path}"${c === cur ? ` class="on"${hub ? ' aria-current="page"' : ''}` : ''}>${c.nav}</a>`).join('')}</nav></div></header>
+<div class="band${o.path === '/' ? ' home' : ''}"><div class="wrap">
+${cat ? `<p class="crumb"><a class="btab" href="${cat.path}">${cat.h1}</a><a class="crumb-up" href="/">처음</a></p>` : hub ? `<p class="crumb"><span class="btab">도구 ${hub.tools.length}개</span><a class="crumb-up" href="/">처음</a></p>` : ''}
+<div class="band-in"><div><h1>${o.h1Html || o.h1}</h1>
+${o.lead ? `<p class="lead">${o.lead}</p>` : ''}</div>${o.bandExtra || ''}</div>
+</div></div>
+<main class="wrap">
+${o.tool ? `<div class="tool">${o.tool.replace(/class="status"/g, 'class="status" aria-live="polite"')}</div>${NOTE}` : ''}
+${o.body ? `<article class="doc${cat ? '' : ' wide'}">${o.body}${f.html}</article>` : f.html}
+${relatedHtml(o.path)}
+${o.noBanner ? '' : BANNER}
+</main>
+<footer class="foot"><div class="wrap">
+<nav class="foot-c" aria-label="도구 묶음">${CATS.map((c) => `<a href="${c.path}">${c.name}<span>${c.tools.length}</span></a>`).join('')}</nav>
+<p class="links"><a href="/">${SITE.name} 처음</a><a href="/#tools">도구 찾기</a><a href="/guide/">제출처별 규격</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a></p>
+<p>${o.tool ? '제출 전에 결과 파일을 한 번 열어 확인하세요.' : '파일은 이 기기 밖으로 나가지 않습니다.'}</p>
+<p class="foot-d">최근 고침 ${TODAY} · © ${TODAY.slice(0, 4)} ${SITE.name}</p>
+</div></footer>
+${o.script ? `<script type="module" src="/js/${o.script}?v=${TODAY}"></script>` : ''}
+<script type="module" src="/js/site.js?v=${TODAY}"></script>
+</body>
+</html>
+`;
+}
+
+const drop = (accept, btn, sub, multiple = true) =>
+  `<div class="frow"><span class="frow-l">${btn.replace(/ 선택$/, "")}</span><div class="frow-c"><div class="drop" id="drop" tabindex="0" role="button"><span class="drop-btn">${btn}</span><span class="drop-t">또는 여기로 끌어다 놓기</span><span class="drop-s">${sub}</span><input id="file" type="file" accept="${accept}"${multiple ? ' multiple' : ''}></div></div></div>`;
+
+/* ───── 페이지들 ───── */
+const pages = [];
+
+pages.push({
+  path: '/',
+  title: `${SITE.name} | PDF 합치기·용량 줄이기, 증명사진, 사본 워터마크`,
+  h1: '업로드가 막힌 파일 고치기',
+  h1Html: '업로드가 막힌 <br><u>파일 고치기</u>',
+  desc: SITE.desc,
+  lead: '첨부가 안 되는 파일을 용량·규격·형식에 맞게 고칩니다. 설치와 가입은 없습니다.',
+  bandExtra: `<div class="find" role="search"><input id="find" type="search" placeholder="용량, 도장, 합치기, 주민번호" aria-label="도구 찾기" autocomplete="off"><button type="button" id="find-go">찾기</button></div>`,
+  body: `<div class="recent" id="recent" hidden></div>
+<section id="popular" aria-label="자주 찾는 도구">${popTiles()}</section>
+<div id="tools">${homeIndex()}<p class="spec" id="none" hidden>맞는 도구가 없습니다. 다른 낱말로 찾으세요.</p></div>
+<div class="install" id="install" hidden><div><b>앱으로 설치</b><span>홈 화면에서 엽니다. 한 번 연 도구는 인터넷 없이도 작동합니다.</span></div><button class="btn ghost sm" type="button">설치</button><p class="spec ib-tip" hidden>아이폰: 사파리 아래 공유 버튼 → 「홈 화면에 추가」. 안드로이드: 브라우저 메뉴 → 「홈 화면에 추가」 또는 「앱 설치」.</p></div>
+<h2>자주 막히는 곳</h2>
+<div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
+<tr><td>청약홈·정부24·학교 사이트에 "○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a></td></tr>
+<tr><td>입사지원서·원서에 3×4cm 증명사진 파일을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a></td></tr>
+<tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
+<tr><td>휴대폰으로 찍은 서류 여러 장을 PDF 하나로 낼 때</td><td><a href="/img2pdf/">사진을 PDF로</a></td></tr>
+</table></div>
+<h2>제출처별 규격</h2>
+<ul class="glist">${GUIDES.map((g) => `<li><a href="${g.path}">${g.h1}</a></li>`).join('')}</ul>
+<h2>처리 방식</h2>
+<p>변환 사이트는 보통 파일을 서버로 받아 바꾼 뒤 돌려줍니다. ${SITE.name}은 변환을 이 브라우저 안에서 합니다. 등본·가족관계증명서·통장 사본도 같은 방식으로 처리합니다.</p>`,
+});
+
+pages.push({
+  path: '/compress/',
+  title: 'PDF·사진 용량 줄이기 (1MB, 500KB, 200KB 이하)',
+  h1: 'PDF·사진 용량 줄이기',
+  desc: 'PDF와 사진(JPG·PNG·HEIC)을 1MB, 500KB, 200KB 등 정한 용량 아래로 줄입니다. 여러 파일을 한 번에 넣고 zip으로 받을 수 있습니다.',
+  lead: '목표 용량을 고르고 파일을 넣으세요. 여러 개도 됩니다.',
+  app: true,
+  script: 'compress.js',
+  tool: `<div class="frow"><span class="frow-l">목표 용량</span><div class="frow-c"><div class="seg">${[[100, '100KB'], [200, '200KB'], [300, '300KB'], [500, '500KB'], [1024, '1MB'], [2048, '2MB'], [3072, '3MB'], [5120, '5MB'], [10240, '10MB']].map(([kb, t]) => `<button type="button" class="chip${kb === 1024 ? ' on' : ''}" data-kb="${kb}">${t}</button>`).join('')}</div>
+<div class="row"><label for="custom">직접 입력</label><input id="custom" type="number" min="0.05" step="0.1" placeholder="0.0" inputmode="decimal"><span class="lbl">MB</span><span class="spec" style="margin-left:auto">목표 <b id="cur">1.00 MB</b> 이하</span></div></div></div>
+<div class="frow"><span class="frow-l">PDF 방식</span><div class="frow-c"><div class="radios"><label><input type="radio" name="pmode" value="auto" checked><span>자동</span></label><label><input type="radio" name="pmode" value="keep"><span>글자 유지</span></label><label><input type="radio" name="pmode" value="max"><span>최대로 줄이기</span></label></div></div></div>
+${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF, JPG, PNG, HEIC · 여러 개 가능')}
+<p class="status" id="status" hidden></p>
+<ul class="results" id="results"></ul>
+<p class="row"><button class="btn ghost" id="all" type="button" hidden>전부 받기 (zip)</button></p>`,
+  body: `<h2>줄이는 방식</h2>
+<h3>사진</h3>
+<p>화질을 먼저 낮추고, 모자라면 가로세로 크기를 줄입니다. 1MB 정도면 원본과 구분하기 어렵습니다. 결과는 JPG입니다.</p>
+<h3>PDF</h3>
+<div class="tbl"><table><tr><th>방식</th><th>하는 일</th><th>글자 복사·검색</th></tr>
+<tr><td>글자 유지</td><td>PDF 안의 사진만 다시 압축</td><td>유지</td></tr>
+<tr><td>최대로 줄이기</td><td>쪽을 그림으로 다시 그려 묶음</td><td>안 됨</td></tr>
+<tr><td>자동</td><td>글자 유지로 먼저 줄이고, 목표에 못 미치면 그림으로 전환</td><td>결과에 따라 다름</td></tr>
+</table></div>
+<p>스캔한 서류나 사진이 든 PDF는 그림 방식에서 크게 줄어듭니다. 글자를 복사해야 하는 문서는 원본을 따로 보관하세요.</p>
+<h2>제출처별 용량 기준</h2>
+<div class="tbl"><table><tr><th>어디에</th><th>흔한 제한</th><th>권장 목표</th></tr>
+<tr><td>청약·정부 민원 첨부 서류</td><td>파일당 수 MB</td><td>2MB</td></tr>
+<tr><td>입사지원서 첨부</td><td>파일당 5~10MB</td><td>3~5MB</td></tr>
+<tr><td>원서·지원서 증명사진</td><td>100~500KB</td><td>200KB</td></tr>
+<tr><td>메일 첨부</td><td>파일당 10~25MB</td><td>10MB</td></tr>
+</table></div>
+<p>기준은 사이트마다, 해마다 다릅니다. 올리는 화면에 적힌 숫자보다 조금 작게 고르세요.</p>
+<h2>줄이지 못하는 경우</h2>
+<ul>
+<li>비밀번호가 걸린 PDF는 열지 못합니다. <a href="/pdf-lock/">PDF 비밀번호 걸기·풀기</a>에서 먼저 푸세요.</li>
+<li>가장 낮은 화질로도 목표보다 크면 <a href="/pdf-split/">PDF 나누기</a>로 나눠 올리세요.</li>
+<li>쪽수가 아주 많은 PDF는 휴대폰보다 컴퓨터가 빠릅니다.</li>
+</ul>`,
+});
+
+pages.push({
+  path: '/photo/',
+  title: '증명사진 규격 맞추기 (여권·주민등록증 3.5×4.5, 반명함 3×4)',
+  h1: '증명사진 규격 맞추기',
+  desc: '휴대폰으로 찍은 얼굴 사진을 여권·주민등록증(3.5×4.5cm), 반명함(3×4cm), 비자 규격으로 자르고 픽셀과 용량을 맞춥니다. 배경 바꾸기와 인화용 10×15cm 모아찍기가 있습니다.',
+  lead: '규격을 고르고 사진을 넣은 다음, 얼굴을 안내선에 맞추세요.',
+  app: true,
+  script: 'photo.js',
+  tool: `<div class="frow"><label class="frow-l" for="preset">규격</label><div class="frow-c"><div class="row"><select id="preset">
+<option data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.76">여권 3.5×4.5cm</option>
+<option data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.72">주민등록증·운전면허 3.5×4.5cm</option>
+<option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" selected>반명함(이력서·원서) 3×4cm</option>
+<option data-w="600" data-h="600" data-mw="51" data-mh="51" data-head="0.6">미국 비자 5×5cm</option>
+<option data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 3.3×4.8cm</option>
+<option data-w="531" data-h="531" data-mw="45" data-mh="45" data-head="0.7">일본 비자 4.5×4.5cm</option>
+<option value="custom">직접 입력 (픽셀)</option>
+</select>
+<span id="custom-box" hidden><input id="cw" type="number" value="300" min="50" max="4000"> × <input id="ch" type="number" value="400" min="50" max="4000"> px</span></div>
+<p class="spec" id="spec"></p></div></div>
+${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 밝은 벽 앞에서 정면으로 찍은 사진', false)}
+<p class="status" id="status" hidden></p>
+<div class="editor" id="editor" hidden>
+<canvas class="stage" id="stage" aria-label="사진 위치 맞추기"></canvas>
+<div class="ctl">
+<p class="spec">사진을 끌어서 옮기세요. 정수리와 턱이 위아래 가로선에 닿으면 맞는 크기입니다.</p>
+<div class="row"><label for="zoom">확대</label><input id="zoom" type="range" min="0.5" max="4" step="0.01" value="1" style="flex:1;min-width:120px"></div>
+<div class="row"><button class="btn ghost sm" id="rot" type="button">90° 회전</button><label><input id="guide" type="checkbox" checked>안내선</label></div>
+<div class="row"><button class="btn ghost sm" id="bgw" type="button">배경 바꾸기 (AI)</button><select id="bgcol"><option value="#ffffff">흰색</option><option value="#e9f1fb">연한 하늘색</option><option value="#eeeeee">연한 회색</option></select></div>
+<div class="row"><label for="maxkb">용량 제한</label><input id="maxkb" type="number" min="0" step="10" placeholder="없음"><span class="lbl">KB</span></div>
+<div class="acts"><button class="btn" id="save" type="button">사진 받기</button><button class="btn ghost" id="sheet" type="button">인화용 10×15cm</button></div>
+</div></div>`,
+  body: `<h2>규격별 크기</h2>
+<div class="tbl"><table><tr><th>용도</th><th>크기</th><th>파일 픽셀(300dpi)</th></tr>
+<tr><td>여권</td><td>3.5×4.5cm</td><td>413×531</td></tr>
+<tr><td>주민등록증·운전면허증</td><td>3.5×4.5cm</td><td>413×531</td></tr>
+<tr><td>반명함(이력서·원서·학생증)</td><td>3×4cm</td><td>354×472</td></tr>
+<tr><td>미국 비자</td><td>5×5cm(2×2인치)</td><td>600×600</td></tr>
+<tr><td>중국 비자</td><td>3.3×4.8cm</td><td>390×567</td></tr>
+<tr><td>일본 비자</td><td>4.5×4.5cm</td><td>531×531</td></tr>
+</table></div>
+<h2>찍는 법</h2>
+<ul>
+<li>흰 벽이나 밝은 단색 벽 앞에서, 휴대폰을 눈높이에 두고 정면으로 찍습니다.</li>
+<li>창문을 마주 보면 얼굴 그림자가 줄어듭니다.</li>
+<li>머리 위와 어깨가 넉넉히 나와야 규격대로 자를 여유가 생깁니다.</li>
+</ul>
+<h2>배경과 용량</h2>
+<p>「배경 바꾸기 (AI)」는 배경을 흰색·연한 하늘색·연한 회색으로 바꿉니다. 처음 한 번은 모델을 내려받으므로 인터넷 연결이 필요합니다. 바꾼 뒤에는 머리카락 가장자리를 확인하세요.</p>
+<p>「용량 제한」에 KB 숫자를 넣으면 픽셀 크기는 두고 화질만 낮춰 그 아래로 맞춥니다. 배경만 지우려면 <a href="/bg-remove/">사진 배경 지우기</a>를 쓰세요.</p>
+<h2>여권 사진의 기준</h2>
+<p>여권 사진은 얼굴 길이(정수리~턱 3.2~3.6cm), 배경색, 표정, 귀 노출 기준이 까다로워 반려가 잦습니다. 이 도구는 크기만 맞춥니다. 나머지 기준은 외교부 여권 안내에서 확인하세요.</p>
+<h2>인화해서 붙일 때</h2>
+<p>「인화용 10×15cm」는 같은 사진 여러 장을 4×6(10×15cm) 인화지 한 장에 배치한 파일을 만듭니다. 편의점·사진관 인화에 맡긴 뒤 가위로 자르세요. 인화 설정은 「여백 없이」 「원본 크기」로 고르세요.</p>`,
+});
+
+pages.push({
+  path: '/heic/',
+  title: 'HEIC JPG 변환, 아이폰 사진 JPG로 바꾸기',
+  h1: '아이폰 HEIC 사진을 JPG로',
+  desc: '아이폰 사진(HEIC·HEIF)을 JPG로 바꿉니다. 여러 장을 한 번에 바꾸고 zip으로 받을 수 있습니다. 화질은 60~100%에서 고릅니다.',
+  lead: 'HEIC 사진을 넣으면 JPG로 바뀝니다. 여러 장도 됩니다.',
+  app: true,
+  script: 'heic.js',
+  tool: `<div class="frow"><label class="frow-l" for="q">JPG 화질</label><div class="frow-c"><div class="row"><input id="q" type="range" min="60" max="100" value="92"><span class="spec" id="qv">92%</span></div></div></div>
+${drop('.heic,.heif,image/heic,image/heif', '사진 선택', '여러 장 가능 · 처음 한 번은 몇 초 걸립니다')}
+<p class="status" id="status" hidden></p>
+<ul class="results" id="results"></ul>
+<p class="row"><button class="btn ghost" id="all" type="button" hidden>전부 받기 (zip)</button></p>`,
+  body: `<h2>HEIC란</h2>
+<p>아이폰이 기본으로 쓰는 사진 형식입니다. JPG보다 용량이 절반쯤 작지만, 윈도우 일부 프로그램과 관공서·쇼핑몰 사이트에서는 열리지 않거나 업로드가 막힙니다.</p>
+<h2>화질과 용량</h2>
+<p>기본값 92%에서는 눈으로 차이를 알기 어렵습니다. 용량이 더 작아야 하면 화질을 낮추거나 <a href="/compress/">용량 줄이기</a>를 쓰세요. 라이브 포토는 대표 사진 한 장만 바뀝니다.</p>
+<h2>아이폰 설정으로 해결하기</h2>
+<div class="tbl"><table><tr><th>하려는 일</th><th>설정 위치</th><th>고를 값</th></tr>
+<tr><td>앞으로 JPG로 찍기</td><td>설정 → 카메라 → 포맷</td><td>높은 호환성</td></tr>
+<tr><td>컴퓨터로 옮길 때 JPG로 넘기기</td><td>설정 → 사진 → Mac 또는 PC로 전송</td><td>자동</td></tr>
+</table></div>
+<p>이미 찍은 사진은 HEIC로 남으므로 이 도구로 바꾸세요.</p>`,
+});
+
+pages.push({
+  path: '/img2pdf/',
+  title: '사진 PDF 변환, 여러 장을 PDF 하나로 합치기',
+  h1: '사진 여러 장을 PDF 하나로',
+  desc: '휴대폰으로 찍은 서류·영수증 사진 여러 장을 PDF 한 파일로 묶습니다. 순서 바꾸기, 회전, A4 맞춤, 여백과 화질 선택이 있습니다.',
+  lead: '사진을 넣고 순서를 맞춘 뒤 「PDF 만들기」를 누르세요.',
+  app: true,
+  script: 'img2pdf.js',
+  tool: `${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 여러 장 가능 · 더 넣으면 뒤에 붙습니다')}
+<p class="status" id="status" hidden></p>
+<ul class="pages" id="items"></ul>
+<div class="opts">
+<label>용지<select id="paper"><option value="a4">A4에 맞춤</option><option value="fit">사진 크기대로</option></select></label>
+<label>여백<select id="margin"><option value="0">없음</option><option value="8" selected>좁게</option><option value="15">넓게</option></select></label>
+<label>화질<select id="qual"><option value="high">높게</option><option value="normal" selected>보통</option><option value="small">낮게 (용량 작게)</option></select></label>
+<label>파일 이름<input id="name" type="text" placeholder="사진묶음"></label>
+</div>
+<div class="row"><button class="btn" id="make" type="button" disabled>PDF 만들기</button><span class="spec" id="count"></span></div>`,
+  body: `<h2>화질 선택</h2>
+<div class="tbl"><table><tr><th>화질</th><th>긴 쪽 크기</th><th>맞는 용도</th></tr>
+<tr><td>높게</td><td>2400px</td><td>인쇄할 서류, 작은 글씨가 많은 서류</td></tr>
+<tr><td>보통</td><td>1600px</td><td>대부분의 온라인 제출, 메일 첨부</td></tr>
+<tr><td>낮게</td><td>1100px</td><td>용량 제한이 작은 곳</td></tr>
+</table></div>
+<p>만든 PDF가 제한보다 크면 <a href="/compress/">용량 줄이기</a>에 한 번 더 넣으세요.</p>
+<h2>서류 사진 찍는 법</h2>
+<ul>
+<li>서류를 어두운 책상 위에 놓으면 종이 경계가 또렷합니다.</li>
+<li>휴대폰을 서류와 평행하게, 위에서 찍어야 글자가 비뚤어지지 않습니다.</li>
+<li>조명 바로 아래는 그림자가 지므로 피하세요.</li>
+</ul>
+<h2>장수와 방향</h2>
+<p>장수 제한은 없지만 휴대폰에서는 50장을 넘으면 나눠서 만드세요. 「A4에 맞춤」에서 가로 사진은 가로 방향 A4 쪽에 들어갑니다. 방향이 틀리면 회전 버튼으로 돌리세요.</p>`,
+});
+
+/* 묶음 안내 쪽 — 도구 목록(형식까지) + 고르는 법 */
+for (const c of CATS) {
+  pages.push({ path: c.path, title: c.title, h1: c.h1, desc: c.desc, lead: c.lead, body: `${toolList(c.tools, { full: true })}\n${c.body}` });
+}
+
+pages.push({
+  path: '/about/',
+  title: `${SITE.name} 소개`,
+  h1: `${SITE.name} 소개`,
+  desc: `${SITE.name}은 제출용 파일의 용량·규격·형식을 맞추는 무료 도구 모음입니다. 변환은 브라우저 안에서 하고 파일을 서버로 보내지 않습니다.`,
+  lead: `${SITE.tagline}. 관공서·학교·회사에 파일을 낼 때 막히는 문제를 푸는 도구를 모았습니다.`,
+  noBanner: true,
+  body: `<h2>운영</h2>
+<div class="tbl"><table><tr><th>이름</th><td>${SITE.name} (개인이 운영하는 사이트)</td></tr>
+<tr><th>문의</th><td><a href="mailto:${EMAIL}">${EMAIL}</a></td></tr>
+<tr><th>도구</th><td>${Object.keys(TOOLS).length}개, 무료, 가입 없음</td></tr></table></div>
+<p>도구 오류, 안 되는 파일, 필요한 기능을 메일로 보내 주세요. 받은 파일을 다시 보내 달라고 하지 않습니다.</p>
+<h2 id="check">직접 확인하는 법</h2>
+<p>파일이 서버로 가지 않는다는 것은 직접 확인할 수 있습니다.</p>
+<ol>
+<li>도구 페이지를 엽니다. 처음 한 번은 도구 코드를 받아야 하니 인터넷이 연결된 상태여야 합니다.</li>
+<li>휴대폰은 비행기 모드를 켜고, 컴퓨터는 와이파이·랜선을 끊습니다.</li>
+<li>파일을 넣고 결과를 받아 봅니다. 인터넷 없이도 결과가 나오면 처리가 이 기기 안에서 일어난 것입니다.</li>
+</ol>
+<p>AI 배경 지우기·받아쓰기·글자 읽기처럼 모델을 쓰는 도구는 처음 한 번 모델 파일을 받습니다. 받은 뒤에는 같은 방법으로 확인할 수 있습니다. 컴퓨터라면 브라우저 개발자 도구(F12)의 「네트워크」 탭에서 파일을 넣는 동안 바깥으로 나가는 요청이 없는 것도 볼 수 있습니다.</p>
+<h2>만드는 방식</h2>
+<p>PDF는 pdf-lib·pdf.js, 동영상·소리는 ffmpeg.wasm, 글자 읽기는 tesseract.js, 받아쓰기·배경 지우기는 transformers.js로 처리합니다. 모두 브라우저에서 돌아가는 공개 라이브러리입니다.</p>
+<p><a href="/privacy/">개인정보처리방침</a> · <a href="/guide/">제출처별 규격</a></p>`,
+});
+
+pages.push({
+  path: '/privacy/',
+  title: '개인정보처리방침',
+  h1: '개인정보처리방침',
+  desc: `${SITE.name}의 개인정보처리방침입니다. 파일은 수집하지 않으며, 방문 통계와 광고 쿠키에 대해 설명합니다.`,
+  noBanner: true,
+  body: `<h2>파일</h2>
+<p>넣은 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ${SITE.name}은 파일과 파일 이름을 받거나 저장하지 않습니다.</p>
+<h2>사용 통계</h2>
+<p>도구를 고치는 데 쓰려고 다음 정보만 모을 수 있습니다: 연 도구, 넣은 파일의 확장자와 크기 구간(예: 1MB~10MB), 결과를 받았는지, 오류 문구(파일 이름은 지움). 파일 내용과 이름, 개인을 알아볼 수 있는 정보는 보내지 않습니다. 통계는 구글 애널리틱스로 모으며 이때 쿠키가 쓰일 수 있습니다. 쿠키는 브라우저 설정에서 끌 수 있습니다.</p>
+<h2>브라우저에 남는 것</h2>
+<p>최근 쓴 도구 목록(이 기기에만 저장)과, 「이어서」 기능으로 다음 도구에 넘기는 결과 파일(이 기기에 10분 동안만 보관)이 있습니다.</p>
+<h2>광고</h2>
+<p>페이지에 쿠팡 파트너스 등 제휴 광고가 나옵니다. 광고를 거쳐 구매하면 ${SITE.name}이 일정액의 수수료를 받습니다. 광고 제공자는 자체 쿠키를 쓸 수 있습니다.</p>
+<h2>문의</h2>
+<p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+<p>시행일: 2026-11-28</p>`,
+});
+
+pages.push({
+  path: '/404.html',
+  title: '없는 페이지',
+  h1: '없는 페이지입니다',
+  desc: '주소가 바뀌었거나 없는 페이지입니다.',
+  noBanner: true,
+  body: `<p>주소가 바뀌었거나 없는 페이지입니다. <a href="/">첫 화면</a>에서 도구를 고르세요.</p>`,
+  noIndex: true,
+});
+
+
+/* 제출처별 안내 */
+pages.push({ ...GUIDE_INDEX, body: `<ul class="index full">${GUIDES.map((g) => `<li><a href="${g.path}"><span class="ix-t">${g.h1}</span><span class="ix-d">${g.desc}</span></a></li>`).join('')}</ul>` });
+for (const g of GUIDES) pages.push({ ...g, body: `${g.body}\n<p class="glink"><a href="/guide/">제출처별 규격 모두 보기</a></p>` });
+
+/* 목표 용량 쪽 — 용량 줄이기 도구를 그 숫자로 맞춰 둔다(compress.js 가 body data-kb 를 읽는다) */
+{
+  const base = pages.find((p) => p.path === '/compress/');
+  const T = [
+    { kb: 200, path: '/compress/200kb/', title: '사진 200KB 이하로 줄이기 (원서·지원서 증명사진)', h1: '사진 200KB 이하로 줄이기',
+      desc: '증명사진·원서 사진을 200KB 아래로 줄입니다. 화질을 먼저 낮추고 모자라면 크기를 줄여 JPG로 저장합니다.',
+      lead: '사진을 넣으면 200KB 아래로 맞춥니다. 다른 숫자가 필요하면 위에서 고르세요.',
+      body: `<h2>200KB 사진이 되는 과정</h2>
+<p>휴대폰 사진은 보통 2~5MB입니다. 먼저 JPG 화질을 낮춰 보고, 그래도 크면 가로세로를 줄입니다. 증명사진 크기(가로 수백 px)라면 화질을 거의 잃지 않고 200KB 아래로 들어갑니다.</p>
+<h2>규격도 맞춰야 할 때</h2>
+<p>원서 사진 칸은 용량과 함께 픽셀 크기나 비율(3×4, 3.5×4.5)을 보는 곳이 많습니다. 먼저 <a href="/photo/">증명사진 규격 맞추기</a>에서 크기를 맞춘 뒤 여기서 용량을 줄이세요. 여권은 <a href="/guide/passport-photo/">여권 사진 규격</a>을 보세요.</p>
+<h2>PNG·HEIC 사진</h2>
+<p>PNG와 아이폰 HEIC 사진도 넣을 수 있고, 결과는 JPG로 나옵니다. JPG만 받는 원서 칸에 그대로 올릴 수 있습니다.</p>` },
+    { kb: 1024, path: '/compress/1mb/', title: '1MB 이하로 줄이기 (이력서 사진·첨부 서류)', h1: '1MB 이하로 줄이기',
+      desc: '사진과 PDF를 1MB 아래로 줄입니다. 잡코리아 증명사진(1MB 이내)처럼 1MB 제한이 있는 곳에 맞춥니다.',
+      lead: '파일을 넣으면 1MB 아래로 맞춥니다. 여러 개도 됩니다.',
+      body: `<h2>1MB 제한이 있는 곳</h2>
+<p>잡코리아 증명사진 도구는 1MB 이내 사진을 받습니다(<a href="/guide/jobkorea/">잡코리아 규격</a>). 휴대폰 사진 한 장이나 몇 쪽짜리 스캔 PDF는 대부분 1MB 아래로 들어갑니다.</p>
+<h2>PDF를 1MB로</h2>
+<p>스캔 PDF는 「자동」으로 두면 됩니다. 글자 복사가 필요한 문서는 「글자 유지」를 고르세요. 글자 유지로 1MB가 안 되면 <a href="/pdf-split/">PDF 나누기</a>로 나누거나 필요 없는 쪽을 <a href="/pdf-edit/">PDF 페이지 편집</a>에서 빼세요.</p>` },
+    { kb: 5120, path: '/compress/5mb/', title: '5MB 이하로 줄이기 (입사지원 첨부·포트폴리오 PDF)', h1: '5MB 이하로 줄이기',
+      desc: 'PDF와 사진을 5MB 아래로 줄입니다. 잡코리아 첨부파일(개별 5MB 이내)처럼 5MB 제한이 있는 곳에 맞춥니다.',
+      lead: '파일을 넣으면 5MB 아래로 맞춥니다.',
+      body: `<h2>5MB 제한이 있는 곳</h2>
+<p>잡코리아 이력서 첨부파일은 개별 5MB 이내입니다(<a href="/guide/jobkorea/">잡코리아 규격</a>). 사진이 많은 포트폴리오 PDF가 자주 걸립니다.</p>
+<h2>포트폴리오 PDF</h2>
+<p>작품 사진이 중요하면 「글자 유지」로 사진만 다시 압축하세요. 쪽을 그림으로 바꾸는 「최대로 줄이기」는 용량은 가장 작지만 글자 복사가 안 됩니다. 그래도 5MB가 넘으면 <a href="/pdf-split/">PDF 나누기</a>에서 「5MB씩」으로 나누세요.</p>` },
+    { kb: 10240, path: '/compress/10mb/', title: '10MB 이하로 줄이기 (사람인 파일 이력서·메일 첨부)', h1: '10MB 이하로 줄이기',
+      desc: 'PDF와 사진을 10MB 아래로 줄입니다. 사람인 파일 이력서(파일당 10MB 이하)처럼 10MB 제한이 있는 곳에 맞춥니다.',
+      lead: '파일을 넣으면 10MB 아래로 맞춥니다.',
+      body: `<h2>10MB 제한이 있는 곳</h2>
+<p>사람인 파일 이력서는 파일당 10MB 이하이고 문서는 PDF만 받습니다(<a href="/guide/saramin/">사람인 규격</a>).</p>
+<h2>큰 PDF를 줄이는 순서</h2>
+<ol><li>「글자 유지」로 먼저 줄여 봅니다. 글자와 검색이 그대로 남습니다.</li><li>안 되면 「자동」으로 바꿉니다. 목표에 못 미치는 쪽은 그림으로 바뀝니다.</li><li>그래도 크면 <a href="/pdf-split/">PDF 나누기</a>로 10MB씩 나눕니다.</li></ol>` },
+  ];
+  const at = pages.findIndex((p) => p.path === '/compress/') + 1;
+  pages.splice(at, 0, ...T.map((t) => ({
+    ...base, path: t.path, title: t.title, h1: t.h1, desc: t.desc, lead: t.lead, body: t.body, faq: null, bodyAttr: ` data-kb="${t.kb}"`,
+    tool: base.tool.replace(/class="chip on" data-kb="1024"/, 'class="chip" data-kb="1024"').replace(`class="chip" data-kb="${t.kb}"`, `class="chip on" data-kb="${t.kb}"`).replace('<b id="cur">1.00 MB</b>', `<b id="cur">${t.kb >= 1024 ? (t.kb / 1024).toFixed(2) + ' MB' : t.kb + ' KB'}</b>`),
+  })));
+}
+
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }));
+
+/* ───── 쓰기 ───── */
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.cpSync(SRC, DIST, { recursive: true });
+for (const p of pages) {
+  const file = p.path.endsWith('.html') ? path.join(DIST, p.path) : path.join(DIST, p.path, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // NOINDEX 에 넣은 도구만 검색에서 뺀다(링크는 따라감)
+  if (NOINDEX.has(p.path)) p.robots = 'noindex, follow';
+  let html = shell(p);
+  if (p.noIndex) html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
+  fs.writeFileSync(file, html);
+}
+const urls = pages.filter((p) => !p.noIndex && !p.robots).map((p) => p.path);
+const allUrls = pages.filter((p) => !p.noIndex).map((p) => p.path);
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+if (new URL(SITE.origin).hostname) fs.writeFileSync(path.join(DIST, 'CNAME'), new URL(SITE.origin).hostname + '\n');
+fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
+  name: `${SITE.name} 제출용 파일 도구`, short_name: SITE.name, start_url: '/', scope: '/', display: 'standalone',
+  background_color: '#ffffff', theme_color: '#14213d', lang: 'ko', description: SITE.desc,
+  icons: [192, 512].map((n) => ({ src: `/icons/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' }))
+    .concat([{ src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]),
+}, null, 1));
+{
+  // 오프라인용 미리 담기 — 페이지·우리 js/css·아이콘. 라이브러리(vendor)는 처음 쓸 때 담는다
+  const jsFiles = fs.readdirSync(path.join(DIST, 'js')).map((f) => `/js/${f}`);
+  const pre = [...allUrls, '/fonts/pretendard/pretendard.css', '/css/style.css', ...jsFiles, '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
+  const ver = Date.now().toString(36);
+  const sw = fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace('__VERSION__', ver).replace('__PRECACHE__', JSON.stringify(pre));
+  fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
+}
+console.log(`빌드 끝: ${pages.length}쪽 → dist/`);

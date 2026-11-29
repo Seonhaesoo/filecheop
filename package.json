@@ -1,0 +1,23 @@
+{
+  "name": "filetool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "제출용 파일 도구 — PDF·사진 용량 줄이기, 증명사진 규격, HEIC→JPG, 사진→PDF (브라우저 안에서만 처리)",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node server.js"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@neslinesli93/qpdf-wasm": "^0.3.1",
+    "gifenc": "^1.0.3",
+    "heic2any": "0.0.4",
+    "hwp.js": "^0.0.3",
+    "mammoth": "^1.13.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "qrcode-generator": "^1.4.4",
+    "tesseract.js": "^7.0.0"
+  }
+}
