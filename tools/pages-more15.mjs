@@ -4,9 +4,9 @@ export default function morePages15({ drop }) {
   return [
     {
       path: '/kakao-chat/',
-      title: '카톡 대화 내보내기 PDF·엑셀 변환, 카카오톡 대화 출력',
+      title: '카톡 대화 엑셀·PDF로 저장, 카카오톡 대화 내보내기 정리',
       h1: '카톡 대화 PDF·엑셀로',
-      desc: '카카오톡 「대화 내보내기」로 받은 TXT·CSV·ZIP 파일을 날짜·시간·보낸 사람이 정리된 PDF와 엑셀 표로 바꿉니다. 기간·보낸 사람·낱말로 담을 메시지를 고릅니다.',
+      desc: '카카오톡 「대화 내보내기」 파일(PC·모바일)을 날짜·시간·보낸 사람이 나뉜 엑셀 표와 PDF로 바꿉니다. 기간이나 사람을 골라 필요한 대화만 담습니다. 대화는 서버로 보내지 않습니다.',
       lead: '카카오톡에서 내보낸 대화 파일을 넣으세요.',
       app: true, script: 'kakao-chat.js',
       tool: `${drop('.txt,.csv,.zip,text/plain,text/csv,application/zip', '대화 파일 선택', 'TXT, CSV, ZIP (카카오톡 대화 내보내기 파일)', false)}

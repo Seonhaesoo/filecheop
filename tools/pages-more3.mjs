@@ -72,9 +72,9 @@ export default function morePages3({ drop }) {
     },
     {
       path: '/money/',
-      title: '금액 한글 변환, 숫자를 한글로 (일금 원정·갖은자)',
+      title: '금액 한글 변환기, 숫자를 한글로 (일금 원정·갖은자)',
       h1: '금액 한글 변환',
-      desc: '견적서·계약서·영수증에 쓰는 금액을 "일금 일백이십삼만사천원정" 같은 한글과 갖은자(壹貳參)로 바꿉니다. 한글 금액을 숫자로 바꾸는 기능과 부가세 계산도 있습니다.',
+      desc: '1,234,000을 "일금 일백이십삼만사천원정"처럼 견적서·계약서에 쓰는 한글 금액과 갖은자(壹貳參)로 바꿉니다. 한글 금액을 숫자로 되돌리기와 부가세 계산도 됩니다.',
       lead: '숫자나 한글로 금액을 넣으세요.',
       app: true, script: 'money.js',
       tool: `<input id="amt" type="text" class="amt" inputmode="numeric" placeholder="예: 1234000 또는 삼백오십만" autocomplete="off">
