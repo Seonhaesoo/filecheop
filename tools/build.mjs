@@ -230,6 +230,7 @@ pages.push({
 <option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" data-kb="110" data-minkb="40">중국 비자 온라인 신청 354×472</option>
 <option data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 인화 3.3×4.8cm</option>
 <option data-w="531" data-h="531" data-mw="45" data-mh="45" data-head="0.7">일본 비자 4.5×4.5cm</option>
+<option data-w="115" data-h="150" data-mw="30" data-mh="40" data-head="0.66" data-kb="480" data-minkb="50">HSK 접수 115×150</option>
 <option value="custom">직접 입력 (픽셀)</option>
 </select>
 <span id="custom-box" hidden><input id="cw" type="number" value="300" min="50" max="4000"> × <input id="ch" type="number" value="400" min="50" max="4000"> px</span></div>
@@ -255,6 +256,7 @@ ${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 밝은 벽 앞
 <tr><td>중국 비자 온라인 신청</td><td>파일 규격</td><td>354×472, 40~120KB</td></tr>
 <tr><td>중국 비자 인화 사진</td><td>3.3×4.8cm</td><td>390×567</td></tr>
 <tr><td>일본 비자</td><td>4.5×4.5cm</td><td>531×531</td></tr>
+<tr><td>HSK 인터넷 접수</td><td>3×4cm</td><td>115×150, 50~500KB</td></tr>
 </table></div>
 <h2>찍는 법</h2>
 <ul>

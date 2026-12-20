@@ -23,7 +23,8 @@ function sizeStage() {
   $('#custom-box').hidden = sel.value !== 'custom';
   const kb = sel.selectedOptions[0].dataset.kb; // 용량 상한이 정해진 규격(중국 비자 온라인 40~120KB → 110KB)은 칸을 채워 둔다
   if (kb) $('#maxkb').value = kb;
-  $('#spec').textContent = p.mm ? `${p.mm[0] / 10}×${p.mm[1] / 10}cm · ${p.w}×${p.h}px (300dpi)` : `${p.w}×${p.h}px`;
+  const dpi300 = p.mm && Math.abs(p.mm[0] / 25.4 * 300 - p.w) < 3; // 픽셀이 300dpi 인화 크기와 같을 때만 dpi를 적는다(HSK 115×150은 아님)
+  $('#spec').textContent = p.mm ? `${p.mm[0] / 10}×${p.mm[1] / 10}cm · ${p.w}×${p.h}px${dpi300 ? ' (300dpi)' : ''}` : `${p.w}×${p.h}px`;
   if (src) fitCover();
   draw();
 }
