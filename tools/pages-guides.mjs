@@ -196,7 +196,7 @@ ${src([['국민콜110: TOPIK 사진 규격', 'https://110.go.kr/data/counselView
 <p>지난 회차나 접수기간이 끝난 시험의 사진은 image@ybm.co.kr로 메일을 보내 바꿉니다. 제목은 「사진변경 신청(이름)」, 첨부는 신분증 앞면 스캔 파일과 새 사진(JPG 또는 JPEG), 사진 파일 이름은 「생년월일+이름.jpg」(예: 900405홍길동.jpg)입니다. 본문에 이름, 생년월일, 연락처, 응시일자와 시험 과목을 적습니다. 처리에 주말을 빼고 3~4일 걸립니다.</p>
 <ul>
 <li>신분증 사진의 주민등록번호 뒷자리는 가리거나 지워서 보내야 합니다. <a href="/redact/">개인정보 가리기</a>로 칠하세요.</li>
-<li>휴대폰으로 찍은 신분증이 비뚤면 <a href="/scan/">서류 사진을 스캔처럼</a>으로 반듯하게 편 뒤 가리세요.</li>
+<li>휴대폰으로 찍은 신분증이 비뚤면 <a href="/scan/">서류 사진을 스캔처럼</a> 도구로 반듯하게 편 뒤 가리세요.</li>
 </ul>
 ${src([['YBM 한국TOEIC위원회 고객센터 FAQ(어학시험 사진)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=28'], ['YBM 고객센터 FAQ(TOEIC 사진 변경)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=22']])}`,
   },
@@ -317,9 +317,9 @@ ${src([['안전운전 통합민원: 정기적성검사·면허갱신(허용되�
 <h2>안 올라갈 때</h2>
 <ul>
 <li>스캔한 증거 PDF가 20MB를 넘으면 <a href="/pdf-split/">PDF 나누기</a>에서 「15MB」로 나누거나 <a href="/compress/">용량 줄이기</a>로 줄이세요. 경계값에 걸리지 않게 20MB보다 조금 작게 맞추는 편이 안전합니다.</li>
-<li>휴대폰으로 찍은 계약서·영수증은 <a href="/scan/">서류 사진을 스캔처럼</a>으로 반듯하게 편 뒤 PDF로 저장하세요. 카카오톡 대화 캡처 여러 장은 <a href="/img2pdf/">사진 여러 장을 PDF 하나로</a>로 한 파일로 만들면 증거 번호를 붙이기 쉽습니다.</li>
-<li>B5·레터 크기가 섞인 PDF는 <a href="/pdf-a4/">PDF 쪽 크기 A4로</a>로 쪽 크기를 A4로 통일하세요.</li>
-<li>HWPX 문서는 <a href="/hwp-pdf/">HWP를 PDF로</a>으로 PDF로 바꾸세요. 아이폰 사진은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
+<li>휴대폰으로 찍은 계약서·영수증은 <a href="/scan/">서류 사진을 스캔처럼</a> 도구로 반듯하게 편 뒤 PDF로 저장하세요. 카카오톡 대화 캡처 여러 장은 <a href="/img2pdf/">사진 여러 장을 PDF 하나로</a> 합치면 증거 번호를 붙이기 쉽습니다.</li>
+<li>B5·레터 크기가 섞인 PDF는 <a href="/pdf-a4/">PDF 쪽 크기 A4로</a> 도구로 통일하세요.</li>
+<li>HWPX 문서는 <a href="/hwp-pdf/">HWP를 PDF로</a> 바꾸세요. 아이폰 사진은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
 <li>녹음 파일(M4A·MP3)은 그대로 낼 수 있습니다. 동영상이 100MB를 넘으면 <a href="/video/">동영상 용량 줄이기</a>로 줄이세요.</li>
 <li>비밀번호가 걸린 PDF는 <a href="/pdf-lock/">PDF 비밀번호 풀기</a>로 푼 뒤 올리세요.</li>
 </ul>
