@@ -1,0 +1,8 @@
+/* 페이지 내용을 실제로 고친 날 — 사이트맵 lastmod 와 RSS 날짜에 쓴다.
+ * 전에는 배포할 때마다 모든 쪽이 '오늘 고침'으로 나갔다. 내용을 크게 고친 쪽만 여기 날짜를 바꾼다. */
+const FIRST = '2026-11-29';
+const DATES = {
+  '2026-12-20': ['/guide/', '/guide/jlpt-photo/', '/guide/hsk-photo/', '/guide/history-exam-photo/', '/guide/korcham-photo/', '/guide/id-card-photo/'],
+};
+const BY = Object.fromEntries(Object.entries(DATES).flatMap(([d, list]) => list.map((p) => [p, d])));
+export const dateOf = (p) => BY[p] || FIRST;

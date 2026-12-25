@@ -21,6 +21,7 @@ import morePages15 from './pages-more15.mjs';
 import morePages16 from './pages-more16.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
+import { dateOf } from './dates.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src'), DIST = path.join(ROOT, 'dist');
@@ -96,6 +97,7 @@ function shell(o) {
 <title>${esc(o.path === '/' ? o.title : `${o.title} | ${SITE.name}`)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="${SITE.name}" href="${SITE.origin}/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(o.title)}">
@@ -455,7 +457,28 @@ for (const p of pages) {
 }
 const urls = pages.filter((p) => !p.noIndex && !p.robots).map((p) => p.path);
 const allUrls = pages.filter((p) => !p.noIndex).map((p) => p.path);
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE.origin}${u}</loc><lastmod>${dateOf(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+/* RSS — 네이버 서치어드바이저에 내는 용도. 안내 글 전문을 새것부터 (2026-12-25) */
+{
+  const abs = (h) => h.replace(/(href|src)="\//g, `$1="${SITE.origin}/`);
+  const rfc = (d) => new Date(`${d}T09:00:00+09:00`).toUTCString();
+  const cdata = (h) => `<![CDATA[${h.replace(/]]>/g, ']]&gt;')}]]>`;
+  const items = GUIDES.filter((g) => urls.includes(g.path)).map((g, i) => ({ g, i, d: dateOf(g.path) }))
+    .sort((a, b) => b.d.localeCompare(a.d) || a.i - b.i);
+  fs.writeFileSync(path.join(DIST, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${esc(SITE.name)}</title>
+<link>${SITE.origin}/</link>
+<description>${esc(SITE.desc)}</description>
+<language>ko</language>
+<lastBuildDate>${rfc(items[0].d)}</lastBuildDate>
+<atom:link href="${SITE.origin}/rss.xml" rel="self" type="application/rss+xml"/>
+${items.map(({ g, d }) => `<item><title>${esc(g.title)}</title><link>${SITE.origin}${g.path}</link><guid isPermaLink="true">${SITE.origin}${g.path}</guid><pubDate>${rfc(d)}</pubDate><description>${cdata(abs(`<p>${g.lead}</p>\n${g.body}`))}</description></item>`).join('\n')}
+</channel>
+</rss>
+`);
+}
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n\n#DaumWebMasterTool:7bb19cba2f96747b0db1ea0ee32b9acaea1cb71b717b61ecbf1e1a472847025f:XWSu46agU1ZL7AzpmFyrow==\n`);
 if (new URL(SITE.origin).hostname) fs.writeFileSync(path.join(DIST, 'CNAME'), new URL(SITE.origin).hostname + '\n');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
