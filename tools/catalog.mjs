@@ -152,7 +152,7 @@ export const CATS = [
     h1: '소리·녹음 도구',
     desc: 'MP3 자르기와 변환, 여러 녹음 합치기, 브라우저 녹음기, 잡음 줄이기, 녹음 받아쓰기 도구 모음. 녹음 파일은 기기 안에서만 처리합니다.',
     lead: '음악·녹음 파일 자르기와 합치기, 브라우저 녹음, 받아쓰기 도구입니다.',
-    tools: ['/mp4-to-mp3/', '/audio/', '/audio-merge/', '/recorder/', '/denoise/', '/loudness/', '/stt/', '/transcript/'],
+    tools: ['/mp4-to-mp3/', '/audio/', '/audio-merge/', '/recorder/', '/voice-change/', '/denoise/', '/loudness/', '/stt/', '/transcript/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>녹음에서 필요한 구간만 남기기, 아이폰 벨소리 만들기</td><td><a href="/audio/">음악·녹음 자르기·변환</a></td></tr>
@@ -178,7 +178,7 @@ export const CATS = [
     h1: '글자 도구',
     desc: '자기소개서 글자 수 세기, 수정 전후 글 비교, 끊긴 줄 정리, 사진 속 글자 뽑기(OCR), 글 읽어주기 도구 모음. 글자 수와 바이트 기준의 차이도 설명합니다.',
     lead: '글자 수 세기, 글 비교, 글 정리, 사진 속 글자 뽑기 도구입니다.',
-    tools: ['/count/', '/symbols/', '/name-en/', '/diff/', '/text-clean/', '/kakao-chat/', '/ocr/', '/tts/'],
+    tools: ['/count/', '/symbols/', '/name-en/', '/diff/', '/text-clean/', '/wordcloud/', '/kakao-chat/', '/ocr/', '/tts/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>자기소개서·지원서 칸의 글자 수 제한</td><td><a href="/count/">글자 수 세기</a></td></tr>
@@ -199,7 +199,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-unlock/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-unlock/', '/budget/', '/excel-calendar/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -258,6 +258,9 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/excel-calendar/': ['2027년 엑셀 달력', '공휴일 · 일정 입력', '달마다 한 시트, 일정이 저절로 보임'],
+  '/wordcloud/': ['워드클라우드 만들기', '한글 조사 떼고 세기', '자주 나온 낱말을 한 장 그림으로'],
+  '/voice-change/': ['음성 변조', '높게 · 낮게 · 로봇', '녹음한 목소리를 다르게 바꾸기'],
   '/form/handover/': ['인수인계서 양식', '퇴사 · 부서 이동', '맡던 일과 하던 일, 연락처까지 한 장'],
   '/form/privacy/': ['개인정보 동의서 양식', '수집 · 이용 · 제공', '꼭 알려야 할 네 가지가 든 동의서'],
   '/form/pledge/': ['각서 양식', '이행각서 · 서약서', '약속과 지키지 못했을 때를 적기'],
@@ -426,6 +429,9 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/excel-calendar/': '엑셀 달력 2027 엑셀달력 만들기 캘린더 일정표 xlsx 월간',
+  '/wordcloud/': '워드클라우드 단어구름 낱말 빈도 텍스트 분석 태그',
+  '/voice-change/': '음성변조 목소리 변조 변환 보이스체인저 로봇 목소리',
   '/form/handover/': '업무 인수인계서 퇴사 부서이동 인계',
   '/form/privacy/': '개인정보 수집 이용 동의서 활용 제공 제3자',
   '/form/pledge/': '각서 이행각서 서약서 지불각서',
