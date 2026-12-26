@@ -2,6 +2,7 @@
  * 찾은 곳은 눌러서 빼고, 빠진 곳은 끌어서 더한다 */
 import { $, $$, dropzone, loadPages, savePages, drawTo, loadScript, status, reveal, download, fmtBytes, baseName } from './common.js';
 import { findPII } from './pii.js';
+import { eraseLines, mergeBoxes } from './ocr-lines.js';
 
 const st = $('#status'), pv = $('#pv'), ed = $('#pm-ed');
 const MAX = 40; // 번호를 자동으로 찾는 쪽 수 한도
@@ -43,8 +44,10 @@ export function boxesFromLines(lines, W, H, kinds, whole) {
       }
       for (const [wi, [c0, c1]] of per) {
         const w = ln.words[wi], bb = w.bbox, n = w.text.length;
-        const cw = (bb.x1 - bb.x0) / n, padX = cw * 0.12, padY = (bb.y1 - bb.y0) * 0.18;
-        const x0 = bb.x0 + c0 * cw - padX, x1 = bb.x0 + (c1 + 1) * cw + padX;
+        const cw = (bb.x1 - bb.x0) / n, padX = cw * 0.25, padY = (bb.y1 - bb.y0) * 0.18;
+        // 글자마다 자리를 알면 그 자리로, 모르면 낱말 폭을 고르게 나눈다
+        const sy = w.syms && w.syms.length === n ? w.syms : null;
+        const x0 = (sy ? sy[c0].x0 : bb.x0 + c0 * cw) - padX, x1 = (sy ? sy[c1].x1 : bb.x0 + (c1 + 1) * cw) + padX;
         out.push({ x: Math.max(0, x0 / W), y: Math.max(0, (bb.y0 - padY) / H), w: Math.min(1, (x1 - x0) / W), h: Math.min(1, (bb.y1 - bb.y0 + padY * 2) / H), auto: true, name: h.name });
       }
     }
@@ -58,11 +61,16 @@ async function scan(i) {
   // 작은 사진은 키워야 숫자를 잘 읽는다
   const k = Math.max(1, Math.min(2.5, 2000 / Math.max(c.width, c.height)));
   const img = k > 1 ? drawTo(c, c.width * k, c.height * k) : c;
-  const { data } = await w.recognize(img, {}, { blocks: true });
-  const lines = [];
-  for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) lines.push({ words: l.words.map((x) => ({ text: x.text, bbox: x.bbox })) });
-  const kinds = new Set($$('input[name=kind]').filter((x) => x.checked).map((x) => x.value));
-  return boxesFromLines(lines, img.width, img.height, kinds, $('#whole').checked).map((b) => ({ ...b, mode: mode() }));
+  const kinds = new Set($$('input[name=kind]').filter((x) => x.checked).map((x) => x.value)), all = [];
+  // 한 번은 있는 그대로, 한 번은 표의 줄을 없애고 흩어진 글자로 읽는다. 한 번이라도 나오면 가린다
+  for (const [pic, psm] of [[img, '3'], [eraseLines(img), '11']]) {
+    await w.setParameters({ tessedit_pageseg_mode: psm });
+    const { data } = await w.recognize(pic, {}, { blocks: true });
+    const lines = [];
+    for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) lines.push({ words: l.words.map((x) => ({ text: x.text, bbox: x.bbox, syms: x.symbols && x.symbols.map((y) => y.bbox) })) });
+    all.push(...boxesFromLines(lines, img.width, img.height, kinds, $('#whole').checked));
+  }
+  return mergeBoxes(all).map((b) => ({ ...b, mode: mode() }));
 }
 
 function apply(g, W, H, list) {
@@ -118,7 +126,7 @@ async function rescan() {
     preview();
     if (doc.pages.length > MAX) { cur = MAX; preview(); reveal(pv); status(st, `앞 ${MAX}쪽에서 ${found}곳을 가렸습니다. ${MAX + 1}쪽부터는 찾지 않았으니 직접 끌어서 가리세요.`, 'err'); $('#again').disabled = false; return; }
     if (found) reveal(pv);
-    status(st, found ? `${found}곳을 찾아 가렸습니다. 주황 테두리를 누르면 빠지고, 끌면 더 가립니다.${more ? ` 한 번에 한 개씩이라 나머지 ${more}개는 따로 넣으세요.` : ''}` : '자동으로 찾지 못했습니다. 사진이 흐리거나 기울었을 수 있습니다. 가릴 곳을 직접 끌어서 표시하세요.', found ? 'ok' : 'err');
+    status(st, found ? `${found}곳을 찾아 가렸습니다. 못 찾은 번호가 있을 수 있으니 저장하기 전에 꼭 확인하세요. 빠진 곳은 끌어서 가리고, 잘못 가린 곳은 누르면 빠집니다.${more ? ` 한 번에 한 개씩이라 나머지 ${more}개는 따로 넣으세요.` : ''}` : '자동으로 찾지 못했습니다. 사진이 흐리거나 기울었을 수 있습니다. 가릴 곳을 직접 끌어서 표시하세요.', found ? 'ok' : 'err');
   } catch (e) { console.error(e); status(st, '글자를 읽지 못했습니다. 가릴 곳을 직접 끌어서 표시하세요.', 'err'); }
   $('#again').disabled = false;
 }
