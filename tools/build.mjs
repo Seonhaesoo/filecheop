@@ -478,7 +478,9 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="
   const abs = (h) => h.replace(/(href|src)="\//g, `$1="${SITE.origin}/`);
   const rfc = (d) => new Date(`${d}T09:00:00+09:00`).toUTCString();
   const cdata = (h) => `<![CDATA[${h.replace(/]]>/g, ']]&gt;')}]]>`;
-  const items = GUIDES.filter((g) => urls.includes(g.path)).map((g, i) => ({ g, i, d: dateOf(g.path) }))
+  // 2026-12-27 도구·양식 쪽도 새것부터 80개까지 — 네이버가 새 주소를 여기서 읽는다
+  const news = pages.filter((p) => p.app && p.body && p.lead && urls.includes(p.path) && dateOf(p.path) >= '2026-12-27').slice(0, 80);
+  const items = [...GUIDES.filter((g) => urls.includes(g.path)), ...news].map((g, i) => ({ g, i, d: dateOf(g.path) }))
     .sort((a, b) => b.d.localeCompare(a.d) || a.i - b.i);
   fs.writeFileSync(path.join(DIST, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
