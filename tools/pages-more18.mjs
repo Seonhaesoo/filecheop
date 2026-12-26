@@ -104,6 +104,33 @@ export default function morePages18({ drop }) {
       ],
     },
     {
+      path: '/hwp-word/', title: '한글 워드 변환 무료, HWP를 docx로·워드를 한글(hwpx)로', h1: '한글 ↔ 워드 변환',
+      desc: '한글(hwp·hwpx)을 워드(docx)로, 워드를 한글(hwpx)로 바꿉니다. 글자와 표를 옮겨 바로 고칠 수 있습니다. 한글이나 워드 프로그램이 없어도 되고 파일을 서버로 보내지 않습니다.',
+      lead: '한글 파일을 넣으면 워드로, 워드 파일을 넣으면 한글로 바꿉니다.',
+      app: true, script: 'hwp-word.js',
+      tool: `${drop('.hwp,.hwpx,.docx', '문서 선택', 'hwp · hwpx · docx', false)}
+<p class="spec" id="fname"></p>
+<div class="row"><button class="btn" id="make" type="button" disabled>바꾸기</button></div>
+<p class="status" id="status" hidden></p>`,
+      body: `<h2>옮겨지는 것</h2>
+<div class="tbl"><table><tr><th></th><th>한글 → 워드</th><th>워드 → 한글</th></tr>
+<tr><td>글자와 문단</td><td>됨</td><td>됨</td></tr>
+<tr><td>표와 합친 칸</td><td>됨</td><td>됨</td></tr>
+<tr><td>글자 크기·굵게, 정렬</td><td>됨 (문단마다 하나)</td><td>제목 크기와 굵게만</td></tr>
+<tr><td>쪽 나눔</td><td>됨</td><td>옮기지 않음</td></tr>
+<tr><td>사진, 글꼴, 색, 머리글, 글 상자</td><td>옮기지 않음</td><td>옮기지 않음</td></tr></table></div>
+<h2>프로그램이 있다면</h2>
+<p>한글 프로그램이 깔려 있으면 docx를 바로 열 수 있고, 「다른 이름으로 저장」에서 docx를 고르면 사진과 글꼴까지 더 많이 남습니다. 이 도구는 받은 파일을 열 프로그램이 없거나, 내용만 빨리 옮겨 고쳐야 할 때 맞습니다.</p>
+<h2>내기 전에 볼 것</h2>
+<ul><li>표의 칸 너비와 줄바꿈</li><li>빠진 사진. 몇 장이 빠졌는지 끝나면 알려 줍니다</li><li>번호 매긴 목록의 번호</li></ul>
+<p>모양이 그대로여야 하고 고칠 일이 없다면 <a href="/hwp-pdf/">HWP를 PDF로</a> 바꾸는 편이 맞습니다. PDF만 있다면 <a href="/pdf-to-hwp/">PDF를 한글로</a>, <a href="/pdf-to-word/">PDF를 워드로</a>를 쓰세요.</p>`,
+      faq: [
+        ['hwp로는 저장이 안 되나요?', 'hwpx로 저장합니다. 한글 2014 이후 버전에서 열리고, 열어서 「다른 이름으로 저장」을 누르면 hwp로 바꿀 수 있습니다.'],
+        ['비밀번호가 걸린 문서도 되나요?', '안 됩니다. 비밀번호를 풀고 저장한 뒤 넣으세요. 배포용으로 막아 둔 한글 문서도 바꾸지 않습니다.'],
+        ['doc 파일은요?', '옛 워드 형식은 읽지 못합니다. 워드에서 docx로 다시 저장하세요.'],
+      ],
+    },
+    {
       path: '/doc-compress/', title: '한글 파일 용량 줄이기, PPT·워드·엑셀 용량도 한 번에', h1: '한글·PPT 파일 용량 줄이기',
       desc: '한글(hwp·hwpx), PPT(pptx), 워드(docx), 엑셀(xlsx) 안에 든 사진만 줄여 용량을 낮춥니다. 글과 표는 그대로이고, 줄인 뒤에도 고칠 수 있는 같은 형식으로 저장됩니다.',
       lead: '사진이 많이 든 문서일수록 크게 줄어듭니다. 여러 개를 한 번에 넣어도 됩니다.',

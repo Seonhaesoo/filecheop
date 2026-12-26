@@ -5,9 +5,9 @@ import { sendTo } from './handoff.js';
 const st = $('#status'), box = $('#pc-to');
 const FROM = [
   [(f) => isPdf(f), 'PDF', [['/pdf-to-hwp/', '한글(hwpx)로', '글자와 표'], ['/pdf-to-word/', '워드(docx)로', '글자와 표'], ['/pdf-to-excel/', '엑셀(xlsx)로', '표를 칸에 맞춰'], ['/pdf-to-ppt/', 'PPT(pptx)로', '쪽마다 한 장'], ['/pdf-to-jpg/', 'JPG·PNG로', '쪽마다 사진'], ['/pdf-text/', '글자만(txt)', '복사·저장']]],
-  [(f) => /\.hwpx?$/i.test(f.name), '한글 파일', [['/hwp-pdf/', 'PDF로', '모양 그대로'], ['/hwp/', '열어 보기', '글자 복사']]],
+  [(f) => /\.hwpx?$/i.test(f.name), '한글 파일', [['/hwp-pdf/', 'PDF로', '모양 그대로'], ['/hwp-word/', '워드(docx)로', '글자와 표'], ['/hwp/', '열어 보기', '글자 복사']]],
   [(f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(f.name), '사진', [['/img2pdf/', 'PDF로', '여러 장을 한 파일로'], ['/convert/', 'JPG·PNG로', '형식 바꾸기']]],
-  [(f) => /\.docx$/i.test(f.name), '워드 파일', [['/word/', '열어서 PDF로', '인쇄 창에서 PDF 저장']]],
+  [(f) => /\.docx$/i.test(f.name), '워드 파일', [['/word/', '열어서 PDF로', '인쇄 창에서 PDF 저장'], ['/hwp-word/', '한글(hwpx)로', '글자와 표']]],
   [(f) => /\.(xlsx|xls|csv|ods)$/i.test(f.name), '엑셀 파일', [['/excel/', '열어서 PDF로', '인쇄 창에서 PDF 저장'], ['/excel-image/', '사진으로', '표를 PNG로']]],
   [(f) => /\.pptx$/i.test(f.name), 'PPT 파일', [['/ppt/', '열어 보기', '글자·그림 꺼내기']]],
   [(f) => /\.(txt|md)$/i.test(f.name) || f.type === 'text/plain', '글 파일', [['/text-pdf/', 'PDF로', '한글 글꼴로']]],

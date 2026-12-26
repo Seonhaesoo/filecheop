@@ -195,7 +195,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -234,6 +234,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/hwp-word/': ['한글 ↔ 워드 변환', 'hwp → docx · docx → hwpx', '한글을 워드로, 워드를 한글로'],
   '/symbols/': ['특수문자·이모지 복사', '별 · 하트 · 화살표', '눌러서 복사하는 특수문자와 이모지'],
   '/draw/': ['추첨기·제비뽑기', '엑셀 목록 · 번호', '당첨자·번호·순서·조를 무작위로'],
   '/capture/': ['PC 화면 캡처', '자르기 · PNG · JPG', '화면을 찍어 필요한 자리만 저장'],
@@ -368,6 +369,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/hwp-word/': '한글 워드 변환 hwp docx hwpx doc 워드 한글 변환',
   '/symbols/': '특수문자 특수기호 이모지 이모티콘 별 하트 화살표 체크 당구장 참고표',
   '/draw/': '추첨 추첨기 제비뽑기 당첨자 랜덤 뽑기 번호 뽑기 사다리 룰렛 조 나누기 순서 로또',
   '/capture/': '화면 캡처 캡쳐 스크린샷 화면캡쳐 단축키 프린트스크린',
