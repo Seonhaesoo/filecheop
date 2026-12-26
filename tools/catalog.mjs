@@ -220,7 +220,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/daily-plan/', '/shift/', '/calendar/', '/typing/', '/paper/', '/device-test/', '/gpa/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/daily-plan/', '/shift/', '/calendar/', '/typing/', '/paper/', '/math-sheet/', '/device-test/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -258,6 +258,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/math-sheet/': ['구구단표·연산 문제지', '덧셈 · 뺄셈 · 나눗셈', '정답이 붙은 문제지를 새로 뽑아 인쇄'],
   '/birthday-card/': ['생일 축하 카드·메시지', '부모님 · 친구 · 연인', '문구를 골라 케이크·풍선·꽃 카드로'],
   '/form/meal/': ['일주일 식단표', '아침 · 점심 · 저녁', '장 볼 것까지 적는 한 주 식단'],
   '/form/trip/': ['여행 일정표 양식', '계획표 · 준비물', '날짜별 일정과 돈, 예약 번호를 한 장에'],
@@ -435,6 +436,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/math-sheet/': '구구단 구구단표 곱셈 덧셈 뺄셈 나눗셈 연산 수학 문제지 학습지 초등',
   '/birthday-card/': '생일카드 생일축하 메시지 문구 생신 축하 카드 인사말 편지',
   '/form/meal/': '식단표 주간식단표 일주일식단표 다이어트 가정 어린이집 메뉴',
   '/form/trip/': '여행일정표 여행계획표 여행 계획 준비물 스케줄',

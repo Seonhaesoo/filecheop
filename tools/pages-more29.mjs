@@ -1,4 +1,4 @@
-/* 서른째 묶음 — 생일 축하 카드와 문구 */
+/* 서른째 묶음 — 생일 축하 카드와 문구, 구구단표·연산 문제지 */
 export const BIRTH = [
   ['부모님', ['엄마, 생신 축하드려요.\n올해는 제가 더 자주 전화할게요.', '아버지, 생신 축하드립니다.\n늘 먼저 일어나 문 열어 주시던 모습을 기억합니다.', '생신 축하드려요.\n이번 주말에 미역국 끓이러 갈게요.', '두 분 덕분에 제가 여기까지 왔습니다.\n오래오래 건강하세요.']],
   ['친구', ['생일 축하해!\n올해도 너랑 웃을 일이 많았으면 좋겠다.', '또 한 살 먹었네. 축하한다.\n밥은 내가 살게, 날짜만 골라.', '생일 축하해.\n힘들 때 제일 먼저 와 준 사람, 고마워.', '오늘은 네가 하고 싶은 것만 해.\n생일이니까.']],
@@ -11,8 +11,34 @@ export const BIRTH = [
 
 export default function morePages29({ drop }) {
   const radios = (name, list, on) => `<div class="radios">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
-  const row = (t, c) => `<div class="frow"><span class="frow-l">${t}</span><div class="frow-c">${c}</div></div>`;
-  return [{
+  const row = (t, c, at = '') => `<div class="frow"${at}><span class="frow-l">${t}</span><div class="frow-c">${c}</div></div>`;
+  const M = {
+    path: '/math-sheet/', title: '구구단표 인쇄·덧셈 뺄셈 문제지 만들기 (정답 포함 PDF)', h1: '구구단표 · 연산 문제지',
+    desc: '2단부터 9단까지 구구단표를 A4 한 장으로 인쇄하고, 빈칸 구구단과 덧셈·뺄셈·곱셈·나눗셈 문제지를 만듭니다. 문제는 누를 때마다 새로 나오고 정답지가 함께 저장됩니다.',
+    lead: '종류를 고르면 바로 문제가 나옵니다. 정답지는 PDF 뒤쪽에 붙습니다.',
+    app: true, script: 'math-sheet.js',
+    tool: `${row('종류', radios('msk', [['table', '구구단표'], ['mul', '곱셈'], ['add', '덧셈'], ['sub', '뺄셈'], ['div', '나눗셈']], 'table'))}
+${row('빈칸', radios('msb', [['0', '없음 (외우기)'], ['30', '조금'], ['60', '많이'], ['100', '모두']], '0'), ' data-ms="table"')}
+${row('몇 단', `<div class="row">${[2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<label class="chk"><input type="checkbox" name="msd" value="${d}" checked> ${d}단</label>`).join('')}</div>`, ' data-ms="mul div" hidden')}
+${row('어렵기', radios('msl', [['1', '한 자리'], ['2', '두 자리, 받아올림·내림 없음'], ['3', '두 자리, 받아올림·내림 있음'], ['4', '세 자리']], '1'), ' data-ms="add sub" hidden')}
+${row('모양', radios('msv', [['h', '가로셈'], ['v', '세로셈']], 'h'), ' data-ms="add sub" hidden')}
+${row('문제 수', radios('msc', [['20', '20'], ['30', '30'], ['40', '40']], '20') + '<label style="display:flex;align-items:center;gap:8px;margin-top:10px">장수 <input id="ms-n" type="number" min="1" max="20" value="1" inputmode="numeric" style="width:80px"></label>', ' data-ms="mul add sub div" hidden')}
+${row('제목', '<input id="ms-t" type="text" maxlength="24" placeholder="새봄이의 하루 한 장" aria-label="제목" style="width:100%">')}
+<div class="row"><button type="button" class="btn ghost" id="ms-new">문제 다시 내기</button><label class="chk"><input type="checkbox" id="ms-key"> 정답 보기</label></div>
+<p class="spec" id="ms-info" aria-live="polite"></p>
+<div class="tt-prev"><canvas id="ms-cv" width="1050" height="1485" role="img" aria-label="문제지 미리보기" style="max-width:480px"></canvas></div>
+<div class="row"><button type="button" class="btn" id="ms-pdf">PDF 저장</button></div>
+<p class="status" id="status" hidden></p>`,
+    body: `<h2>구구단 외우는 순서</h2>
+<ol><li>2단과 5단. 끝자리가 되풀이되어 금방 익힙니다</li><li>3단과 4단. 4단은 2단을 두 번 더한 값입니다</li><li>9단. 십의 자리와 일의 자리를 더하면 늘 9입니다 (9 × 7 = 63, 6 + 3)</li><li>6단, 7단, 8단. 앞에서 외운 것을 뒤집으면 남는 것은 6×6, 6×7, 6×8, 7×7, 7×8, 8×8 여섯 개뿐입니다</li></ol>
+<h2>빈칸 구구단 쓰는 법</h2>
+<p>처음에는 빈칸 「조금」으로 시작해 막히는 단을 찾습니다. 그다음 「곱셈」에서 그 단만 골라 스무 문제를 풉니다. 같은 장을 다시 풀기보다 「문제 다시 내기」로 새로 뽑으세요.</p>
+<h2>덧셈과 뺄셈</h2>
+<p>「받아올림·내림 없음」이 막힘없이 풀리면 「있음」으로 넘어갑니다. 자릿값이 헷갈리면 세로셈으로 바꾸면 줄이 맞습니다. 뺄셈은 답이 0보다 작아지지 않게 나옵니다.</p>
+<p>숫자를 바르게 쓰는 연습은 <a href="/paper/">따라쓰기 종이</a>, 다 푼 날은 <a href="/sticker-board/">칭찬스티커판</a>, 하루 공부 시간은 <a href="/timer/">타이머</a>를 쓰세요.</p>`,
+    faq: [['문제마다 답이 맞나요?', '문제와 정답을 같은 계산에서 만들어 어긋나지 않습니다. 「정답 보기」를 켜면 화면에서도 볼 수 있습니다.'], ['나눗셈에 나머지가 있나요?', '구구단으로 풀리는, 나머지 없는 문제만 나옵니다.'], ['정답 없이 인쇄하려면?', 'PDF를 인쇄할 때 앞쪽 문제지 장만 고르세요. 문제지가 먼저, 정답이 뒤에 있습니다.']],
+  };
+  return [M, {
     path: '/birthday-card/', title: '생일 축하 메시지·생일 축하 카드 만들기 (부모님·친구·연인 문구)', h1: '생일 축하 카드 · 메시지',
     desc: '받는 사람에 맞는 생일 축하 메시지를 골라 복사하거나, 케이크·풍선·꽃 그림이나 내 사진에 얹어 생일 카드로 만듭니다. 카톡으로 보낼 그림이 바로 저장됩니다.',
     lead: '아래 문구에서 「카드에 넣기」를 누르면 그림에 들어갑니다. 이름이나 함께한 일을 한 줄 바꾸면 훨씬 좋아집니다.',
