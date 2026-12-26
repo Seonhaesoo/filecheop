@@ -5,7 +5,8 @@ import { loadKrFont, fitGlyphs, newKrDoc, drawText, wrap } from './kr-pdf.js';
 const A4 = [595.28, 841.89], M = 56, TOP = 52, BOT = 46, CW = A4[0] - 2 * M; // pt
 const xesc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '');
 const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-const widths = (t) => { const s = t.cols.reduce((a, b) => a + b, 0); return t.cols.map((c) => (c / s) * CW); };
+const LW = A4[1] - 2 * M; // 가로 용지의 글 폭
+const widths = (t, full = CW) => { const s = t.cols.reduce((a, b) => a + b, 0); return t.cols.map((c) => (c / s) * full * (t.w || 1)); };
 
 /* 표의 칸마다 자리(열·줄)를 정한다. rs(세로 합침)로 덮인 자리는 건너뛴다 */
 export function place(t) {
@@ -88,18 +89,19 @@ export async function toPdf(blocks, title, say = () => {}) {
 }
 
 /* ═══ 워드 ═══ */
-export async function toDocx(blocks, title) {
+export async function toDocx(blocks, title, { land = false } = {}) {
+  const FW = land ? LW : CW;
   const tw = (pt) => Math.round(pt * 20), imgs = [];
   const rpr = (sz, b) => `<w:rPr>${b ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${Math.round(sz * 2)}"/><w:szCs w:val="${Math.round(sz * 2)}"/></w:rPr>`;
   const run = (s, sz, b) => String(s ?? '').split('\n').map((l, i) => `<w:r>${rpr(sz, b)}${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${xesc(l)}</w:t></w:r>`).join('');
   const jc = { l: 'left', c: 'center', r: 'right' };
-  const par = (inner, al, bf = 0, af = 0, line = 0) => `<w:p><w:pPr><w:spacing w:before="${tw(bf)}" w:after="${tw(af)}"${line ? ` w:line="${line}" w:lineRule="auto"` : ''}/><w:jc w:val="${jc[al || 'l']}"/></w:pPr>${inner}</w:p>`;
+  const par = (inner, al, bf = 0, af = 0, line = 0, brk = 0) => `<w:p><w:pPr>${brk ? '<w:pageBreakBefore/>' : ''}<w:spacing w:before="${tw(bf)}" w:after="${tw(af)}"${line ? ` w:line="${line}" w:lineRule="auto"` : ''}/><w:jc w:val="${jc[al || 'l']}"/></w:pPr>${inner}</w:p>`;
   const pic = (im, w, h) => {
     const id = imgs.push(im), ex = Math.round(w * 12700), ey = Math.round(h * 12700);
     return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${ex}" cy="${ey}"/><wp:docPr id="${id}" name="사진${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="사진${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${ex}" cy="${ey}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   };
   const table = (k) => {
-    const cw = widths(k).map(tw), { busy } = place(k), sz = k.sz || 10;
+    const cw = widths(k, FW).map(tw), { busy } = place(k), sz = k.sz || 10;
     const bd = k.nb ? 'none' : 'single';
     const rows = k.rows.map((r, y) => {
       let x = 0, cells = '';
@@ -120,13 +122,13 @@ export async function toDocx(blocks, title) {
   };
   let body = '', prevTable = false;
   for (const k of blocks) {
-    if (k.rows) { if (prevTable) body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>`; body += table(k); prevTable = true; continue; }
+    if (k.rows) { if (k.brk) body += '<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'; else if (prevTable) body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>`; body += table(k); prevTable = true; continue; }
     prevTable = false;
     if (k.gap) body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${tw(k.gap)}" w:lineRule="exact"/></w:pPr></w:p>`;
-    else body += par(run(k.p, k.sz || 11, k.b), k.al, k.bf, k.af, Math.round((k.lh || 1.7) * 200));
+    else body += par(run(k.p, k.sz || 11, k.b), k.al, k.bf, k.af, Math.round((k.lh || 1.7) * 200), k.brk);
   }
   if (prevTable) body += '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
-  const doc = `${HEAD}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${tw(TOP)}" w:right="${tw(M)}" w:bottom="${tw(BOT)}" w:left="${tw(M)}" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const doc = `${HEAD}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr>${land ? '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' : '<w:pgSz w:w="11906" w:h="16838"/>'}<w:pgMar w:top="${tw(TOP)}" w:right="${tw(M)}" w:bottom="${tw(BOT)}" w:left="${tw(M)}" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles = `${HEAD}<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="맑은 고딕" w:hAnsi="맑은 고딕" w:eastAsia="맑은 고딕" w:cs="맑은 고딕"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="ko-KR" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
   const O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PK = 'http://schemas.openxmlformats.org/package/2006';
   const b = (s) => new Blob([s]);
@@ -143,17 +145,18 @@ export async function toDocx(blocks, title) {
 
 /* ═══ 한글(HWPX) ═══ 단위 HWPUNIT = 1/100pt. 글자 모양·문단 모양은 쓴 것만 차례로 등록한다 */
 const NS = ['ha="http://www.hancom.co.kr/hwpml/2011/app"', 'hp="http://www.hancom.co.kr/hwpml/2011/paragraph"', 'hp10="http://www.hancom.co.kr/hwpml/2016/paragraph"', 'hs="http://www.hancom.co.kr/hwpml/2011/section"', 'hc="http://www.hancom.co.kr/hwpml/2011/core"', 'hh="http://www.hancom.co.kr/hwpml/2011/head"', 'hpf="http://www.hancom.co.kr/schema/2011/hpf"', 'dc="http://purl.org/dc/elements/1.1/"', 'opf="http://www.idpf.org/2007/opf/"', 'hwpunitchar="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar"', 'config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"'].map((s) => 'xmlns:' + s).join(' ');
-export async function toHwpx(blocks, title) {
+export async function toHwpx(blocks, title, { land = false } = {}) {
+  const FW = land ? LW : CW;
   const U = (pt) => Math.round(pt * 100), LANG = ['hangul', 'latin', 'hanja', 'japanese', 'other', 'symbol', 'user'];
   const chars = [], paras = [];
   const reg = (list, key) => { let i = list.indexOf(key); if (i < 0) i = list.push(key) - 1; return i; };
   const cId = (sz, b) => reg(chars, `${sz}|${b ? 1 : 0}`), pId = (al, bf = 0, af = 0, lh = 160) => reg(paras, `${al || 'l'}|${bf}|${af}|${lh}`);
   cId(10, 0); pId('l');
   let pid = 0, tid = 1000;
-  const P = (inner, para) => `<hp:p id="${pid++}" paraPrIDRef="${para}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">${inner}</hp:p>`;
+  const P = (inner, para, brk = 0) => `<hp:p id="${pid++}" paraPrIDRef="${para}" styleIDRef="0" pageBreak="${brk ? 1 : 0}" columnBreak="0" merged="0">${inner}</hp:p>`;
   const R = (s, sz, b) => `<hp:run charPrIDRef="${cId(sz, b)}"><hp:t>${xesc(s)}</hp:t></hp:run>`;
   const table = (k) => {
-    const cw = widths(k).map(U), { items } = place(k), sz = k.sz || 10, sum = (a) => a.reduce((x, y) => x + y, 0), bf = k.nb ? 1 : 3;
+    const cw = widths(k, FW).map(U), { items } = place(k), sz = k.sz || 10, sum = (a) => a.reduce((x, y) => x + y, 0), bf = k.nb ? 1 : 3;
     // 줄 높이 — 한글이 다시 재기 전에도 글이 잘려 보이지 않게 줄 수를 어림해 넉넉히 잡는다
     const lines = (it) => { const w = sum(cw.slice(it.x, it.x + it.cs)) / 100 - 10.2, z = it.c.sz || sz; return String(it.c.s ?? '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e7f ? 1 : 0.55), 0) * z / w)), 0) * z * 1.4 + 3; };
     const hs = k.rows.map((r, y) => U(Math.max(r.h || 22, ...items.filter((t) => t.y === y && t.rs === 1).map(lines))));
@@ -166,13 +169,13 @@ export async function toHwpx(blocks, title) {
   let body = '';
   const plain = [];
   blocks.forEach((k) => {
-    if (k.rows) { body += P(table(k) + '<hp:run charPrIDRef="0"><hp:t></hp:t></hp:run>', pId('l', 0, 0, 100)); k.rows.forEach((r) => plain.push(r.c.map((c) => c.s ?? '').join(' '))); return; }
+    if (k.rows) { body += P(table(k) + '<hp:run charPrIDRef="0"><hp:t></hp:t></hp:run>', pId('l', 0, 0, 100), k.brk); k.rows.forEach((r) => plain.push(r.c.map((c) => c.s ?? '').join(' '))); return; }
     if (k.gap) { body += P(R('', Math.max(2, Math.round(k.gap)), 0), pId('l', 0, 0, 100)); return; }
     const ls = String(k.p ?? '').split('\n');
-    ls.forEach((l, i) => { body += P(R(l, k.sz || 11, k.b), pId(k.al, i ? 0 : k.bf || 0, i === ls.length - 1 ? k.af || 0 : 0, Math.round((k.lh || 1.7) * 100))); plain.push(l); });
+    ls.forEach((l, i) => { body += P(R(l, k.sz || 11, k.b), pId(k.al, i ? 0 : k.bf || 0, i === ls.length - 1 ? k.af || 0 : 0, Math.round((k.lh || 1.7) * 100)), k.brk && !i); plain.push(l); });
   });
   const note = (tag, len, place2, sp) => `<hp:${tag}><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="${len}" type="SOLID" width="0.12 mm" color="#000000"/><hp:noteSpacing betweenNotes="${sp}" belowLine="567" aboveLine="850"/><hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="${place2}" beneathText="0"/></hp:${tag}>`;
-  const sec = `<hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="WIDELY" width="59528" height="84188" gutterType="LEFT_ONLY"><hp:margin header="1400" footer="1400" gutter="0" left="${U(M)}" right="${U(M)}" top="${U(TOP) - 1400}" bottom="${U(BOT) - 1400}"/></hp:pagePr>${note('footNotePr', -1, 'EACH_COLUMN', 283)}${note('endNotePr', 14692344, 'END_OF_DOCUMENT', 0)}${['BOTH', 'EVEN', 'ODD'].map((t) => `<hp:pageBorderFill type="${t}" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>`).join('')}</hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl></hp:run>`;
+  const sec = `<hp:run charPrIDRef="0"><hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="0" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0"><hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/><hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/><hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/><hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/><hp:pagePr landscape="${land ? 'NARROWLY' : 'WIDELY'}" width="59528" height="84188" gutterType="LEFT_ONLY"><hp:margin header="1400" footer="1400" gutter="0" left="${U(M)}" right="${U(M)}" top="${U(TOP) - 1400}" bottom="${U(BOT) - 1400}"/></hp:pagePr>${note('footNotePr', -1, 'EACH_COLUMN', 283)}${note('endNotePr', 14692344, 'END_OF_DOCUMENT', 0)}${['BOTH', 'EVEN', 'ODD'].map((t) => `<hp:pageBorderFill type="${t}" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>`).join('')}</hp:secPr><hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl></hp:run>`;
   body = body.replace(/^(<hp:p [^>]*>)/, (m) => m + sec);
   const section = `${HEAD}<hs:sec ${NS}>${body}</hs:sec>`;
 

@@ -3,7 +3,7 @@
  * 묶음 안 순서는 많이 쓰는 것부터. 도구 주소는 바꾸지 않는다 */
 
 /* 첫 화면 맨 위 「자주 찾는 도구」 */
-export const POPULAR = ['/compress/', '/pdf-merge/', '/photo/', '/heic/', '/img2pdf/', '/scan/', '/redact/', '/pdf-write/'];
+export const POPULAR = ['/compress/', '/pdf-merge/', '/pdf-convert/', '/photo/', '/form/resume/', '/hwp/', '/bg-remove/', '/count/'];
 
 /* 묶음 — nav: 머리 메뉴에 쓰는 짧은 이름, blurb: 첫 화면 한 줄 설명, 나머지는 묶음 안내 쪽 */
 export const CATS = [
@@ -14,7 +14,7 @@ export const CATS = [
     h1: 'PDF 도구',
     desc: 'PDF 합치기, 나누기, 용량 줄이기, 페이지 편집, 양식 글자 쓰기, 서명·도장, 비밀번호 도구 모음. 상황별로 쓸 도구를 표로 정리했습니다.',
     lead: 'PDF 합치기·나누기·용량 줄이기와 양식 작성, 서명, 비밀번호 도구를 모았습니다.',
-    tools: ['/compress/', '/pdf-merge/', '/pdf-split/', '/pdf-edit/', '/pdf-to-jpg/', '/img2pdf/', '/pdf-write/', '/text-pdf/', '/pdf-sign/', '/pdf-annotate/', '/pdf-number/', '/pdf-lock/', '/pdf-nup/', '/pdf-gray/', '/pdf-crop/', '/pdf-a4/', '/pdf-to-word/', '/pdf-compare/', '/pdf-text/'],
+    tools: ['/compress/', '/pdf-merge/', '/pdf-convert/', '/pdf-split/', '/pdf-edit/', '/pdf-to-jpg/', '/img2pdf/', '/pdf-to-hwp/', '/pdf-to-word/', '/pdf-to-excel/', '/pdf-to-ppt/', '/pdf-write/', '/text-pdf/', '/pdf-sign/', '/pdf-annotate/', '/pdf-number/', '/pdf-lock/', '/pdf-nup/', '/pdf-gray/', '/pdf-crop/', '/pdf-a4/', '/pdf-compare/', '/pdf-text/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>"○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a>. 그래도 크면 <a href="/pdf-split/">PDF 나누기</a></td></tr>
@@ -22,7 +22,7 @@ export const CATS = [
 <tr><td>필요 없는 쪽 빼기, 순서 바꾸기</td><td><a href="/pdf-edit/">PDF 페이지 편집</a></td></tr>
 <tr><td>PDF 신청서를 인쇄 없이 채울 때</td><td><a href="/pdf-write/">PDF에 글자 쓰기</a>. 서명·도장은 <a href="/pdf-sign/">PDF에 서명·도장 붙이기</a></td></tr>
 <tr><td>사진 파일만 받는 사이트</td><td><a href="/pdf-to-jpg/">PDF를 JPG로</a></td></tr>
-<tr><td>내용을 고쳐 쓰거나 옮겨 적을 때</td><td><a href="/pdf-to-word/">PDF를 워드로</a>, <a href="/pdf-text/">PDF에서 글자만 뽑기</a></td></tr>
+<tr><td>내용을 고쳐 쓰거나 옮겨 적을 때</td><td><a href="/pdf-to-hwp/">PDF를 한글로</a>, <a href="/pdf-to-excel/">PDF를 엑셀로</a>, <a href="/pdf-to-word/">PDF를 워드로</a>, <a href="/pdf-text/">PDF에서 글자만 뽑기</a></td></tr>
 <tr><td>수정본에서 바뀐 곳 찾기</td><td><a href="/pdf-compare/">PDF 두 개 비교하기</a></td></tr>
 <tr><td>인쇄 종이·잉크 아끼기</td><td><a href="/pdf-nup/">PDF 모아찍기</a>, <a href="/pdf-gray/">PDF 흑백 변환</a></td></tr>
 </table></div>
@@ -193,7 +193,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -232,6 +232,11 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/pdf-convert/': ['PDF 변환', '한글 · 워드 · 엑셀 · JPG', 'PDF를 다른 파일로, 다른 파일을 PDF로'],
+  '/pdf-to-hwp/': ['PDF를 한글로', 'PDF → hwpx', 'PDF 글자와 표를 한글 파일로 옮기기'],
+  '/pdf-to-excel/': ['PDF를 엑셀로', 'PDF → xlsx', 'PDF 표를 계산되는 엑셀 표로'],
+  '/pdf-to-ppt/': ['PDF를 PPT로', 'PDF → pptx', 'PDF 쪽마다 슬라이드 한 장으로'],
+  '/doc-compress/': ['한글·PPT 용량 줄이기', 'hwp · pptx · docx · xlsx', '문서 속 사진만 줄여 같은 형식으로'],
   '/form/resignation/': ['사직서 양식', 'PDF · 워드 · 한글', '사유를 골라 넣고 바로 저장'],
   '/form/resume/': ['이력서 양식', '사진 넣기 · 한 장', '알바·신입용 한 장짜리 이력서'],
   '/form/loan/': ['차용증 양식', '한글 금액 · 이자', '빌린 돈과 갚는 날을 적은 차용증'],
@@ -271,7 +276,7 @@ export const TOOLS = {
   '/pdf-a4/': ['PDF 쪽 크기 A4로', '크기 통일 · 글자 그대로', '제각각인 스캔·캡처 쪽을 모두 A4로'],
   '/text-pdf/': ['글을 PDF로', '한글 글꼴 · 여백', '메모장 글·붙여 넣은 글을 PDF 문서로'],
   '/pdf-crop/': ['PDF 여백 자르기', '자동 · 글자 그대로', '쪽마다 남는 흰 여백 없애기'],
-  '/pdf-to-word/': ['PDF를 워드로', 'PDF → docx', 'PDF 글자를 워드 문서로 옮기기'],
+  '/pdf-to-word/': ['PDF를 워드로', 'PDF → docx', 'PDF 글자와 표를 워드 문서로 옮기기'],
   '/pdf-compare/': ['PDF 두 개 비교하기', '수정 전후', '계약서·견적서에서 바뀐 글자 찾기'],
   '/pdf-text/': ['PDF에서 글자만 뽑기', 'PDF → TXT', 'PDF 본문을 줄바꿈 살려 복사·저장'],
   '/hwp/': ['HWP 파일 열기', 'HWP · HWPX', '한글 프로그램 없이 내용 보기·글자 복사'],
@@ -345,6 +350,11 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/pdf-convert/': 'pdf변환 pdf파일변환 파일 변환 컨버터 한글 워드 엑셀 jpg',
+  '/pdf-to-hwp/': 'pdf 한글 변환 hwp hwpx 한글파일로',
+  '/pdf-to-excel/': 'pdf 엑셀 변환 xlsx 표 추출',
+  '/pdf-to-ppt/': 'pdf ppt 변환 pptx 파워포인트 슬라이드',
+  '/doc-compress/': '한글파일 용량 줄이기 hwp 용량 ppt 용량 압축 엑셀 용량 워드 용량',
   '/form/resignation/': '사직서 양식 사직원 퇴사 퇴직원',
   '/form/resume/': '이력서 양식 서식 알바이력서 자기소개서 무료이력서',
   '/form/loan/': '차용증 양식 쓰는법 금전 차용 돈 빌려주기 이자',

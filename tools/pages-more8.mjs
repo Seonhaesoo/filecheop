@@ -7,7 +7,7 @@ export default function morePages8({ drop }) {
   return [
     {
       path: '/pdf-write/',
-      title: 'PDF에 글자 쓰기, PDF 양식 작성 (한글·무료)',
+      title: 'PDF 편집 무료, PDF에 글자 쓰기·양식 채우기',
       h1: 'PDF에 글자 쓰기',
       desc: 'PDF 신청서·양식의 빈칸을 눌러 한글로 적고 ✓ 표시와 오늘 날짜를 넣습니다. 입력 칸이 있는 PDF 양식은 칸에 직접 채웁니다. 쓴 글자는 원래 글자 위에 얹어 저장합니다.',
       lead: 'PDF를 넣고 쓸 자리를 눌러 입력하세요.',

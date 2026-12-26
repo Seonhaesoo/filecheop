@@ -175,7 +175,7 @@ ${drop('.pdf,application/pdf', 'PDF 선택', 'PDF 한 개', false)}
     },
     {
       path: '/barcode/',
-      title: '바코드 만들기, Code128·EAN-13 바코드 생성',
+      title: '바코드 생성기 무료, Code128·EAN-13 바코드 만들기',
       h1: '바코드 만들기',
       desc: '재고 관리·상품용 바코드를 만들어 PNG·SVG로 받습니다. 영문·숫자는 Code 128, 상품 바코드 13자리는 EAN-13입니다. EAN-13 검증 숫자는 자동으로 붙입니다.',
       lead: '종류를 고르고 내용을 넣으세요. 입력하는 대로 바코드가 그려집니다.',

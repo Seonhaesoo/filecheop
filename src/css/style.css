@@ -971,3 +971,10 @@ body.recording .rec-time::before{content:"";display:inline-block;width:10px;heig
 @media (max-width:480px){.fm-f{grid-template-columns:minmax(0,1fr)}
 .fm-row.n3,.fm-row.n4{grid-template-columns:repeat(3,minmax(0,1fr)) 38px!important;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .fm-row.n3 > :first-child,.fm-row.n4 > :first-child{grid-column:1/4}.fm-row.n3 > .fm-x,.fm-row.n4 > .fm-x{grid-column:4;grid-row:1}.fm-row.n3 > :nth-child(3){grid-column:span 2}}
+
+/* ===== PDF 변환 (/pdf-convert/) — pc- ===== */
+.pc-to{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc-b{display:grid;gap:2px;text-align:left;font:inherit;padding:14px 16px;border:2px solid var(--navy);background:#fff;color:var(--ink);cursor:pointer}
+.pc-b:hover{background:var(--y)}
+.pc-b b{font-size:17px;font-weight:800}
+.pc-b span{font-size:13px;color:var(--sub)}

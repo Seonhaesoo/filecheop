@@ -20,6 +20,7 @@ import morePages14 from './pages-more14.mjs';
 import morePages15 from './pages-more15.mjs';
 import morePages16 from './pages-more16.mjs';
 import morePages17 from './pages-more17.mjs';
+import morePages18 from './pages-more18.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -29,7 +30,7 @@ const SRC = path.join(ROOT, 'src'), DIST = path.join(ROOT, 'dist');
 const SITE = {
   name: '파일첩',
   origin: 'https://filecheop.com',
-  desc: 'PDF 합치기·나누기·용량 줄이기, 증명사진 규격, 신분증 사본 워터마크, 개인정보 가리기, 전자 도장, HEIC 변환. 설치와 가입 없이 브라우저에서 처리하고 파일은 기기 밖으로 나가지 않습니다.',
+  desc: 'PDF 변환·합치기·용량 줄이기, 증명사진 규격, 이력서·사직서·차용증 양식, 한글 파일 열기, 전자 도장. 설치와 가입 없이 브라우저에서 처리하고 파일은 기기 밖으로 나가지 않습니다.',
   subId: 'filecheop',
   tagline: '제출 전, 파일첩',
   ga: 'G-L6QQLW3Z52', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
@@ -157,12 +158,12 @@ const pages = [];
 
 pages.push({
   path: '/',
-  title: `${SITE.name} | PDF 합치기·용량 줄이기, 증명사진, 사본 워터마크`,
+  title: `${SITE.name} | PDF 변환·합치기·용량 줄이기, 증명사진, 서류 양식`,
   h1: '업로드가 막힌 파일 고치기',
   h1Html: '업로드가 막힌 <br><u>파일 고치기</u>',
   desc: SITE.desc,
   lead: '첨부가 안 되는 파일을 용량·규격·형식에 맞게 고칩니다. 설치와 가입은 없습니다.',
-  bandExtra: `<div class="find" role="search"><input id="find" type="search" placeholder="용량, 도장, 합치기, 주민번호" aria-label="도구 찾기" autocomplete="off"><button type="button" id="find-go">찾기</button></div>`,
+  bandExtra: `<div class="find" role="search"><input id="find" type="search" placeholder="용량, 이력서, 합치기, 도장" aria-label="도구 찾기" autocomplete="off"><button type="button" id="find-go">찾기</button></div>`,
   body: `<div class="recent" id="recent" hidden></div>
 <section id="popular" aria-label="자주 찾는 도구">${popTiles()}</section>
 <div id="tools">${homeIndex()}<p class="spec" id="none" hidden>맞는 도구가 없습니다. 다른 낱말로 찾으세요.</p></div>
@@ -172,6 +173,9 @@ pages.push({
 <tr><td>청약홈·정부24·학교 사이트에 "○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a></td></tr>
 <tr><td>입사지원서·원서에 3×4cm 증명사진 파일을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a></td></tr>
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
+<tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
+<tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
+<tr><td>사직서·차용증·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 17가지</a></td></tr>
 <tr><td>휴대폰으로 찍은 서류 여러 장을 PDF 하나로 낼 때</td><td><a href="/img2pdf/">사진을 PDF로</a></td></tr>
 </table></div>
 <h2>제출처별 규격</h2>
@@ -182,7 +186,7 @@ pages.push({
 
 pages.push({
   path: '/compress/',
-  title: 'PDF·사진 용량 줄이기 (1MB, 500KB, 200KB 이하)',
+  title: 'PDF 용량 줄이기, 사진 용량 줄이기 (1MB·500KB·200KB 이하)',
   h1: 'PDF·사진 용량 줄이기',
   desc: 'PDF와 사진을 1MB, 500KB, 200KB 아래로 줄여요. 파일을 올리지 않고 내 기기에서 처리하고, 가입도 필요 없어요.',
   lead: '목표 용량을 고르고 파일을 넣으세요. 여러 개도 됩니다.',
@@ -223,7 +227,7 @@ ${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF, JPG, P
 
 pages.push({
   path: '/photo/',
-  title: '증명사진 규격 맞추기 (여권·주민등록증 3.5×4.5, 반명함 3×4)',
+  title: '여권사진 규격·증명사진 규격 맞추기 (3.5×4.5, 반명함 3×4)',
   h1: '증명사진 규격 맞추기',
   desc: '얼굴 사진을 여권, 주민등록증, 반명함, 비자 규격으로 잘라요. 사진은 서버에 올라가지 않고, 가입 없이 바로 받아요.',
   lead: '규격을 고르고 사진을 넣은 다음, 얼굴을 안내선에 맞추세요.',
@@ -307,7 +311,7 @@ ${drop('.heic,.heif,image/heic,image/heif', '사진 선택', '여러 장 가능 
 
 pages.push({
   path: '/img2pdf/',
-  title: '사진 PDF 변환, 여러 장을 PDF 하나로 합치기',
+  title: 'JPG PDF 변환, 사진 여러 장을 PDF 하나로 (무료)',
   h1: '사진 여러 장을 PDF 하나로',
   desc: '서류와 영수증 사진 여러 장을 PDF 한 파일로 묶어요. 찍은 사진은 서버로 가지 않고, 로그인 없이 쓸 수 있어요.',
   lead: '사진을 넣고 순서를 맞춘 뒤 「PDF 만들기」를 누르세요.',
@@ -446,7 +450,7 @@ for (const g of GUIDES) pages.push({ ...g, body: `${g.body}\n<p class="glink"><a
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17());
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }));
 
 /* ───── 쓰기 ───── */
 fs.rmSync(DIST, { recursive: true, force: true });

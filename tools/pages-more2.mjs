@@ -171,7 +171,7 @@ export default function morePages2({ drop }) {
     },
     {
       path: '/pdf-lock/',
-      title: 'PDF 비밀번호 설정·해제, PDF 암호 걸기·풀기',
+      title: 'PDF 암호 해제, PDF 비밀번호 풀기·걸기 무료',
       h1: 'PDF 비밀번호 걸기·풀기',
       desc: 'PDF에 열기 비밀번호를 AES-256으로 걸거나, 비밀번호를 아는 PDF의 암호를 없앱니다. 인쇄·복사·수정 제한도 선택. 파일과 비밀번호는 기기 안에서만 처리합니다.',
       lead: '「비밀번호 걸기」나 「비밀번호 풀기」를 고르고 PDF를 넣으세요.',
@@ -223,7 +223,7 @@ ${drop('.pdf,application/pdf', 'PDF 선택', 'PDF 한 개', false)}
     },
     {
       path: '/bg-remove/',
-      title: '사진 배경 지우기, 인물 누끼 따기 무료',
+      title: '누끼따기 사이트 무료, 사진 배경 제거 (증명사진 배경 바꾸기)',
       h1: '사진 배경 지우기',
       desc: '인물 사진의 배경을 AI로 지워 투명 PNG로 만들거나 흰색·하늘색·직접 고른 색으로 바꿉니다. 증명사진 배경 교체용. 얼굴 사진은 기기 안에서 처리합니다.',
       lead: '사람이 나온 사진을 넣으세요. 처음 한 번은 AI 모델(약 7MB)을 받느라 몇 초 걸립니다.',
@@ -309,9 +309,9 @@ ${drop('image/*,.heic,.heif,.pdf,application/pdf', '사진·PDF 선택', '캡처
     },
     {
       path: '/hwp/',
-      title: 'HWP 파일 열기, 한글 프로그램 없이 hwp 보기',
+      title: '한글 뷰어 온라인, HWP·HWPX 파일 열기 (설치 없이)',
       h1: 'HWP 파일 열기',
-      desc: '한글 프로그램이 없어도 HWP·HWPX 문서를 열어 글자를 복사해요. 파일 업로드도 회원가입도 필요 없어요.',
+      desc: '한글 뷰어를 깔지 않고 HWP·HWPX 문서를 열어 보고 글자를 복사합니다. 파일을 서버에 올리지 않고 가입도 없습니다.',
       lead: 'HWP나 HWPX 파일을 넣으세요. 내용이 아래에 나옵니다.',
       app: true, script: 'hwp.js',
       tool: `${drop('.hwp,.hwpx', 'HWP 파일 선택', 'HWP(한글 2002 이후)·HWPX', false)}
