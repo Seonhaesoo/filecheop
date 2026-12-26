@@ -199,7 +199,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-unlock/', '/budget/', '/excel-calendar/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/ppt-template/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-unlock/', '/budget/', '/excel-calendar/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -258,6 +258,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/ppt-template/': ['PPT 템플릿 만들기', '표지 · 차례 · 본문', '목차를 적으면 발표 PPT 틀이 완성'],
   '/form/sale/': ['부동산 매매계약서', '아파트 · 주택 · 토지', '한글 금액과 잔금이 저절로 들어가는 매매계약서'],
   '/math-sheet/': ['구구단표·연산 문제지', '덧셈 · 뺄셈 · 나눗셈', '정답이 붙은 문제지를 새로 뽑아 인쇄'],
   '/birthday-card/': ['생일 축하 카드·메시지', '부모님 · 친구 · 연인', '문구를 골라 케이크·풍선·꽃 카드로'],
@@ -437,6 +438,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/ppt-template/': 'ppt 템플릿 피피티 파워포인트 무료 양식 발표 디자인 표지 목차',
   '/form/sale/': '부동산 매매계약서 부동산계약서 아파트 토지 매매 집 계약서 양식',
   '/math-sheet/': '구구단 구구단표 곱셈 덧셈 뺄셈 나눗셈 연산 수학 문제지 학습지 초등',
   '/birthday-card/': '생일카드 생일축하 메시지 문구 생신 축하 카드 인사말 편지',
