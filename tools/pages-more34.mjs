@@ -14,7 +14,7 @@ const monthTable = (m) => {
 export default function morePages34() {
   const radios = (name, list, on) => `<div class="radios">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`, row = (t, h) => `<div class="frow"><span class="frow-l">${t}</span><div class="frow-c">${h}</div></div>`;
   return [{
-    path: '/calendar-print/', title: '2027년 달력 인쇄 무료 (음력·공휴일), A4 한 장·월별 PDF', h1: '2027년 달력 인쇄',
+    path: '/calendar-print/', title: '2027년 달력 PDF 다운로드 (음력·공휴일), A4 한 장·월별 인쇄', h1: '2027년 달력 인쇄',
     desc: '음력과 공휴일이 든 2027년 달력을 A4로 인쇄합니다. 열두 달을 한 장에 담거나 달마다 한 장씩 PDF와 그림으로 저장하세요. 1월 달력만 뽑을 수도 있고 2028년 달력도 됩니다.',
     lead: '모양을 고르고 저장하세요. 가입 없이 바로 받습니다.',
     app: true, script: 'calendar-print.js',
@@ -35,7 +35,7 @@ ${tbl(['때', '며칠', '까닭'], [['2월 6일(토)~9일(화)', '4일', '설날
 <h2>깨끗하게 인쇄하기</h2>
 <ul><li>인쇄 창에서 「용지에 맞춤」을 고르고 배율은 건드리지 않습니다</li><li>벽에 붙이려면 A3로 확대해도 됩니다. A4를 141%로 키우면 A3입니다</li><li>집에 프린터가 없으면 PDF를 휴대폰에 저장해 편의점 복합기로 뽑습니다</li></ul>
 <h2>다른 달력</h2>
-<ul><li>사진과 기념일을 넣으려면 <a href="/calendar/">사진 달력</a></li><li>컴퓨터에서 일정을 적으려면 <a href="/excel-calendar/">엑셀 달력</a></li><li>할 일을 적어 뽑으려면 <a href="/form/weekplan/">월간 계획표</a></li></ul>`,
+<ul><li>사진과 기념일을 넣으려면 <a href="/calendar/">사진 달력</a></li><li>컴퓨터에서 일정을 적으려면 <a href="/excel-calendar/">엑셀 달력</a></li><li>가족의 음력 생일을 넣거나 휴대폰 배경화면이 필요하면 <a href="https://saengil.sajucheop.com/cal/print/">생일첩 달력</a></li><li>할 일을 적어 뽑으려면 <a href="/form/weekplan/">월간 계획표</a></li></ul>`,
     faq: [['음력은 어떤 자료인가요?', '한국천문연구원 기준 음양력 자료입니다. 설날(2월 7일)과 추석(9월 15일)이 음력 1월 1일, 8월 15일에 맞습니다.'], ['현충일은 대체휴일이 없나요?', '없습니다. 2027년 6월 6일은 일요일이지만 현충일과 신정은 대체공휴일 대상이 아닙니다.'], ['회사에서 나눠 줘도 되나요?', '됩니다. 만든 달력은 자유롭게 인쇄하고 나눠 쓰세요.']],
   }];
 }
