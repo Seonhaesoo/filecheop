@@ -31,6 +31,7 @@ import morePages25 from './pages-more25.mjs';
 import morePages26 from './pages-more26.mjs';
 import morePages27 from './pages-more27.mjs';
 import morePages28 from './pages-more28.mjs';
+import morePages29 from './pages-more29.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -473,7 +474,7 @@ GUIDES.forEach((g) => {
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }));
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }), ...morePages29({ drop }));
 /* 생활계획표 — 시간표 도구를 동그란 계획표로 열어 둔 쪽 */
 {
   const i = pages.findIndex((p) => p.path === '/timetable/'), base = pages[i];

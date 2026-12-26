@@ -1109,3 +1109,5 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 #sh-m{min-height:44px;border:2px solid var(--navy);padding:0 10px;font:inherit}
 /* 철 따라 찾는 것 */
 .season{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:14px 0 0;padding:6px 14px;background:var(--y-soft);border-left:6px solid var(--navy)}.season b{font-weight:800}.season a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+/* 축하 문구 목록 */
+.gm{list-style:none!important;padding:0!important;margin:0 0 18px}.gm li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line-2);margin:0}.gm span{flex:1 1 260px}

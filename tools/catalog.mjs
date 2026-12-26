@@ -96,7 +96,7 @@ export const CATS = [
     h1: '사진 도구',
     desc: '증명사진 규격, HEIC를 JPG로, 사진 자르기, 크기 바꾸기, 배경 지우기, 위치정보 지우기, 얼굴 모자이크 도구 모음. JPG·PNG·WEBP·HEIC를 고르는 기준도 표로 정리했습니다.',
     lead: '사진을 올릴 곳의 규격과 형식에 맞추는 도구입니다. 자르기, 보정, 가리기 도구도 함께 있습니다.',
-    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/card-news/', '/poster/', '/photo-print/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
+    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/birthday-card/', '/card-news/', '/poster/', '/photo-print/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>원서·이력서에 3×4cm 사진을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a>. 배경이 지저분하면 <a href="/bg-remove/">사진 배경 지우기</a></td></tr>
@@ -258,6 +258,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/birthday-card/': ['생일 축하 카드·메시지', '부모님 · 친구 · 연인', '문구를 골라 케이크·풍선·꽃 카드로'],
   '/form/meal/': ['일주일 식단표', '아침 · 점심 · 저녁', '장 볼 것까지 적는 한 주 식단'],
   '/form/trip/': ['여행 일정표 양식', '계획표 · 준비물', '날짜별 일정과 돈, 예약 번호를 한 장에'],
   '/pdf-viewer/': ['PDF 뷰어', '열기 · 찾기 · 인쇄', '설치 없이 바로 열어 보기'],
@@ -434,6 +435,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/birthday-card/': '생일카드 생일축하 메시지 문구 생신 축하 카드 인사말 편지',
   '/form/meal/': '식단표 주간식단표 일주일식단표 다이어트 가정 어린이집 메뉴',
   '/form/trip/': '여행일정표 여행계획표 여행 계획 준비물 스케줄',
   '/pdf-viewer/': 'pdf 뷰어 보기 열기 리더 뷰어 다운로드',
