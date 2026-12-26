@@ -709,8 +709,18 @@ ${src([['국세청 연말정산 간소화 서비스 개통 안내 (2026.1.14)', 
 /* 안내 모음 페이지 */
 export const GUIDE_INDEX = {
   path: '/guide/',
-  title: '제출처별 파일 규격 안내 (이력서, 여권·비자, 주민등록증, 시험 원서, 전자소송)',
-  h1: '제출처별 규격',
+  title: '사진 규격·서류 발급 안내 (여권·이력서·시험 원서, 인감, 혼인신고서)',
+  h1: '사진 규격·서류 안내',
   desc: '이력서 사진, 여권·미국·중국 비자 사진, 주민등록증 사진, 토익·TOPIK·JLPT·HSK·한국사·컴활·큐넷·공무원 원서 사진, 운전면허 사진, 전자소송 첨부 용량처럼 자주 막히는 곳의 공식 기준과 맞추는 방법을 모았습니다.',
   lead: '공식 안내에서 확인한 숫자만 적고, 페이지마다 확인한 날과 출처를 남겼습니다.',
 };
+
+/* 안내 묶음 — 새 안내를 쓰면 여기에도 넣는다(빠지면 빌드가 멈춘다) */
+export const GUIDE_GROUPS = [
+  ['id', '여권·신분증 사진', ['passport-photo', 'passport-photo-clothes', 'baby-passport-photo', 'id-card-photo', 'driver-license-photo', 'us-visa-photo', 'china-visa-photo']],
+  ['exam', '시험 원서 사진', ['toeic-photo', 'qnet-photo', 'korcham-photo', 'gosi-photo', 'history-exam-photo', 'jlpt-photo', 'hsk-photo', 'topik-photo']],
+  ['job', '이력서', ['half-photo', 'saramin', 'jobkorea']],
+  ['doc', '서류 떼기·신고', ['sign-cert', 'seal-proxy', 'marriage-form', 'yearend-pdf', 'e-court-file']],
+  ['send', '파일 보내기', ['upload-fail', 'kakaotalk-file']],
+].map(([id, n, l]) => [id, n, l.map((s) => { const x = GUIDES.find((y) => y.path === `/guide/${s}/`); if (!x) throw new Error('안내 없음: ' + s); return x; })]);
+{ const inG = new Set(GUIDE_GROUPS.flatMap((x) => x[2])), out = GUIDES.filter((x) => !inG.has(x)); if (out.length) throw new Error('안내 묶음에 없음: ' + out.map((x) => x.path).join(' ')); }

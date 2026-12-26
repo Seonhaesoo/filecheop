@@ -35,8 +35,9 @@ import morePages29 from './pages-more29.mjs';
 import morePages30 from './pages-more30.mjs';
 import morePages31 from './pages-more31.mjs';
 import morePages32 from './pages-more32.mjs';
+import morePages33 from './pages-more33.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
-import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
+import { GUIDES, GUIDE_INDEX, GUIDE_GROUPS } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -157,7 +158,7 @@ ${o.noBanner ? '' : BANNER}
 </main>
 <footer class="foot"><div class="wrap">
 <nav class="foot-c" aria-label="도구 묶음">${CATS.map((c) => `<a href="${c.path}">${c.name}<span>${c.tools.length}</span></a>`).join('')}</nav>
-<p class="links"><a href="/">${SITE.name} 처음</a><a href="/#tools">도구 찾기</a><a href="/guide/">제출처별 규격</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a></p>
+<p class="links"><a href="/">${SITE.name} 처음</a><a href="/#tools">도구 찾기</a><a href="/guide/">사진 규격·서류 안내</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a></p>
 <p>${o.tool ? '제출 전에 결과 파일을 한 번 열어 확인하세요.' : '파일은 이 기기 밖으로 나가지 않습니다.'}</p>
 <p class="foot-d">최근 고침 ${TODAY} · © ${TODAY.slice(0, 4)} ${SITE.name}</p>
 </div></footer>
@@ -202,8 +203,8 @@ ${season()}</section>
 <tr><td>당첨자, 당번, 점심 메뉴를 정할 때</td><td><a href="/draw/">추첨기</a>, <a href="/roulette/">돌림판</a>, <a href="/ladder/">사다리타기</a></td></tr>
 <tr><td>휴대폰으로 찍은 서류 여러 장을 PDF 하나로 낼 때</td><td><a href="/img2pdf/">사진을 PDF로</a></td></tr>
 </table></div>
-<h2>제출처별 규격</h2>
-<ul class="glist">${GUIDES.map((g) => `<li><a href="${g.path}">${g.h1}</a></li>`).join('')}</ul>
+<h2>사진 규격·서류 안내</h2>
+<dl class="gg">${GUIDE_GROUPS.map(([id, n, l]) => `<div><dt><a href="/guide/#g-${id}">${n}</a></dt><dd>${l.map((g) => `<a href="${g.path}">${g.h1}</a>`).join('')}</dd></div>`).join('')}</dl>
 <h2>처리 방식</h2>
 <p>변환 사이트는 보통 파일을 서버로 받아 바꾼 뒤 돌려줍니다. ${SITE.name}은 변환을 이 브라우저 안에서 합니다. 등본·가족관계증명서·통장 사본도 같은 방식으로 처리합니다.</p>`,
 });
@@ -396,7 +397,7 @@ pages.push({
 <p>AI 배경 지우기·받아쓰기·글자 읽기처럼 모델을 쓰는 도구는 처음 한 번 모델 파일을 받습니다. 받은 뒤에는 같은 방법으로 확인할 수 있습니다. 컴퓨터라면 브라우저 개발자 도구(F12)의 「네트워크」 탭에서 파일을 넣는 동안 바깥으로 나가는 요청이 없는 것도 볼 수 있습니다.</p>
 <h2>만드는 방식</h2>
 <p>PDF는 pdf-lib·pdf.js, 동영상·소리는 ffmpeg.wasm, 글자 읽기는 tesseract.js, 받아쓰기·배경 지우기는 transformers.js로 처리합니다. 모두 브라우저에서 돌아가는 공개 라이브러리입니다.</p>
-<p><a href="/privacy/">개인정보처리방침</a> · <a href="/guide/">제출처별 규격</a></p>`,
+<p><a href="/privacy/">개인정보처리방침</a> · <a href="/guide/">사진 규격·서류 안내</a></p>`,
 });
 
 pages.push({
@@ -430,10 +431,10 @@ pages.push({
 
 
 /* 제출처별 안내 */
-pages.push({ ...GUIDE_INDEX, body: `<ul class="index full">${GUIDES.map((g) => `<li><a href="${g.path}"><span class="ix-t">${g.h1}</span><span class="ix-d">${g.desc}</span></a></li>`).join('')}</ul>` });
+pages.push({ ...GUIDE_INDEX, body: `<nav class="gnav" aria-label="묶음으로 가기">${GUIDE_GROUPS.map(([id, n, l]) => `<a href="#g-${id}">${n} <span>${l.length}</span></a>`).join('')}</nav>\n${GUIDE_GROUPS.map(([id, n, l]) => `<h2 id="g-${id}">${n}</h2>\n<ul class="index full">${l.map((g) => `<li><a href="${g.path}"><span class="ix-t">${g.h1}</span><span class="ix-d">${g.desc.split(/(?<=다\.) /)[0]}</span></a></li>`).join('')}</ul>`).join('\n')}` });
 GUIDES.forEach((g) => {
-  const isPhoto = (x) => /photo/.test(x.path), same = GUIDES.filter((x) => isPhoto(x) === isPhoto(g)), k = same.indexOf(g), next = [...same.slice(k + 1), ...same.slice(0, k)].slice(0, 5);
-  pages.push({ ...g, body: `${g.body}\n<h2>다른 곳에 낼 때</h2>\n<ul class="glist">${next.map((x) => `<li><a href="${x.path}">${x.h1}</a></li>`).join('')}</ul>\n<p class="glink"><a href="/guide/">제출처별 규격 모두 보기</a></p>` });
+  const same = GUIDE_GROUPS.flatMap((x) => x[2]), k = same.indexOf(g), next = [...same.slice(k + 1), ...same.slice(0, k)].slice(0, 5);
+  pages.push({ ...g, body: `${g.body}\n<h2>다른 안내</h2>\n<ul class="glist">${next.map((x) => `<li><a href="${x.path}">${x.h1}</a></li>`).join('')}</ul>\n<p class="glink"><a href="/guide/">안내 모두 보기</a></p>` });
 });
 
 /* 목표 용량 쪽 — 용량 줄이기 도구를 그 숫자로 맞춰 둔다(compress.js 가 body data-kb 를 읽는다) */
@@ -478,7 +479,7 @@ GUIDES.forEach((g) => {
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }), ...morePages29({ drop }), ...morePages30(), ...morePages31(), ...morePages32({ drop }));
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }), ...morePages29({ drop }), ...morePages30(), ...morePages31(), ...morePages32({ drop }), ...morePages33());
 /* 생활계획표 — 시간표 도구를 동그란 계획표로 열어 둔 쪽 */
 {
   const i = pages.findIndex((p) => p.path === '/timetable/'), base = pages[i];

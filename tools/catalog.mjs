@@ -227,7 +227,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/daily-plan/', '/shift/', '/calendar/', '/typing/', '/paper/', '/math-sheet/', '/device-test/', '/gpa/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/stopwatch/', '/timetable/', '/daily-plan/', '/shift/', '/calendar/', '/typing/', '/paper/', '/math-sheet/', '/device-test/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -265,6 +265,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/stopwatch/': ['초시계 · 스톱워치', '구간 기록 · 전체 화면', '10초 맞추기 게임도'],
   '/invitation/': ['초대장 만들기', '송년회 · 생일 · 돌잔치', '문구를 골라 날짜와 장소만 고치기'],
   '/form/payroll/': ['급여대장 양식', '실지급 자동 계산', '직원 모두의 한 달 급여'],
   '/form/attendance/': ['출근부 양식', '일한 시간 자동 계산', '달을 고르면 날짜·요일까지'],
@@ -460,6 +461,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/stopwatch/': '초시계 스톱워치 시간 재기 구간 기록 랩타임 10초 맞추기 게임',
   '/invitation/': '초대장 만들기 송년회 신년회 생일 돌잔치 칠순 졸업식 초대 문구 카드 초대카드',
   '/form/payroll/': '급여대장 임금대장 월급 대장 양식',
   '/form/attendance/': '출근부 출퇴근 기록부 근무시간 알바 근태',
