@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 61가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 63가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/parttime/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/daylabor/', '/form/payslip/', '/form/payroll/', '/form/attendance/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/excuse/', '/form/letter/', '/form/shareholders/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/reflect/', '/form/meal/', '/form/trip/']]],
+    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/parttime/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/daylabor/', '/form/payslip/', '/form/payroll/', '/form/attendance/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/excuse/', '/form/letter/', '/form/shareholders/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/reflect/', '/form/weekplan/', '/form/checklist/', '/form/meal/', '/form/trip/']]],
     get tools() { return this.groups.flatMap((g) => g[2]); },
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
@@ -265,6 +265,8 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/weekplan/': ['주간·월간 계획표', '연간까지 · 날짜 자동', '종류를 고르면 칸이 바뀝니다'],
+  '/form/checklist/': ['체크리스트 양식', '점검표 · 준비물', '15줄에서 30줄까지'],
   '/stopwatch/': ['초시계 · 스톱워치', '구간 기록 · 전체 화면', '10초 맞추기 게임도'],
   '/invitation/': ['초대장 만들기', '송년회 · 생일 · 돌잔치', '문구를 골라 날짜와 장소만 고치기'],
   '/form/payroll/': ['급여대장 양식', '실지급 자동 계산', '직원 모두의 한 달 급여'],
@@ -461,6 +463,8 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/weekplan/': '주간계획표 월간계획표 연간계획표 계획표 플래너 스케줄 양식',
+  '/form/checklist/': '체크리스트 점검표 할일 준비물 이사 마감 양식',
   '/stopwatch/': '초시계 스톱워치 시간 재기 구간 기록 랩타임 10초 맞추기 게임',
   '/invitation/': '초대장 만들기 송년회 신년회 생일 돌잔치 칠순 졸업식 초대 문구 카드 초대카드',
   '/form/payroll/': '급여대장 임금대장 월급 대장 양식',

@@ -680,3 +680,27 @@ Object.assign(FORMS, {
     make: (v) => [T('소명서', 14), kv([['성명', v.name, '생년월일', v.birth ? day(v.birth) : ''], ['소속', v.org, '전화', v.tel], ['주소', v.addr], ['소명할 내용', v.about], ['받은 요청', v.ask]], undefined, 27), G(10), { sz: 11, cols: [18, 82], rows: [['있었던 일', v.fact, 130], ['까닭', v.why, 76], ['앞으로', v.next, 60], ['붙이는 자료', v.proof, 60]].map(([a, b, h]) => ({ h, c: [H(a), V(b)] })) }, G(18), P('위 내용은 사실과 다름이 없습니다.', { al: 'c', sz: 12 }), G(10), DATE(v.date), G(8), sign('소명하는 사람', v.name), G(12), TO(v.to)],
   },
 });
+
+/* 열째 묶음 (2026-12-27): 주간·월간·연간 계획표, 체크리스트 */
+const ymd = (s, add = 0) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + add)); };
+/* 월간 표 — 일요일부터 여섯 줄. 그달이 아닌 칸은 0 */
+export function monthGrid(s) { if (!s) return Array.from({ length: 5 }, () => Array(7).fill(0)); const a = ymd(s.slice(0, 7) + '-01'), n = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 0)).getUTCDate(), f = a.getUTCDay(); return Array.from({ length: Math.ceil((f + n) / 7) }, (_, r) => Array.from({ length: 7 }, (_, c) => { const d = r * 7 + c - f + 1; return d >= 1 && d <= n ? d : 0; })); }
+Object.assign(FORMS, {
+  weekplan: {
+    file: '계획표',
+    fields: [['kind', '종류', 'sel', '주간 계획표', { opts: ['주간 계획표', '월간 계획표', '연간 계획표'] }], ['from', '시작하는 날 (그 주·그달·그해)', 'date', '2027-01-04'], ['name', '이름', 'text', '김하늘'], ['goal', '이번 목표', 'text', '아침 7시에 일어나기, 수학 문제집 30쪽', { wide: 1 }],
+      ['rows', '할 일 (월간·연간은 날이나 달을 숫자로)', 'rows', [['월', '영어 단어 20개'], ['화', '수학 5쪽, 줄넘기'], ['수', '도서관'], ['목', '수학 5쪽'], ['금', '방 정리'], ['토', '할머니 댁'], ['일', '쉬는 날']], { cols: [['요일·날', 'text', 0.7], ['할 일', 'text', 3]] }], ['note', '메모', 'area', '못 한 일은 토요일 오전에 합니다.', { wide: 1 }]],
+    make: (v) => {
+      const k = (v.kind || '주간').slice(0, 2), R = used(v.rows), txt = (f) => R.filter((r) => f(String(r[0] || '').trim())).map((r) => r[1]).filter(Boolean).join('\n'), head = (t) => [T(t, 8), kv([['이름', v.name, '때', k === '주간' ? (v.from ? `${day(v.from)}부터` : '') : v.from ? (k === '월간' ? `${+v.from.slice(0, 4)}년 ${+v.from.slice(5, 7)}월` : `${v.from.slice(0, 4)}년`) : ''], ['목표', v.goal]], undefined, 26), G(8)], memo = { sz: 10.5, cols: [14, 86], rows: [{ h: 52, c: [H('메모'), V(v.note)] }] };
+      if (k === '월간') { const g = monthGrid(v.from), h = g.length > 5 ? 80 : 95; return [...head('월간 계획표'), { sz: 9, cols: [14.2, 14.3, 14.3, 14.3, 14.3, 14.3, 14.3], rows: [{ h: 22, c: ['일', '월', '화', '수', '목', '금', '토'].map((x) => H(x)) }, ...g.map((w) => ({ h, c: w.map((d) => { const t = d ? [d, ...txt((x) => num(x) === d && /^\d/.test(x)).split('\n').filter(Boolean)] : ['']; while (t.length < (h > 90 ? 6 : 5)) t.push(''); return V(t.join('\n')); }) }))] }, G(8), memo]; }
+      if (k === '연간') return [...head('연간 계획표'), { sz: 10.5, cols: [9, 41, 9, 41], rows: Array.from({ length: 6 }, (_, i) => ({ h: 84, c: [i + 1, i + 7].flatMap((m) => [H(`${m}월`), V(txt((s) => num(s) === m && /^\d/.test(s)))]) })) }, G(8), memo];
+      const D7 = ['월', '화', '수', '목', '금', '토', '일'], lab = (i) => { if (!v.from) return D7[i]; const d = ymd(v.from, i); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}\n(${'일월화수목금토'[d.getUTCDay()]})`; }, key = (i) => (v.from ? '일월화수목금토'[ymd(v.from, i).getUTCDay()] : D7[i]);
+      return [...head('주간 계획표'), { sz: 10.5, cols: [12, 60, 10, 18], rows: [{ h: 24, c: ['날', '할 일', '했음', '느낀 점'].map((x) => H(x)) }, ...D7.map((_, i) => ({ h: 66, c: [H(lab(i)), V(txt((s) => s.startsWith(key(i)))), V(''), V('')] }))] }, G(8), memo];
+    },
+  },
+  checklist: {
+    file: '체크리스트',
+    fields: [['title', '제목', 'text', '이사 체크리스트', { wide: 1 }], ['date', '날짜', 'date', '2027-01-15'], ['name', '맡은 사람', 'text', '김하늘'], ['rows', '확인할 것', 'rows', [['이삿짐센터 계약서 받기', '2주 전'], ['인터넷·정수기 옮기기 신청', '1주 전'], ['도시가스 끊고 잇기 예약', '3일 전'], ['냉장고 비우기', '하루 전'], ['관리비 정산', '그날'], ['빈집 사진 찍기', '그날'], ['전입신고, 확정일자', '14일 안'], ['우편물 주소 바꾸기', '1주 안']], { cols: [['확인할 것', 'text', 3], ['언제·비고', 'text', 1.4]] }], ['n', '줄 수', 'sel', '20줄', { opts: ['20줄', '15줄', '25줄', '30줄'] }], ['note', '메모', 'area', '', { wide: 1 }]],
+    make: (v) => { const R = used(v.rows), n = num(v.n) || 20, h = Math.min(27, Math.floor(560 / n)); return [T(v.title || '체크리스트', v.title ? 4 : 10), kv([['날짜', v.date ? day(v.date) : '', '맡은 사람', v.name]], undefined, 26), G(8), { sz: n > 25 ? 9.5 : 10.5, cols: [8, 59, 23, 10], rows: [{ h: 24, c: ['번호', '확인할 것', '언제·비고', '확인'].map((x) => H(x)) }, ...fill(R, Math.max(n, R.length), []).map((r, i) => ({ h, c: [V(i + 1, { al: 'c' }), V(r[0]), V(r[1], { al: 'c' }), V('□', { al: 'c' })] }))] }, ...(v.note ? [G(8), { sz: 10.5, cols: [12, 88], rows: [{ h: 40, c: [H('메모'), V(v.note)] }] }] : [])]; },
+  },
+});
