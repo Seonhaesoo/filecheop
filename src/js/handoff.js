@@ -64,6 +64,12 @@ export function offerNext(files) {
   }));
 }
 
+/* 지금 넣은 파일을 다른 도구로 바로 넘긴다. to 에는 #을 붙여도 된다. 저장소를 못 쓰면 빈 도구만 연다 */
+export async function sendTo(to, files) {
+  const [p, hash] = to.split('#');
+  try { await put({ files: files.map((f) => ({ name: f.name, type: f.type, blob: f })), from: location.pathname, t: Date.now() }); location.href = `${p}?from=prev${hash ? `#${hash}` : ''}`; } catch (_) { location.href = to; }
+}
+
 /* 첫 드롭존이 부른다 — 앞 도구에서 넘겨받은 파일이 있으면 바로 넣는다 */
 let consumed = false;
 export async function receive(feed) {

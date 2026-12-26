@@ -5,6 +5,10 @@ const st = $('#status');
 let bytes = null, n = 0, fname = 'document', size = 0;
 const how = () => $$('input[name=how]').find((r) => r.checked).value;
 
+/* 용량 줄이기에서 넘어오면 그때 목표 용량으로 맞춰 둔다 (#mb5) */
+const from = /^#mb(\d+)$/.exec(location.hash);
+if (from && [...$('#mb').options].some((o) => o.value === from[1])) $('#mb').value = from[1];
+
 $$('input[name=how]').forEach((r) => r.addEventListener('change', () => { ['mb', 'pages', 'range'].forEach((k) => { $('#o-' + k).hidden = how() !== k; }); }));
 
 dropzone($('#drop'), $('#file'), async (files) => {

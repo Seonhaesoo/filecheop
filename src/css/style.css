@@ -361,6 +361,11 @@ p.row:has(> .btn[hidden]:only-child){display:none}
 .res-tx b{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .res-sz{color:var(--sub);font-variant-numeric:tabular-nums} .res-sz strong{color:var(--ink);font-weight:800} .res-sz em{color:var(--ok);font-style:normal;font-weight:700}
 .res-note{color:var(--sub);font-size:13px}
+/* 목표에 못 미쳤을 때 다음 방법 */
+.res:has(.res-do){flex-wrap:wrap}
+.res-do{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px}
+.res-do button{font:inherit;font-size:13px;font-weight:700;min-height:44px;border:2px solid var(--navy);background:#fff;color:var(--navy);padding:0 12px;cursor:pointer}
+.res-do button:hover{background:var(--y)}
 
 /* 넣은 파일 목록 — 순서 바꾸기·빼기 (.pages > .pg) */
 .pages{list-style:none;padding:0;margin:16px 0 0;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}

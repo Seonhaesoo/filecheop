@@ -1,5 +1,6 @@
 /* 용량 줄이기 — 사진은 JPEG 화질·크기를 맞추고, PDF 는 먼저 글자를 지키며(안의 사진만) 줄이고, 모자라면 쪽마다 이미지로 다시 그린다 */
 import { $, $$, dropzone, isPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
+import { sendTo } from './handoff.js';
 
 const zone = $('#drop'), input = $('#file'), list = $('#results'), st = $('#status'), allBtn = $('#all');
 let files = [], outs = [], running = 0;
@@ -28,21 +29,44 @@ async function run() {
     const f = files[i];
     status(st, `${files.length > 1 ? `${i + 1}/${files.length} ` : ''}${f.name} 줄이는 중…`, 'busy');
     try {
-      const r = isPdf(f) ? await pdf(f, (m) => my === running && status(st, `${f.name} — ${m}`, 'busy')) : await image(f);
+      let r = isPdf(f) ? await pdf(f, (m) => my === running && status(st, `${f.name} — ${m}`, 'busy')) : await image(f);
       if (my !== running) return;
+      // 줄인 게 원본과 다를 바 없으면 원본을 그대로 준다
+      if (r.blob !== f && isPdf(f) && r.blob.size > target && r.blob.size > f.size * 0.98) r = { ...r, name: f.name, blob: f, note: r.canMax ? '글자를 유지하면 더 줄지 않습니다. 원본 그대로입니다.' : '더 줄일 수 없는 PDF입니다. 원본 그대로입니다.' };
       outs.push({ name: r.name, blob: r.blob });
       list.append(resultRow({ name: r.name, before: r.blob === f ? 0 : f.size, after: r.blob.size, blob: r.blob, note: r.note, thumb: r.thumb }));
+      if (r.blob.size > target) list.lastChild.append(nextSteps(f, r));
     } catch (e) {
       if (my !== running) return;
       const li = document.createElement('li'); li.className = 'res err';
       li.textContent = `${f.name}: ${e.message || e}`;
+      if (e.locked) li.append(steps([['비밀번호 풀러 가기', () => sendTo('/pdf-lock/', [f])]]));
       list.append(li);
     }
   }
   if (my !== running) return;
   const over = outs.filter((o) => o.blob.size > target).length;
-  status(st, !outs.length ? '' : over ? `${over}개는 목표보다 큽니다. 아래 설명을 확인하세요.` : `모두 ${fmtBytes(target)} 이하로 맞췄습니다.`, over ? 'err' : 'ok');
+  status(st, !outs.length ? '' : over ? `${over}개는 목표보다 큽니다. 아래에서 다음 방법을 고르세요.` : `모두 ${fmtBytes(target)} 이하로 맞췄습니다.`, over ? 'err' : 'ok');
   allBtn.hidden = outs.length < 2;
+}
+
+/* 목표에 못 미친 파일 — 바로 할 수 있는 다음 방법을 단추로 */
+function steps(items) {
+  const d = document.createElement('div'); d.className = 'res-do';
+  for (const [t, fn] of items) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', fn); d.append(b); }
+  return d;
+}
+function nextSteps(f, r) {
+  const go = [];
+  if (r.canMax) go.push(['최대로 줄이기로 다시', () => { $('input[name=pmode][value=max]').checked = true; run(); }]);
+  const up = $$('.chip[data-kb]').map((b) => Number(b.dataset.kb)).find((kb) => kb * 1024 >= r.blob.size);
+  if (up && files.length === 1) go.push([`목표를 ${up >= 1024 ? `${up / 1024}MB` : `${up}KB`}로 올리기`, () => setTarget(up)]);
+  if (isPdf(f) && r.pages !== 1) {
+    const mb = [10, 5, 3, 2, 1].find((m) => m * 1048576 <= target);
+    if (mb) go.push([`${mb}MB씩 나누기`, () => sendTo(`/pdf-split/#mb${mb}`, [f])]);
+    go.push(['필요 없는 쪽 빼기', () => sendTo('/pdf-edit/', [f])]);
+  }
+  return steps(go);
 }
 
 async function image(f) {
@@ -59,17 +83,25 @@ async function image(f) {
 /* 단계: [그리는 배율(72dpi 기준), JPEG 화질] — 위에서부터 시도하고, 쌓인 용량이 목표를 넘으면 바로 다음 단계로 */
 const STEPS = [[2.2, 0.82], [1.8, 0.75], [1.5, 0.68], [1.25, 0.6], [1.05, 0.52], [0.9, 0.46], [0.75, 0.4], [0.62, 0.36]];
 
+const lockedErr = () => Object.assign(new Error('비밀번호가 걸린 PDF는 줄이지 못합니다. 비밀번호를 푼 뒤 다시 넣으세요.'), { locked: true });
+
 /* PDF 방식 — auto: 글자 그대로 먼저, 목표에 못 미치면 쪽을 그림으로 */
 async function pdf(f, prog) {
   if (f.size <= target) return { name: f.name, blob: f, note: '이미 목표보다 작아 줄이지 않았습니다.' };
   const mode = ($$('input[name=pmode]').find((r) => r.checked) || { value: 'auto' }).value;
   if (mode !== 'max') {
     const r = await pdfKeep(f, prog);
+    if (!r && mode === 'keep') throw lockedErr();
+    if (!r) return pdfRaster(f, prog);
     if (r.blob.size <= target || mode === 'keep') {
-      if (r.blob.size > target) r.note = `글자를 유지하면 ${fmtBytes(r.blob.size)}까지만 줄어듭니다. 더 줄이려면 「최대로 줄이기」를 고르세요.`;
+      if (r.blob.size > target) { r.note = `글자를 유지하면 ${fmtBytes(r.blob.size)}까지만 줄어듭니다.`; r.canMax = true; }
       return r;
     }
     prog('글자 유지로는 부족해서 쪽을 그림으로 줄이는 중');
+    const m = await pdfRaster(f, prog);
+    // 그림으로 바꿔도 목표에 못 미치면 둘 중 작은 것을 준다
+    if (m.blob.size > target && r.blob.size <= m.blob.size) return { ...r, pages: m.pages, note: `가장 작게 줄인 크기입니다. ${r.note}` };
+    return m;
   }
   return pdfRaster(f, prog);
 }
@@ -84,6 +116,7 @@ async function pdfKeep(f, prog) {
   for (let s = -1; s < KEEP.length; s++) {
     prog(s < 0 ? '정리하는 중' : `사진 다시 담는 중 ${s + 1}단계`);
     const doc = await L.PDFDocument.load(bytes, { ignoreEncryption: true });
+    if (doc.isEncrypted) return null; // 잠긴 PDF 는 안의 사진을 고쳐 담으면 깨진다
     let n = 0;
     if (s >= 0) n = await recompress(L, doc, KEEP[s], cache);
     const out = await doc.save({ useObjectStreams: true });
@@ -181,7 +214,7 @@ async function pdfRaster(f, prog) {
   try {
     doc = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
   } catch (e) {
-    if (e && e.name === 'PasswordException') throw new Error('비밀번호가 걸린 PDF는 줄이지 못합니다. 비밀번호를 푼 뒤 다시 넣으세요.');
+    if (e && e.name === 'PasswordException') throw lockedErr();
     throw new Error('PDF를 읽지 못했습니다.');
   }
   const n = doc.numPages;
@@ -216,8 +249,7 @@ async function pdfRaster(f, prog) {
     }
     const blob = new Blob([await out.save({ useObjectStreams: true })], { type: 'application/pdf' });
     if (blob.size > target && s < STEPS.length - 1) continue;
-    if (blob.size > target) throw new Error(`가장 낮은 화질로도 ${fmtBytes(blob.size)}입니다. 쪽을 나누거나 목표 용량을 올리세요.`);
-    return { name: baseName(f.name) + '_줄임.pdf', blob, note: `${n}쪽 · 글자가 그림으로 바뀌어 복사·검색 불가` };
+    return { name: baseName(f.name) + '_줄임.pdf', blob, pages: n, note: `${blob.size > target ? '가장 작게 줄인 크기입니다. ' : ''}${n}쪽 · 글자가 그림으로 바뀌어 복사·검색 불가` };
   }
   throw new Error('줄이지 못했습니다.');
 }
