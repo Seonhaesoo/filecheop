@@ -220,7 +220,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/timer/', '/timetable/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/timer/', '/timetable/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -258,6 +258,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/gpa/': ['학점계산기', '4.5 · 4.3 만점', '학기·전공 평점과 목표 학점'],
   '/new-year-card/': ['연하장 만들기', '2027 새해 · 카톡용', '그림이나 내 사진에 새해 인사말'],
   '/namecard/': ['명함·명찰 만들기', '90×50mm · A4 인쇄', '재단선 넣은 PDF로 열 장씩'],
   '/form/lease/': ['임대차계약서 양식', '전세 · 월세 · 특약', '보증금·잔금·특약까지 한 장 계약서'],
@@ -409,6 +410,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/gpa/': '학점 계산기 평점 평균 대학교 대학생 성적 전공평점 GPA',
   '/new-year-card/': '연하장 새해 인사말 카드 신년 설날 2027 양띠',
   '/namecard/': '명함 명찰 이름표 네임택 만들기 인쇄',
   '/form/lease/': '부동산 임대차계약서 전세 월세 계약서 표준임대차',

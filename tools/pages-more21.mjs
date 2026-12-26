@@ -8,7 +8,7 @@ export default function morePages21({ drop }) {
   const num = (id, v, max, l) => `<label><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" value="${v}" style="width:84px"> ${l}</label>`;
   return [
     {
-      path: '/roulette/', title: '돌림판 돌리기, 룰렛 만들기 (점심 메뉴·이름·벌칙)', h1: '돌림판 · 룰렛 돌리기',
+      path: '/roulette/', title: '돌림판·원판 돌리기, 룰렛 만들기 (점심 메뉴·이름·벌칙)', h1: '돌림판 · 룰렛 돌리기',
       desc: '항목을 적으면 바로 돌림판이 됩니다. 칸 크기를 다르게 하고, 나온 항목을 빼며 이어 돌릴 수 있습니다. 전체 화면과 돌림판 주소 보내기도 됩니다. 광고 창이나 가입이 없습니다.',
       lead: '한 줄에 하나씩 적고 판을 누르세요.',
       app: true, script: 'roulette.js',

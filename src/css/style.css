@@ -1054,3 +1054,15 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .ne-l strong{overflow-wrap:anywhere}
 /* 첫 화면 넓은 화면: 서류 양식은 많아서 두 칸을 쓴다 (2026-12-27) */
 @media (min-width:900px){#tools #c-form{grid-column:span 2}#tools #c-form .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
+/* 학점계산기 (2026-12-27) */
+.gp-sum{display:grid;grid-template-columns:1.4fr 1fr 1fr;border:2px solid var(--navy);margin:16px 0}
+.gp-sum p{margin:0;padding:12px 14px;border-left:1px solid var(--navy)}.gp-sum p:first-child{border-left:0;background:var(--y-soft)}
+.gp-sum span{display:block;font-size:14px;color:var(--sub)}.gp-sum b{font-size:22px}.gp-sum p:first-child b{font-size:32px;line-height:1.1}
+.gp-sem{border-top:2px solid var(--navy);padding:12px 0 16px}
+.gp-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.gp-h .gp-n{width:110px;font-weight:800}
+.gp-r{display:grid;grid-template-columns:minmax(0,1fr) 72px 104px auto 44px;gap:6px;align-items:center;margin-bottom:6px}
+.gp-r input[type=text],.gp-r input[type=number],.gp-r select{width:100%;min-width:0;min-height:44px}
+.gp-r label{display:flex;align-items:center;gap:5px;font-size:14px;white-space:nowrap;min-height:44px}
+.gp-x{height:44px;border:0;background:none;font-size:22px;color:var(--sub);cursor:pointer}
+.gp-goal{display:flex;flex-wrap:wrap;gap:8px 18px}.gp-goal input{width:96px;min-height:44px}
+@media (max-width:640px){.gp-r{grid-template-columns:62px minmax(0,1fr) auto 44px;padding-bottom:8px;border-bottom:1px solid var(--line,#d9dce4)}.gp-r input[type=text]{grid-column:1/-1}.gp-sum p{padding:10px 8px}.gp-sum b{font-size:17px}.gp-sum p:first-child b{font-size:26px}}
