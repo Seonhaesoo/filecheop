@@ -100,7 +100,7 @@ export const CATS = [
     h1: '사진 도구',
     desc: '증명사진 규격, HEIC를 JPG로, 사진 자르기, 크기 바꾸기, 배경 지우기, 위치정보 지우기, 얼굴 모자이크 도구 모음. JPG·PNG·WEBP·HEIC를 고르는 기준도 표로 정리했습니다.',
     lead: '사진을 올릴 곳의 규격과 형식에 맞추는 도구입니다. 자르기, 보정, 가리기 도구도 함께 있습니다.',
-    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/birthday-card/', '/card-news/', '/poster/', '/photo-print/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
+    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/birthday-card/', '/invitation/', '/card-news/', '/poster/', '/photo-print/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>원서·이력서에 3×4cm 사진을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a>. 배경이 지저분하면 <a href="/bg-remove/">사진 배경 지우기</a></td></tr>
@@ -265,6 +265,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/invitation/': ['초대장 만들기', '송년회 · 생일 · 돌잔치', '문구를 골라 날짜와 장소만 고치기'],
   '/form/payroll/': ['급여대장 양식', '실지급 자동 계산', '직원 모두의 한 달 급여'],
   '/form/attendance/': ['출근부 양식', '일한 시간 자동 계산', '달을 고르면 날짜·요일까지'],
   '/form/shareholders/': ['주주명부 양식', '지분율 자동 계산', '은행·세무서에 내는 주주명부'],
@@ -459,6 +460,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/invitation/': '초대장 만들기 송년회 신년회 생일 돌잔치 칠순 졸업식 초대 문구 카드 초대카드',
   '/form/payroll/': '급여대장 임금대장 월급 대장 양식',
   '/form/attendance/': '출근부 출퇴근 기록부 근무시간 알바 근태',
   '/form/shareholders/': '주주명부 주식 지분 법인',
