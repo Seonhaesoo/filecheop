@@ -92,7 +92,7 @@ export const CATS = [
     h1: '사진 도구',
     desc: '증명사진 규격, HEIC를 JPG로, 사진 자르기, 크기 바꾸기, 배경 지우기, 위치정보 지우기, 얼굴 모자이크 도구 모음. JPG·PNG·WEBP·HEIC를 고르는 기준도 표로 정리했습니다.',
     lead: '사진을 올릴 곳의 규격과 형식에 맞추는 도구입니다. 자르기, 보정, 가리기 도구도 함께 있습니다.',
-    tools: ['/photo/', '/heic/', '/crop/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/poster/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
+    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/poster/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>원서·이력서에 3×4cm 사진을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a>. 배경이 지저분하면 <a href="/bg-remove/">사진 배경 지우기</a></td></tr>
@@ -174,7 +174,7 @@ export const CATS = [
     h1: '글자 도구',
     desc: '자기소개서 글자 수 세기, 수정 전후 글 비교, 끊긴 줄 정리, 사진 속 글자 뽑기(OCR), 글 읽어주기 도구 모음. 글자 수와 바이트 기준의 차이도 설명합니다.',
     lead: '글자 수 세기, 글 비교, 글 정리, 사진 속 글자 뽑기 도구입니다.',
-    tools: ['/count/', '/diff/', '/text-clean/', '/kakao-chat/', '/ocr/', '/tts/'],
+    tools: ['/count/', '/symbols/', '/diff/', '/text-clean/', '/kakao-chat/', '/ocr/', '/tts/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>자기소개서·지원서 칸의 글자 수 제한</td><td><a href="/count/">글자 수 세기</a></td></tr>
@@ -195,7 +195,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -216,7 +216,7 @@ export const CATS = [
     h1: '압축·QR·바코드 도구',
     desc: 'zip 압축 풀기와 만들기, 파일 이름 한꺼번에 바꾸기, QR코드 만들기와 읽기, 바코드 만들기 도구 모음. 설치 없이 브라우저에서 씁니다.',
     lead: '파일 압축과 이름 정리 도구, QR코드·바코드를 만들고 읽는 도구입니다.',
-    tools: ['/zip/', '/egg/', '/rename/', '/qr/', '/qr-read/', '/barcode/'],
+    tools: ['/zip/', '/egg/', '/rename/', '/qr/', '/qr-read/', '/draw/', '/barcode/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>압축 프로그램 없는 컴퓨터에서 zip 풀기, 여러 파일 묶기</td><td><a href="/zip/">압축 풀기·만들기</a></td></tr>
@@ -234,6 +234,10 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/symbols/': ['특수문자·이모지 복사', '별 · 하트 · 화살표', '눌러서 복사하는 특수문자와 이모지'],
+  '/draw/': ['추첨기·제비뽑기', '엑셀 목록 · 번호', '당첨자·번호·순서·조를 무작위로'],
+  '/capture/': ['PC 화면 캡처', '자르기 · PNG · JPG', '화면을 찍어 필요한 자리만 저장'],
+  '/budget/': ['엑셀 가계부 만들기', '월별 자동 합계', '내 항목으로 만드는 가계부와 인쇄용'],
   '/form/coverletter/': ['자기소개서 양식', '자소서 · 제목 바꾸기', '제목과 내용을 채워 자기소개서로'],
   '/form/careerdesc/': ['경력기술서 양식', '한 일 · 결과', '회사마다 한 일과 결과를 한 장으로'],
   '/form/consent/': ['알바 부모님 동의서', '만 18세 미만', '미성년자 알바에 내는 친권자 동의서'],
@@ -364,6 +368,10 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/symbols/': '특수문자 특수기호 이모지 이모티콘 별 하트 화살표 체크 당구장 참고표',
+  '/draw/': '추첨 추첨기 제비뽑기 당첨자 랜덤 뽑기 번호 뽑기 사다리 룰렛 조 나누기 순서 로또',
+  '/capture/': '화면 캡처 캡쳐 스크린샷 화면캡쳐 단축키 프린트스크린',
+  '/budget/': '가계부 엑셀 가계부 양식 지출 예산',
   '/form/coverletter/': '자소서 자기소개서 양식 알바 신입 지원서',
   '/form/careerdesc/': '경력기술서 이직 경력 양식',
   '/form/consent/': '부모님 동의서 친권자 보호자 알바 미성년자 청소년',

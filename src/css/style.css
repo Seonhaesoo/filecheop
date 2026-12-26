@@ -978,3 +978,27 @@ body.recording .rec-time::before{content:"";display:inline-block;width:10px;heig
 .pc-b:hover{background:var(--y)}
 .pc-b b{font-size:17px;font-weight:800}
 .pc-b span{font-size:13px;color:var(--sub)}
+
+/* ===== 특수문자 (/symbols/) — sy- · 추첨 (/draw/) — dr- · 캡처 (/capture/) — cp- ===== */
+.sy-top{position:sticky;top:0;z-index:3;background:#fff;padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.sy-top .ta{min-height:0!important;height:64px;font-size:20px}
+.ta.ta-s{min-height:0!important;height:auto!important}
+.sy-g h3,#sy-rwrap h3{margin:18px 0 8px;font-size:16px}
+#sy-find{width:100%;margin-top:14px}
+.sy-l{display:flex;flex-wrap:wrap;gap:6px}
+.sy{min-width:46px;height:46px;padding:0 8px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line-2);background:#fff;color:var(--ink);cursor:pointer}
+.sy.k{font-size:16px;padding:0 12px}
+.sy:hover{background:var(--y-soft);border-color:var(--navy)}
+.sy:active{background:var(--y)}
+.dr-out{border:2px solid var(--navy);padding:18px 16px;background:var(--soft)}
+.dr-out h3{margin:16px 0 8px;font-size:17px}
+.dr-t{margin:0;font-size:14px;color:var(--sub)}
+.dr-roll{margin:0;padding:14px 0;text-align:center;font-size:32px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dr-l{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-height:420px;overflow:auto}
+.dr-l li{margin:0;padding:8px 14px;background:var(--y);font-size:19px;font-weight:800;word-break:break-all}
+ol.dr-l{counter-reset:o}
+ol.dr-l li{counter-increment:o}
+ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
+.cp-stage{position:relative;overflow:hidden;border:1px solid var(--line-2);cursor:crosshair;touch-action:none;user-select:none}
+.cp-stage canvas{display:block;width:100%;height:auto}
+.cp-sel{position:absolute;outline:2px solid var(--y);box-shadow:0 0 0 9999px rgba(20,33,61,.5);pointer-events:none}
