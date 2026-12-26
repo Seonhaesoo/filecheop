@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 55가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 61가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/parttime/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/payslip/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/letter/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/meal/', '/form/trip/']]],
+    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/parttime/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/daylabor/', '/form/payslip/', '/form/payroll/', '/form/attendance/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/excuse/', '/form/letter/', '/form/shareholders/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/reflect/', '/form/meal/', '/form/trip/']]],
     get tools() { return this.groups.flatMap((g) => g[2]); },
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
@@ -265,6 +265,12 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/payroll/': ['급여대장 양식', '실지급 자동 계산', '직원 모두의 한 달 급여'],
+  '/form/attendance/': ['출근부 양식', '일한 시간 자동 계산', '달을 고르면 날짜·요일까지'],
+  '/form/shareholders/': ['주주명부 양식', '지분율 자동 계산', '은행·세무서에 내는 주주명부'],
+  '/form/daylabor/': ['일용직 근로계약서', '일당 · 하루 알바', '하루만 일해도 쓰는 계약서'],
+  '/form/reflect/': ['반성문 양식', '학교 · 회사 예시', '네 칸만 채우면 한 장'],
+  '/form/excuse/': ['소명서 양식', '예시 · 붙이는 자료', '까닭을 밝히라고 할 때'],
   '/form/parttime/': ['알바 이력서 양식', '요일·시간 · 보건증', '편의점·카페·식당에 내는 한 장'],
   '/form/landuse/': ['토지사용승낙서', '건축허가 · 진입로', '땅 주인에게 받는 사용 승낙'],
   '/form/service/': ['용역·프리랜서 계약서', '범위 · 대금 · 저작권', '외주를 맡기거나 맡을 때'],
@@ -453,6 +459,12 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/payroll/': '급여대장 임금대장 월급 대장 양식',
+  '/form/attendance/': '출근부 출퇴근 기록부 근무시간 알바 근태',
+  '/form/shareholders/': '주주명부 주식 지분 법인',
+  '/form/daylabor/': '일용직 근로계약서 일용근로자 일당 현장 노가다 하루 알바',
+  '/form/reflect/': '반성문 양식 예시 학교 회사',
+  '/form/excuse/': '소명서 해명 사유서 양식 예시',
   '/form/parttime/': '알바이력서 아르바이트 이력서 편의점 카페 지원서 양식 서식',
   '/form/landuse/': '토지사용승낙서 토지 승낙서 건축 도로 땅',
   '/form/service/': '용역계약서 프리랜서 계약서 외주 도급 디자인 개발',
