@@ -1052,3 +1052,5 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .ne-l{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
 .ne-l li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
 .ne-l strong{overflow-wrap:anywhere}
+/* 첫 화면 넓은 화면: 서류 양식은 많아서 두 칸을 쓴다 (2026-12-27) */
+@media (min-width:900px){#tools #c-form{grid-column:span 2}#tools #c-form .index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}

@@ -96,7 +96,7 @@ export const CATS = [
     h1: '사진 도구',
     desc: '증명사진 규격, HEIC를 JPG로, 사진 자르기, 크기 바꾸기, 배경 지우기, 위치정보 지우기, 얼굴 모자이크 도구 모음. JPG·PNG·WEBP·HEIC를 고르는 기준도 표로 정리했습니다.',
     lead: '사진을 올릴 곳의 규격과 형식에 맞추는 도구입니다. 자르기, 보정, 가리기 도구도 함께 있습니다.',
-    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/poster/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
+    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/poster/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>원서·이력서에 3×4cm 사진을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a>. 배경이 지저분하면 <a href="/bg-remove/">사진 배경 지우기</a></td></tr>
@@ -199,7 +199,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -258,6 +258,8 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/new-year-card/': ['연하장 만들기', '2027 새해 · 카톡용', '그림이나 내 사진에 새해 인사말'],
+  '/namecard/': ['명함·명찰 만들기', '90×50mm · A4 인쇄', '재단선 넣은 PDF로 열 장씩'],
   '/form/lease/': ['임대차계약서 양식', '전세 · 월세 · 특약', '보증금·잔금·특약까지 한 장 계약서'],
   '/form/fieldtrip/': ['체험학습 신청서·보고서', '초 · 중 · 고', '목적과 날짜별 계획 예시 포함'],
   '/form/invoice/': ['인보이스 양식', '영문 · 합계 자동', '해외 거래처에 보내는 청구서'],
@@ -407,6 +409,8 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/new-year-card/': '연하장 새해 인사말 카드 신년 설날 2027 양띠',
+  '/namecard/': '명함 명찰 이름표 네임택 만들기 인쇄',
   '/form/lease/': '부동산 임대차계약서 전세 월세 계약서 표준임대차',
   '/form/fieldtrip/': '현장 교외 체험학습 신청서 보고서 학교 결석',
   '/form/invoice/': '인보이스 invoice 영문 송장 청구서 수출',
