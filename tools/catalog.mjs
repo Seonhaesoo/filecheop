@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 47가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 54가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/sale/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/sale/', '/form/landuse/', '/form/service/', '/form/order/', '/form/partner/', '/form/carlog/', '/form/transfer/', '/form/bizplan/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -258,6 +258,13 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/landuse/': ['토지사용승낙서', '건축허가 · 진입로', '땅 주인에게 받는 사용 승낙'],
+  '/form/service/': ['용역·프리랜서 계약서', '범위 · 대금 · 저작권', '외주를 맡기거나 맡을 때'],
+  '/form/order/': ['발주서 양식', '합계 자동 계산', '물건을 주문할 때 보내는 서류'],
+  '/form/partner/': ['동업계약서', '몫 · 이익 · 그만둘 때', '함께 사업을 시작할 때'],
+  '/form/carlog/': ['차량운행일지', '거리·업무 비율 계산', '계기판 숫자만 적으면 합계까지'],
+  '/form/transfer/': ['양도양수계약서', '가게 · 권리금 · 물건', '가게나 권리를 넘길 때'],
+  '/form/bizplan/': ['사업계획서 양식', '한 장 · 예시', '문제부터 드는 돈까지 한 장으로'],
   '/ppt-template/': ['PPT 템플릿 만들기', '표지 · 차례 · 본문', '목차를 적으면 발표 PPT 틀이 완성'],
   '/form/sale/': ['부동산 매매계약서', '아파트 · 주택 · 토지', '한글 금액과 잔금이 저절로 들어가는 매매계약서'],
   '/math-sheet/': ['구구단표·연산 문제지', '덧셈 · 뺄셈 · 나눗셈', '정답이 붙은 문제지를 새로 뽑아 인쇄'],
@@ -438,6 +445,13 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/landuse/': '토지사용승낙서 토지 승낙서 건축 도로 땅',
+  '/form/service/': '용역계약서 프리랜서 계약서 외주 도급 디자인 개발',
+  '/form/order/': '발주서 주문서 구매 발주 양식',
+  '/form/partner/': '동업계약서 동업 공동사업 지분 투자',
+  '/form/carlog/': '차량운행일지 운행기록부 법인차량 업무용 차 일지',
+  '/form/transfer/': '양도양수계약서 양도 양수 권리금 가게 인수 사업',
+  '/form/bizplan/': '사업계획서 창업 계획서 양식 지원사업',
   '/ppt-template/': 'ppt 템플릿 피피티 파워포인트 무료 양식 발표 디자인 표지 목차',
   '/form/sale/': '부동산 매매계약서 부동산계약서 아파트 토지 매매 집 계약서 양식',
   '/math-sheet/': '구구단 구구단표 곱셈 덧셈 뺄셈 나눗셈 연산 수학 문제지 학습지 초등',
