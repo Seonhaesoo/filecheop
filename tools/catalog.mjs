@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 견적서 등 29가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 36가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -77,6 +77,10 @@ export const CATS = [
 <tr><td>사람을 뽑을 때</td><td><a href="/form/labor/">근로계약서</a>, 월급날에는 <a href="/form/payslip/">급여명세서</a></td></tr>
 <tr><td>돈을 빌려주거나 못 받았을 때</td><td><a href="/form/loan/">차용증</a>, <a href="/form/notice/">내용증명</a></td></tr>
 <tr><td>물건을 팔 때</td><td><a href="/form/quote/">견적서</a>, 넘길 때 <a href="/form/statement/">거래명세서</a></td></tr>
+<tr><td>집을 빌리거나 빌려줄 때</td><td><a href="/form/lease/">임대차계약서</a>, 돈을 안 받으면 <a href="/form/freehouse/">무상거주 확인서</a></td></tr>
+<tr><td>아이가 학교를 빠지고 여행 갈 때</td><td><a href="/form/fieldtrip/">체험학습 신청서·보고서</a></td></tr>
+<tr><td>회사에서 일을 나누고 남길 때</td><td><a href="/form/duty/">업무분장표</a>, <a href="/form/worklog/">업무일지</a>, 돈을 쓰기 전에는 <a href="/form/approval/">품의서</a></td></tr>
+<tr><td>해외 거래처에 청구할 때</td><td><a href="/form/invoice/">인보이스</a></td></tr>
 <tr><td>다툼을 끝낼 때</td><td><a href="/form/settlement/">합의서</a>, <a href="/form/nopunish/">처벌불원서</a>, 법원에는 <a href="/form/petition/">탄원서</a></td></tr>
 <tr><td>다른 사람이 대신 갈 때</td><td><a href="/form/proxy/">위임장</a></td></tr>
 </table></div>
@@ -216,7 +220,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/timer/', '/timetable/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/timer/', '/timetable/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -224,6 +228,7 @@ export const CATS = [
 <tr><td>사람마다 하나씩 나눠 가질 때, 커피 내기</td><td><a href="/ladder/">사다리타기</a></td></tr>
 <tr><td>발표나 시험 시간을 잴 때</td><td><a href="/timer/">타이머·스톱워치</a></td></tr>
 <tr><td>학기 시간표, 방학 생활계획표</td><td><a href="/timetable/">시간표 만들기</a></td></tr>
+<tr><td>아이 약속 지키기</td><td><a href="/sticker-board/">칭찬스티커판</a></td></tr>
 </table></div>
 <h2>공정한가</h2>
 <p>추첨기, 돌림판, 사다리타기는 모두 브라우저의 암호용 난수로 결과를 정합니다. 적은 순서나 누르는 때와 상관없이 확률이 같습니다. 이름과 명단은 서버로 보내지 않습니다.</p>`,
@@ -253,6 +258,14 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/lease/': ['임대차계약서 양식', '전세 · 월세 · 특약', '보증금·잔금·특약까지 한 장 계약서'],
+  '/form/fieldtrip/': ['체험학습 신청서·보고서', '초 · 중 · 고', '목적과 날짜별 계획 예시 포함'],
+  '/form/invoice/': ['인보이스 양식', '영문 · 합계 자동', '해외 거래처에 보내는 청구서'],
+  '/form/worklog/': ['업무일지 양식', '결재 칸 · 한 장', '오늘 한 일과 내일 할 일'],
+  '/form/duty/': ['업무분장표 양식', '담당 · 대신할 사람', '누가 무엇을 맡는지 한 장에'],
+  '/form/approval/': ['품의서 양식', '합계 자동 계산', '돈을 쓰기 전에 허락받는 서류'],
+  '/form/freehouse/': ['무상거주 확인서 양식', '집주인 확인', '보증금·월세 없이 산다는 확인'],
+  '/sticker-board/': ['칭찬스티커판', '10~100칸 · A4', '약속과 선물을 적어 인쇄'],
   '/roulette/': ['돌림판·룰렛', '칸 크기 · 전체 화면', '항목을 적으면 바로 돌리는 판'],
   '/ladder/': ['사다리타기', '스무 명 · 그림 저장', '이름과 결과를 적어 만드는 사다리'],
   '/timer/': ['타이머·스톱워치', '뽀모도로 · 큰 시계', '큰 숫자로 보고 소리로 알림'],
@@ -394,6 +407,14 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/lease/': '부동산 임대차계약서 전세 월세 계약서 표준임대차',
+  '/form/fieldtrip/': '현장 교외 체험학습 신청서 보고서 학교 결석',
+  '/form/invoice/': '인보이스 invoice 영문 송장 청구서 수출',
+  '/form/worklog/': '업무일지 일일 업무 보고 작업일지',
+  '/form/duty/': '업무분장 업무분장표 담당자',
+  '/form/approval/': '품의서 기안서 구매 지출 품의',
+  '/form/freehouse/': '무상거주 사실확인서 무상임대차 무상사용 승낙서',
+  '/sticker-board/': '칭찬스티커판 칭찬 스티커 도안 포도 스티커판',
   '/roulette/': '돌림판 룰렛 돌리기 원판 점심 메뉴 뽑기 랜덤',
   '/ladder/': '사다리타기 사다리게임 내기 당번',
   '/timer/': '타이머 스톱워치 초시계 뽀모도로 시계 알람 공부',
