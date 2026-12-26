@@ -196,4 +196,17 @@ $('#sheet').addEventListener('click', async () => {
   status(st, `10×15cm 인화지 한 장에 ${cols * rows}장이 들어갑니다. 사진관·편의점 인화에 맡기세요.`, 'ok');
 });
 
+/* 안내 글에서 온 링크 — /photo/#passport 처럼 규격 이름이 붙어 있으면 그 규격을 골라 둔다.
+ * #custom-120x160 은 직접 입력 칸까지 채운다. 모르는 이름이면 아무것도 하지 않는다 */
+function fromHash() {
+  const m = /^#([a-z-]+?)(?:-(\d{2,4})x(\d{2,4}))?$/.exec(location.hash);
+  const o = m && [...sel.options].find((x) => x.dataset.hash === m[1]);
+  if (!o || (m[2] && o.value !== 'custom')) return false;
+  o.selected = true;
+  if (m[2]) { $('#cw').value = m[2]; $('#ch').value = m[3]; }
+  return true;
+}
+window.addEventListener('hashchange', () => { if (fromHash()) sizeStage(); });
+
+fromHash();
 sizeStage();

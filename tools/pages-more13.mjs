@@ -5,7 +5,7 @@ export default function morePages13({ drop }) {
       path: '/hwp-pdf/',
       title: 'HWP PDF 변환, 한글 파일을 PDF·JPG로 저장',
       h1: 'HWP를 PDF로',
-      desc: '한글(HWP·HWPX) 문서를 한글 프로그램 없이 PDF나 JPG 사진으로 바꿉니다. 쪽 미리보기를 보고 원하는 쪽만 고를 수 있고, PDF 안의 글자는 검색·복사가 됩니다.',
+      desc: 'HWP·HWPX 문서를 PDF나 JPG로 바꿔요. 한글 프로그램도 가입도 필요 없고, 문서는 서버에 올라가지 않아요.',
       lead: 'HWP나 HWPX 파일을 넣으세요. 쪽 미리보기가 나온 뒤 받을 형식을 고릅니다.',
       app: true, script: 'hwp-pdf.js',
       tool: `${drop('.hwp,.hwpx', 'HWP 파일 선택', 'HWP·HWPX 한 개 · 처음 한 번 변환 도구 약 28MB', false)}

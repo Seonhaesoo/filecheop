@@ -7,7 +7,7 @@ export default function morePages7({ drop }) {
       path: '/pdf-to-word/',
       title: 'PDF 워드 변환, PDF를 docx로 (무료·설치 없이)',
       h1: 'PDF를 워드로',
-      desc: 'PDF의 글자를 꺼내 워드(docx) 파일로 옮깁니다. 줄을 문단으로 이어 붙여 고쳐 쓰기 쉬운 문서를 만듭니다. 표·그림·배치는 옮기지 못합니다.',
+      desc: 'PDF 글자를 꺼내 고쳐 쓸 수 있는 워드로 옮겨요. 표·그림은 빠져요. 문서를 어디로도 보내지 않고 가입도 없어요.',
       lead: 'PDF를 넣고 「워드로 옮기기」를 누르세요.',
       app: true, script: 'pdf-word.js',
       tool: `${drop('.pdf,application/pdf', 'PDF 선택', '글자가 들어 있는 PDF', false)}

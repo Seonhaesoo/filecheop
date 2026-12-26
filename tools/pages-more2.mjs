@@ -311,7 +311,7 @@ ${drop('image/*,.heic,.heif,.pdf,application/pdf', '사진·PDF 선택', '캡처
       path: '/hwp/',
       title: 'HWP 파일 열기, 한글 프로그램 없이 hwp 보기',
       h1: 'HWP 파일 열기',
-      desc: '한글(HWP·HWPX) 파일을 프로그램 설치 없이 브라우저에서 엽니다. 글자 전체 복사, TXT 저장, 인쇄·PDF 저장. 휴대폰에서도 열립니다.',
+      desc: '한글 프로그램이 없어도 HWP·HWPX 문서를 열어 글자를 복사해요. 파일 업로드도 회원가입도 필요 없어요.',
       lead: 'HWP나 HWPX 파일을 넣으세요. 내용이 아래에 나옵니다.',
       app: true, script: 'hwp.js',
       tool: `${drop('.hwp,.hwpx', 'HWP 파일 선택', 'HWP(한글 2002 이후)·HWPX', false)}

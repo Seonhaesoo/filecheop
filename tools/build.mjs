@@ -183,7 +183,7 @@ pages.push({
   path: '/compress/',
   title: 'PDF·사진 용량 줄이기 (1MB, 500KB, 200KB 이하)',
   h1: 'PDF·사진 용량 줄이기',
-  desc: 'PDF와 사진(JPG·PNG·HEIC)을 1MB, 500KB, 200KB 등 정한 용량 아래로 줄입니다. 여러 파일을 한 번에 넣고 zip으로 받을 수 있습니다.',
+  desc: 'PDF와 사진을 1MB, 500KB, 200KB 아래로 줄여요. 파일을 올리지 않고 내 기기에서 처리하고, 가입도 필요 없어요.',
   lead: '목표 용량을 고르고 파일을 넣으세요. 여러 개도 됩니다.',
   app: true,
   script: 'compress.js',
@@ -205,12 +205,12 @@ ${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF, JPG, P
 </table></div>
 <p>스캔한 서류나 사진이 든 PDF는 그림 방식에서 크게 줄어듭니다. 글자를 복사해야 하는 문서는 원본을 따로 보관하세요.</p>
 <h2>제출처별 용량 기준</h2>
-<div class="tbl"><table><tr><th>어디에</th><th>흔한 제한</th><th>권장 목표</th></tr>
-<tr><td>청약·정부 민원 첨부 서류</td><td>파일당 수 MB</td><td>2MB</td></tr>
-<tr><td>입사지원서 첨부</td><td>파일당 5~10MB</td><td>3~5MB</td></tr>
-<tr><td>원서·지원서 증명사진</td><td>100~500KB</td><td>200KB</td></tr>
-<tr><td>메일 첨부</td><td>파일당 10~25MB</td><td>10MB</td></tr>
+<div class="tbl"><table><tr><th>어디에</th><th>제한</th><th>권장 목표</th></tr>
+<tr><td>입사지원서 첨부</td><td>잡코리아 파일당 5MB<br>사람인 파일당 10MB</td><td>3~5MB</td></tr>
+<tr><td>원서 증명사진</td><td>큐넷 200KB</td><td>200KB</td></tr>
+<tr><td>메일 첨부</td><td>지메일 합계 25MB</td><td>10MB</td></tr>
 </table></div>
+<p class="spec">확인한 날: 2026년 12월 26일. 출처: <a href="https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C&amp;Page=1" rel="nofollow noopener" target="_blank">잡코리아 FAQ</a>, <a href="https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871" rel="nofollow noopener" target="_blank">사람인 도움말</a>, <a href="https://www.q-net.or.kr/qnet/html/guideQnet/guide_02.html" rel="nofollow noopener" target="_blank">큐넷 사진등록</a>, <a href="https://support.google.com/mail/answer/6584?hl=ko" rel="nofollow noopener" target="_blank">Gmail 고객센터</a></p>
 <p>기준은 사이트마다, 해마다 다릅니다. 올리는 화면에 적힌 숫자보다 조금 작게 고르세요.</p>
 <h2>줄이지 못하는 경우</h2>
 <ul>
@@ -224,20 +224,20 @@ pages.push({
   path: '/photo/',
   title: '증명사진 규격 맞추기 (여권·주민등록증 3.5×4.5, 반명함 3×4)',
   h1: '증명사진 규격 맞추기',
-  desc: '휴대폰으로 찍은 얼굴 사진을 여권·주민등록증(3.5×4.5cm), 반명함(3×4cm), 비자 규격으로 자르고 픽셀과 용량을 맞춥니다. 배경 바꾸기와 인화용 10×15cm 모아찍기가 있습니다.',
+  desc: '얼굴 사진을 여권, 주민등록증, 반명함, 비자 규격으로 잘라요. 사진은 서버에 올라가지 않고, 가입 없이 바로 받아요.',
   lead: '규격을 고르고 사진을 넣은 다음, 얼굴을 안내선에 맞추세요.',
   app: true,
   script: 'photo.js',
   tool: `<div class="frow"><label class="frow-l" for="preset">규격</label><div class="frow-c"><div class="row"><select id="preset">
-<option data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.76">여권 3.5×4.5cm</option>
-<option data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.72">주민등록증·운전면허 3.5×4.5cm</option>
-<option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" selected>반명함(이력서·원서) 3×4cm</option>
-<option data-w="600" data-h="600" data-mw="51" data-mh="51" data-head="0.6">미국 비자 5×5cm</option>
-<option data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" data-kb="110" data-minkb="40">중국 비자 온라인 신청 354×472</option>
-<option data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 인화 3.3×4.8cm</option>
-<option data-w="531" data-h="531" data-mw="45" data-mh="45" data-head="0.7">일본 비자 4.5×4.5cm</option>
-<option data-w="115" data-h="150" data-mw="30" data-mh="40" data-head="0.66" data-kb="480" data-minkb="50">HSK 접수 115×150</option>
-<option value="custom">직접 입력 (픽셀)</option>
+<option data-hash="passport" data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.76">여권 3.5×4.5cm</option>
+<option data-hash="id-card" data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.72">주민등록증·운전면허 3.5×4.5cm</option>
+<option data-hash="resume" data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" selected>반명함(이력서·원서) 3×4cm</option>
+<option data-hash="us-visa" data-w="600" data-h="600" data-mw="51" data-mh="51" data-head="0.6">미국 비자 5×5cm</option>
+<option data-hash="china-visa" data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" data-kb="110" data-minkb="40">중국 비자 온라인 신청 354×472</option>
+<option data-hash="china-visa-print" data-w="390" data-h="567" data-mw="33" data-mh="48" data-head="0.66">중국 비자 인화 3.3×4.8cm</option>
+<option data-hash="japan-visa" data-w="531" data-h="531" data-mw="45" data-mh="45" data-head="0.7">일본 비자 4.5×4.5cm</option>
+<option data-hash="hsk" data-w="115" data-h="150" data-mw="30" data-mh="40" data-head="0.66" data-kb="480" data-minkb="50">HSK 접수 115×150</option>
+<option value="custom" data-hash="custom">직접 입력 (픽셀)</option>
 </select>
 <span id="custom-box" hidden><input id="cw" type="number" value="300" min="50" max="4000"> × <input id="ch" type="number" value="400" min="50" max="4000"> px</span></div>
 <p class="spec" id="spec"></p></div></div>
@@ -283,7 +283,7 @@ pages.push({
   path: '/heic/',
   title: 'HEIC JPG 변환, 아이폰 사진 JPG로 바꾸기',
   h1: '아이폰 HEIC 사진을 JPG로',
-  desc: '아이폰 사진(HEIC·HEIF)을 JPG로 바꿉니다. 여러 장을 한 번에 바꾸고 zip으로 받을 수 있습니다. 화질은 60~100%에서 고릅니다.',
+  desc: '아이폰 HEIC 사진을 JPG로 바꿔요. 여러 장도 업로드 없이 기기 안에서 바꾸고, 가입하지 않아도 돼요.',
   lead: 'HEIC 사진을 넣으면 JPG로 바뀝니다. 여러 장도 됩니다.',
   app: true,
   script: 'heic.js',
@@ -308,7 +308,7 @@ pages.push({
   path: '/img2pdf/',
   title: '사진 PDF 변환, 여러 장을 PDF 하나로 합치기',
   h1: '사진 여러 장을 PDF 하나로',
-  desc: '휴대폰으로 찍은 서류·영수증 사진 여러 장을 PDF 한 파일로 묶습니다. 순서 바꾸기, 회전, A4 맞춤, 여백과 화질 선택이 있습니다.',
+  desc: '서류와 영수증 사진 여러 장을 PDF 한 파일로 묶어요. 찍은 사진은 서버로 가지 않고, 로그인 없이 쓸 수 있어요.',
   lead: '사진을 넣고 순서를 맞춘 뒤 「PDF 만들기」를 누르세요.',
   app: true,
   script: 'img2pdf.js',

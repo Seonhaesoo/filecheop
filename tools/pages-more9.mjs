@@ -318,7 +318,7 @@ ${slider('bri', '밝기', -50, 50)}${slider('con', '대비', -50, 50)}${slider('
       path: '/pdf-split/',
       title: 'PDF 나누기, 용량별·쪽수별 PDF 분할 (10MB씩)',
       h1: 'PDF 나누기',
-      desc: '큰 PDF를 「10MB씩」 용량 기준이나 「5쪽씩」「1-3, 4-10」 쪽 기준으로 나눕니다. 첨부 용량 제한에 맞춰 여러 파일로 올릴 때 쓰며, 글자와 화질은 바뀌지 않습니다.',
+      desc: '큰 PDF를 10MB씩, 5쪽씩, 원하는 쪽만 나눠요. 회원가입 없이 쓰고, 문서는 서버로 보내지 않아요.',
       lead: 'PDF를 넣고 용량·쪽 수·범위 중 기준을 고르세요.',
       app: true, script: 'pdf-split.js',
       tool: `${drop('.pdf,application/pdf', 'PDF 선택', 'PDF 한 개', false)}
