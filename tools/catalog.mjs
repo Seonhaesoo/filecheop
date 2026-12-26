@@ -227,7 +227,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/stopwatch/', '/timetable/', '/daily-plan/', '/shift/', '/calendar-print/', '/calendar/', '/typing/', '/paper/', '/math-sheet/', '/device-test/', '/gpa/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/stopwatch/', '/timetable/', '/daily-plan/', '/shift/', '/time-calc/', '/unit/', '/calendar-print/', '/calendar/', '/typing/', '/paper/', '/math-sheet/', '/device-test/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -307,6 +307,8 @@ export const TOOLS = {
   '/photo-print/': ['사진 인쇄', '증명사진 · A4 여러 장', '실제 크기로 앉히고 자르는 선까지'],
   '/excel-unlock/': ['엑셀 시트 보호 풀기', 'xlsx · 비밀번호 잊었을 때', '고칠 수 없는 시트의 잠금 풀기'],
   '/card-news/': ['카드뉴스 만들기', '인스타 4:5 · 1:1', '글을 빈 줄로 나누면 카드 여러 장'],
+  '/unit/': ['단위 변환', '인치 · 평 · 파운드 · 화씨', '숫자 하나로 한꺼번에'],
+  '/time-calc/': ['시간 계산기', '근무시간 · 더하기 빼기', '소수 시간, 야간 시간'],
   '/calendar-print/': ['2027년 달력 인쇄', '음력 · 공휴일 · A4', '한 장에 열두 달, 달마다 한 장'],
   '/calendar/': ['사진 달력 만들기', '2027 · A4 인쇄', '사진과 기념일을 넣은 열두 달 달력'],
   '/ppopgi/': ['뽑기판', '랜덤뽑기 · 1~200칸', '상품을 숨긴 칸을 하나씩 뜯기'],
@@ -506,6 +508,8 @@ export const KW = {
   '/photo-print/': '증명사진 인쇄 출력 사진인쇄 핸드폰 사진 인화 여권사진 반명함 a4 프린트',
   '/excel-unlock/': '엑셀 비밀번호 해제 시트 보호 해제 잠금 풀기 암호 보호된 시트',
   '/card-news/': '카드뉴스 만들기 인스타 카드 템플릿 피드 홍보',
+  '/unit/': '단위변환 단위 환산 계산기 인치 센티 cm 평 제곱미터 평수 파운드 kg 화씨 섭씨 마일 갤런 온스 돈 근 되',
+  '/time-calc/': '시간 계산기 근무시간 더하기 빼기 합계 출퇴근 야간 근로시간 시급',
   '/calendar-print/': '2027년 달력 인쇄 프린트 음력 1월 달력 월별 연간 캘린더 PDF 2028',
   '/calendar/': '달력 만들기 2027년 달력 사진 포토달력 탁상달력 벽걸이 인쇄 프린트 가족',
   '/ppopgi/': '뽑기판 랜덤뽑기 추억의 뽑기판 뽑기게임 종이뽑기 상품 꽝 이벤트 제비뽑기',
