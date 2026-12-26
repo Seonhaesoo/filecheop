@@ -75,7 +75,7 @@ ${toolList(c.tools, { search: true })}
 </section>`).join('\n');
 /* 첫 화면: 자주 찾는 도구 — 이름 + 한 줄 설명 타일 */
 /* 철 따라 찾는 것 — until 이 지나면 site.js 가 지운다. 다음 철에는 목록과 날짜만 바꾸면 된다 */
-const SEASON = { until: '2027-02-15', name: '새해 준비', list: [['/new-year-card/', '연하장'], ['/excel-calendar/', '2027년 엑셀 달력'], ['/calendar/', '사진 달력'], ['/daily-plan/', '방학 생활계획표'], ['/guide/yearend-pdf/', '연말정산 서류'], ['/budget/', '엑셀 가계부']] };
+const SEASON = { until: '2027-02-15', name: '새해 준비', list: [['/new-year-card/', '연하장'], ['/excel-calendar/', '2027년 엑셀 달력'], ['/calendar/', '사진 달력'], ['/form/weekplan/', '연간·월간 계획표'], ['/daily-plan/', '방학 생활계획표'], ['/invitation/', '신년회 초대장'], ['/guide/yearend-pdf/', '연말정산 서류'], ['/budget/', '엑셀 가계부']] };
 const season = () => `<nav class="season" data-until="${SEASON.until}" aria-label="${SEASON.name}"><b>${SEASON.name}</b>${SEASON.list.map(([p, t]) => `<a href="${p}">${t}</a>`).join('')}</nav>`;
 const popTiles = () => `<ul class="pop">${POPULAR.map((p) => `<li><a href="${p}"><b>${TOOLS[p][0]}</b><span>${TOOLS[p][2]}</span></a></li>`).join('')}</ul>`;
 /* 도구 쪽 아래: 같은 묶음의 다른 도구 — 묶음 순서(많이 쓰는 것부터)대로 여섯 개 */
