@@ -286,7 +286,7 @@ ${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 밝은 벽 앞
 <div class="tbl"><table><tr><th>용도</th><th>크기</th><th>파일 픽셀(300dpi)</th></tr>
 <tr><td>여권</td><td>3.5×4.5cm</td><td>413×531</td></tr>
 <tr><td>주민등록증·운전면허증</td><td>3.5×4.5cm</td><td>413×531</td></tr>
-<tr><td>반명함(이력서·원서·학생증)</td><td>3×4cm</td><td>354×472</td></tr>
+<tr><td><a href="/guide/half-photo/">반명함</a>(이력서·원서·학생증)</td><td>3×4cm</td><td>354×472</td></tr>
 <tr><td>미국 비자</td><td>5×5cm(2×2인치)</td><td>600×600</td></tr>
 <tr><td>중국 비자 온라인 신청</td><td>파일 규격</td><td>354×472, 40~120KB</td></tr>
 <tr><td>중국 비자 인화 사진</td><td>3.3×4.8cm</td><td>390×567</td></tr>
