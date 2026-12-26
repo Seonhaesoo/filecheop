@@ -208,7 +208,7 @@ ${season()}</section>
 
 pages.push({
   path: '/compress/',
-  title: 'PDF 용량 줄이기, 사진 용량 줄이기 (1MB·500KB·200KB 이하)',
+  title: 'PDF 용량 줄이기·압축, 사진 JPG 용량 줄이기 (1MB·500KB·200KB)',
   h1: 'PDF·사진 용량 줄이기',
   desc: 'PDF와 사진을 1MB, 500KB, 200KB 아래로 줄입니다. 파일을 올리지 않고 내 기기에서 처리하며 가입이 필요 없습니다.',
   lead: '목표 용량을 고르고 파일을 넣으세요. 여러 개도 됩니다.',
@@ -222,6 +222,7 @@ ${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF, JPG, P
 <ul class="results" id="results"></ul>
 <p class="row"><button class="btn ghost" id="all" type="button" hidden>전부 받기 (zip)</button></p>`,
   body: `<h2>줄이는 방식</h2>
+<p>PDF 압축은 파일 안의 사진을 작게 다시 담는 일입니다. zip으로 묶어도 PDF는 거의 줄지 않으니 여기서 줄이세요.</p>
 <h3>사진</h3>
 <p>화질을 먼저 낮추고, 모자라면 가로세로 크기를 줄입니다. 1MB 정도면 원본과 구분하기 어렵습니다. 결과는 JPG입니다.</p>
 <h3>PDF</h3>
