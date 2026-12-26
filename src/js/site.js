@@ -110,3 +110,6 @@ if (tool && window.gtag) { try { window.gtag('event', 'tool_open', { tool: locat
   if (link) bar.querySelector('a').href = link;
   document.body.prepend(bar);
 })();
+
+/* 철 지난 줄 지우기 */
+document.querySelectorAll('[data-until]').forEach((e) => { if (new Date() > new Date(`${e.dataset.until}T23:59:59+09:00`)) e.remove(); });

@@ -9,7 +9,7 @@ export default function morePages({ drop, SITE }) {
       path: '/pdf-merge/',
       title: 'PDF 합치기 무료, 여러 PDF 파일 병합 (사진도 함께)',
       h1: 'PDF 합치기',
-      desc: '여러 PDF와 사진을 순서대로 한 파일로 합쳐요. 서버에 올라가는 파일이 없고, 가입하지 않아도 바로 쓸 수 있어요.',
+      desc: '여러 PDF와 사진을 순서대로 한 파일로 합칩니다. 서버에 올라가는 파일이 없고, 가입하지 않아도 바로 쓸 수 있습니다.',
       lead: '파일을 넣고 순서를 맞춘 다음 「합치기」를 누르세요.',
       app: true, script: 'pdf-merge.js',
       tool: `${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF 여러 개 · 사진 섞기 가능 · 더 넣으면 뒤에 추가')}
@@ -98,7 +98,7 @@ export default function morePages({ drop, SITE }) {
       path: '/pdf-to-jpg/',
       title: 'PDF JPG 변환, PDF를 사진으로 저장',
       h1: 'PDF를 JPG로',
-      desc: 'PDF를 쪽마다 JPG나 PNG 사진으로 바꿔 한 번에 받아요. 업로드 없이 브라우저에서 바뀌고 로그인도 없어요.',
+      desc: 'PDF를 쪽마다 JPG나 PNG 사진으로 바꿔 한 번에 저장합니다. 업로드 없이 브라우저에서 바뀌고 로그인도 없습니다.',
       lead: '해상도를 고르고 PDF를 넣으세요. 쪽마다 사진 한 장이 나옵니다.',
       app: true, script: 'pdf2jpg.js',
       tool: `<div class="opts" style="margin:0 0 16px"><label>해상도<select id="dpi"><option value="100">보통 (100dpi)</option><option value="150" selected>선명 (150dpi)</option><option value="220">아주 선명 (220dpi)</option><option value="300">인쇄용 (300dpi)</option></select></label>
@@ -498,7 +498,7 @@ ${pgnav}
       path: '/resize/',
       title: '사진 크기 줄이기·바꾸기, 픽셀·비율 자르기',
       h1: '사진 크기 바꾸기',
-      desc: '사진 크기를 픽셀이나 퍼센트로 맞추고, 여러 장도 한 번에 바꿔요. 파일을 올리거나 가입할 필요가 없어요.',
+      desc: '사진 크기를 픽셀이나 퍼센트로 맞추고, 여러 장도 한 번에 바꿉니다. 파일을 올리거나 가입할 필요가 없습니다.',
       lead: '크기 기준을 고르고 사진을 넣으세요. 설정을 바꿨으면 「다시 적용」을 누릅니다.',
       app: true, script: 'resize.js',
       tool: `<div class="fld"><span class="lbl">크기 기준</span>${radios('by', [['long', '긴 쪽 길이'], ['px', '가로·세로 픽셀'], ['pct', '퍼센트']], 'long')}</div>
@@ -546,7 +546,7 @@ ${resultsBox}`,
       path: '/convert/',
       title: 'JPG 변환, PNG JPG 변환·WEBP·HEIC 여러 장 한 번에',
       h1: '이미지 형식 바꾸기',
-      desc: 'PNG, WEBP, HEIC 사진을 JPG 등으로 여러 장 한 번에 바꿔요. 사진을 서버에 올리지 않고, 가입 절차도 없어요.',
+      desc: 'PNG, WEBP, HEIC 사진을 JPG 등으로 여러 장 한 번에 바꿉니다. 사진을 서버에 올리지 않고, 가입 절차도 없습니다.',
       lead: '바꿀 형식을 고르고 사진을 넣으세요.',
       app: true, script: 'convert.js',
       tool: `<div class="fld"><span class="lbl">바꿀 형식</span>${radios('to', [['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WEBP']], 'jpg')}</div>

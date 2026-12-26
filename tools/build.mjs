@@ -69,6 +69,9 @@ ${catHead(c.name, c.path, [c.path, `${c.tools.length}개 · 안내`], c.blurb)}
 ${toolList(c.tools, { search: true })}
 </section>`).join('\n');
 /* 첫 화면: 자주 찾는 도구 — 이름 + 한 줄 설명 타일 */
+/* 철 따라 찾는 것 — until 이 지나면 site.js 가 지운다. 다음 철에는 목록과 날짜만 바꾸면 된다 */
+const SEASON = { until: '2027-02-15', name: '새해 준비', list: [['/new-year-card/', '연하장'], ['/excel-calendar/', '2027년 엑셀 달력'], ['/calendar/', '사진 달력'], ['/daily-plan/', '방학 생활계획표'], ['/guide/yearend-pdf/', '연말정산 서류'], ['/budget/', '엑셀 가계부']] };
+const season = () => `<nav class="season" data-until="${SEASON.until}" aria-label="${SEASON.name}"><b>${SEASON.name}</b>${SEASON.list.map(([p, t]) => `<a href="${p}">${t}</a>`).join('')}</nav>`;
 const popTiles = () => `<ul class="pop">${POPULAR.map((p) => `<li><a href="${p}"><b>${TOOLS[p][0]}</b><span>${TOOLS[p][2]}</span></a></li>`).join('')}</ul>`;
 /* 도구 쪽 아래: 같은 묶음의 다른 도구 — 묶음 순서(많이 쓰는 것부터)대로 여섯 개 */
 /* 많이 쓰는 셋 + 목록에서 바로 뒤 여섯 — 어느 쪽이든 들어오는 링크가 고르게 생긴다 */
@@ -178,7 +181,8 @@ pages.push({
   lead: '첨부가 안 되는 파일을 용량·규격·형식에 맞게 고칩니다. 설치와 가입은 없습니다.',
   bandExtra: `<div class="find" role="search"><input id="find" type="search" placeholder="용량, 이력서, 합치기, 도장" aria-label="도구 찾기" autocomplete="off"><button type="button" id="find-go">찾기</button></div>`,
   body: `<div class="recent" id="recent" hidden></div>
-<section id="popular" aria-label="자주 찾는 도구">${popTiles()}</section>
+<section id="popular" aria-label="자주 찾는 도구">${popTiles()}
+${season()}</section>
 <div id="tools">${homeIndex()}<p class="spec" id="none" hidden>맞는 도구가 없습니다. 다른 낱말로 찾으세요.</p></div>
 <div class="install" id="install" hidden><div><b>앱으로 설치</b><span>홈 화면에서 엽니다. 한 번 연 도구는 인터넷 없이도 작동합니다.</span></div><button class="btn ghost sm" type="button">설치</button><p class="spec ib-tip" hidden>아이폰: 사파리 아래 공유 버튼 → 「홈 화면에 추가」. 안드로이드: 브라우저 메뉴 → 「홈 화면에 추가」 또는 「앱 설치」.</p></div>
 <h2>자주 막히는 곳</h2>
@@ -245,7 +249,7 @@ pages.push({
   path: '/photo/',
   title: '여권사진 규격·증명사진 규격 맞추기 (3.5×4.5, 반명함 3×4)',
   h1: '증명사진 규격 맞추기',
-  desc: '얼굴 사진을 여권, 주민등록증, 반명함, 비자 규격으로 잘라요. 사진은 서버에 올라가지 않고, 가입 없이 바로 받아요.',
+  desc: '얼굴 사진을 여권, 주민등록증, 반명함, 비자 규격으로 자릅니다. 사진은 서버에 올라가지 않고, 가입 없이 바로 저장합니다.',
   lead: '규격을 고르고 사진을 넣은 다음, 얼굴을 안내선에 맞추세요.',
   app: true,
   script: 'photo.js',
@@ -304,7 +308,7 @@ pages.push({
   path: '/heic/',
   title: 'HEIC JPG 변환, 아이폰 사진 JPG로 바꾸기',
   h1: '아이폰 HEIC 사진을 JPG로',
-  desc: '아이폰 HEIC 사진을 JPG로 바꿔요. 여러 장도 업로드 없이 기기 안에서 바꾸고, 가입하지 않아도 돼요.',
+  desc: '아이폰 HEIC 사진을 JPG로 바꿉니다. 여러 장도 업로드 없이 기기 안에서 한 번에 바꾸고, 가입하지 않아도 됩니다.',
   lead: 'HEIC 사진을 넣으면 JPG로 바뀝니다. 여러 장도 됩니다.',
   app: true,
   script: 'heic.js',
@@ -329,7 +333,7 @@ pages.push({
   path: '/img2pdf/',
   title: '사진 PDF 변환, JPG·이미지 여러 장을 PDF 하나로 (무료)',
   h1: '사진 여러 장을 PDF 하나로',
-  desc: '서류와 영수증 사진 여러 장을 PDF 한 파일로 묶어요. 찍은 사진은 서버로 가지 않고, 로그인 없이 쓸 수 있어요.',
+  desc: '서류와 영수증 사진 여러 장을 PDF 한 파일로 묶습니다. 찍은 사진은 서버로 가지 않고, 로그인 없이 쓸 수 있습니다.',
   lead: '사진을 넣고 순서를 맞춘 뒤 「PDF 만들기」를 누르세요.',
   app: true,
   script: 'img2pdf.js',
