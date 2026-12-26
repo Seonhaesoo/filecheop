@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 38가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 44가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -220,7 +220,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/calendar/', '/gpa/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/calendar/', '/typing/', '/paper/', '/device-test/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -258,6 +258,15 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/handover/': ['인수인계서 양식', '퇴사 · 부서 이동', '맡던 일과 하던 일, 연락처까지 한 장'],
+  '/form/privacy/': ['개인정보 동의서 양식', '수집 · 이용 · 제공', '꼭 알려야 할 네 가지가 든 동의서'],
+  '/form/pledge/': ['각서 양식', '이행각서 · 서약서', '약속과 지키지 못했을 때를 적기'],
+  '/form/vacation/': ['휴가 신청서 양식', '연차 · 반차 · 출산휴가', '결재 칸이 든 휴가계'],
+  '/form/delivery/': ['납품확인서 양식', '물품 인수 · 검수', '물건과 수량, 받은 사람 서명까지'],
+  '/form/interview/': ['면접확인서 양식', '고용센터 제출용', '면접 날짜와 회사 확인을 한 장에'],
+  '/typing/': ['타자 연습', '한글 · 영어 · 내 글', '속담과 긴 글, 붙여 넣은 글로 연습'],
+  '/paper/': ['원고지·모눈종이 인쇄', '줄노트 · 따라쓰기 · 오선지', '칸 크기를 골라 A4 PDF로'],
+  '/device-test/': ['키보드·마이크·화면 테스트', '불량 화소 · 마우스', '안 눌리는 키와 소리, 화면 점검'],
   '/photo-print/': ['사진 인쇄', '증명사진 · A4 여러 장', '실제 크기로 앉히고 자르는 선까지'],
   '/excel-unlock/': ['엑셀 시트 보호 풀기', 'xlsx · 비밀번호 잊었을 때', '고칠 수 없는 시트의 잠금 풀기'],
   '/card-news/': ['카드뉴스 만들기', '인스타 4:5 · 1:1', '글을 빈 줄로 나누면 카드 여러 장'],
@@ -417,6 +426,15 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/handover/': '업무 인수인계서 퇴사 부서이동 인계',
+  '/form/privacy/': '개인정보 수집 이용 동의서 활용 제공 제3자',
+  '/form/pledge/': '각서 이행각서 서약서 지불각서',
+  '/form/vacation/': '휴가계 연차 신청서 연차신청서 반차 병가 출산휴가 경조',
+  '/form/delivery/': '납품확인서 물품 인수증 검수 확인서',
+  '/form/interview/': '면접확인서 실업급여 구직활동 증빙 예비군',
+  '/typing/': '타자연습 한글 타자 영타 타수 속도 측정 컴퓨터',
+  '/paper/': '원고지 모눈종이 모눈노트 줄노트 오선지 한글 따라쓰기 방안지',
+  '/device-test/': '키보드테스트 마이크테스트 모니터 불량화소 마우스 더블클릭',
   '/photo-print/': '증명사진 인쇄 출력 사진인쇄 핸드폰 사진 인화 여권사진 반명함 a4 프린트',
   '/excel-unlock/': '엑셀 비밀번호 해제 시트 보호 해제 잠금 풀기 암호 보호된 시트',
   '/card-news/': '카드뉴스 만들기 인스타 카드 템플릿 피드 홍보',

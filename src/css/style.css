@@ -1085,3 +1085,12 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .cn-out{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .cn-out canvas{display:block;width:100%;height:auto;border:1px solid var(--line-2)}
 @media (max-width:520px){.cn-out{grid-template-columns:1fr 1fr;gap:8px}}
+/* 타자·종이·장치 테스트 (2026-12-27) */
+.ty-st{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--navy);margin:14px 0}.ty-st p{margin:0;padding:8px 12px;border-left:1px solid var(--navy)}.ty-st p:first-child{border-left:0;background:var(--y-soft)}.ty-st span{display:block;font-size:13px;color:var(--sub)}.ty-st b{font-size:22px}
+.ty-text{font-size:24px;line-height:1.6;font-weight:600;margin:14px 0 6px;min-height:1.6em;overflow-wrap:anywhere}.ty-text .ok{color:#1f6f4a}.ty-text .no{color:#fff;background:#c62828}.ty-text .cur{box-shadow:0 3px 0 var(--y)}
+#ty-in{width:100%;font-size:22px;min-height:56px}#ty-next{color:var(--sub);min-height:1.5em;margin:8px 0}
+.dt-kb{overflow-x:auto;padding:2px}.dt-kb div{display:flex;gap:4px;margin-bottom:4px;min-width:640px}.dt-kb span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--navy);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}.dt-kb .hit{background:var(--y-soft)}.dt-kb .on{background:var(--y);box-shadow:inset 0 0 0 2px var(--navy)}
+#dt-last{font-size:22px;font-weight:900;margin:10px 0 2px}.dt-pad{height:170px;border:2px dashed var(--navy);display:grid;place-items:center;touch-action:none;user-select:none;text-align:center;padding:10px;font-weight:700}
+.dt-lv{height:26px;border:2px solid var(--navy);margin:12px 0}.dt-lv i{display:block;height:100%;width:0;background:var(--y)}
+.dt-scr{position:fixed;inset:0;z-index:9999;cursor:pointer;outline:0}.dt-scr[hidden]{display:none}
+@media (max-width:520px){.ty-st{grid-template-columns:1fr 1fr}.ty-st p:nth-child(3){border-left:0}.ty-st p:nth-child(n+3){border-top:1px solid var(--navy)}.ty-text{font-size:20px}#ty-in{font-size:18px}}
