@@ -1,5 +1,5 @@
 /* 용량 줄이기 — 사진은 JPEG 화질·크기를 맞추고, PDF 는 먼저 글자를 지키며(안의 사진만) 줄이고, 모자라면 쪽마다 이미지로 다시 그린다 */
-import { $, $$, dropzone, isPdf, looksPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
+import { $, $$, dropzone, isPdf, looksPdf, loadPdfDoc, openPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
 import { sendTo } from './handoff.js';
 
 const zone = $('#drop'), input = $('#file'), list = $('#results'), st = $('#status'), allBtn = $('#all');
@@ -39,7 +39,7 @@ async function run() {
     } catch (e) {
       if (my !== running) return;
       const li = document.createElement('li'); li.className = 'res err';
-      li.textContent = `${f.name}: ${e.message || e}`;
+      li.textContent = `${f.name}: ${/[가-힣]/.test(e.message || '') ? e.message : '파일을 읽지 못했습니다. 파일이 깨졌는지 확인해 주세요.'}`;
       if (e.locked) li.append(steps([['비밀번호 풀러 가기', () => sendTo('/pdf-lock/', [f])]]));
       list.append(li);
     }
@@ -89,10 +89,16 @@ const lockedErr = () => Object.assign(new Error('비밀번호가 걸린 PDF는 �
 /* PDF 방식 — auto: 글자 그대로 먼저, 목표에 못 미치면 쪽을 그림으로 */
 async function pdf(f, prog) {
   if (!(await looksPdf(f))) throw new Error('PDF를 열지 못했습니다. 파일이 깨졌거나 PDF가 아닙니다.');
-  if (f.size <= target) return { name: f.name, blob: f, note: '이미 목표보다 작아 줄이지 않았습니다.' };
+  if (f.size <= target) {
+    // 깨진 파일을 "맞췄다"고 돌려주지 않게 한 번 열어 본다 (잠긴 파일은 그대로 돌려준다)
+    try { await loadPdfDoc(new Uint8Array(await f.arrayBuffer())); } catch (e) { if (!e.locked) await openPdf(f).catch((x) => { if (!x.locked) throw x; }); }
+    return { name: f.name, blob: f, note: '이미 목표보다 작아 줄이지 않았습니다.' };
+  }
   const mode = ($$('input[name=pmode]').find((r) => r.checked) || { value: 'auto' }).value;
   if (mode !== 'max') {
-    const r = await pdfKeep(f, prog);
+    let r = null, broken = false;
+    try { r = await pdfKeep(f, prog); } catch (e) { console.error(e); broken = true; }
+    if (broken && mode === 'keep') throw new Error('PDF를 읽지 못했습니다. 파일이 깨졌는지 확인해 주세요.');
     if (!r && mode === 'keep') throw lockedErr();
     if (!r) return pdfRaster(f, prog);
     if (r.blob.size <= target || mode === 'keep') {
