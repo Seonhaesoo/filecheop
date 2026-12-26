@@ -1,5 +1,6 @@
 /* 사진 속 글자 뽑기(OCR) — tesseract.js. 처음 한 번 한글 데이터(약 10MB)를 받는다 */
 import { $, dropzone, isPdf, loadBitmap, drawTo, openPdf, renderPage, loadScript, status, download, baseName } from './common.js';
+import { eraseLines } from './ocr-lines.js';
 
 const st = $('#status'), out = $('#out');
 let worker = null, wlang = '', fname = 'text';
@@ -18,8 +19,8 @@ async function getWorker(lang) {
 
 /* 작은 사진은 키워야 잘 읽힌다 */
 function prep(c) {
-  const k = Math.max(1, Math.min(2.5, 1800 / Math.max(c.width, c.height)));
-  return k > 1 ? drawTo(c, c.width * k, c.height * k) : c;
+  const m = Math.max(c.width, c.height), k = m > 3000 ? 3000 / m : Math.max(1, Math.min(2.5, 1800 / m));   // 너무 큰 사진은 휴대폰에서 버겁다
+  return eraseLines(k !== 1 ? drawTo(c, c.width * k, c.height * k) : c);   // 표의 줄이 있으면 표 안 글자를 통째로 건너뛴다
 }
 
 dropzone($('#drop'), $('#file'), async (files) => {

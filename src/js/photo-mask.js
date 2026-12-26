@@ -59,8 +59,8 @@ async function scan(i) {
   const w = await getWorker();
   const c = doc.pages[i].canvas;
   // 작은 사진은 키워야 숫자를 잘 읽는다
-  const k = Math.max(1, Math.min(2.5, 2000 / Math.max(c.width, c.height)));
-  const img = k > 1 ? drawTo(c, c.width * k, c.height * k) : c;
+  const m = Math.max(c.width, c.height), k = m > 3000 ? 3000 / m : Math.max(1, Math.min(2.5, 2000 / m));
+  const img = k !== 1 ? drawTo(c, c.width * k, c.height * k) : c;
   const kinds = new Set($$('input[name=kind]').filter((x) => x.checked).map((x) => x.value)), all = [];
   // 한 번은 있는 그대로, 한 번은 표의 줄을 없애고 흩어진 글자로 읽는다. 한 번이라도 나오면 가린다
   for (const [pic, psm] of [[img, '3'], [eraseLines(img), '11']]) {
