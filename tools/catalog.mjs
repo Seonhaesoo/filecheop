@@ -96,7 +96,7 @@ export const CATS = [
     h1: '사진 도구',
     desc: '증명사진 규격, HEIC를 JPG로, 사진 자르기, 크기 바꾸기, 배경 지우기, 위치정보 지우기, 얼굴 모자이크 도구 모음. JPG·PNG·WEBP·HEIC를 고르는 기준도 표로 정리했습니다.',
     lead: '사진을 올릴 곳의 규격과 형식에 맞추는 도구입니다. 자르기, 보정, 가리기 도구도 함께 있습니다.',
-    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/poster/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
+    tools: ['/photo/', '/heic/', '/crop/', '/capture/', '/photo-adjust/', '/resize/', '/convert/', '/bg-remove/', '/rotate/', '/exif/', '/gif/', '/stitch/', '/collage/', '/new-year-card/', '/card-news/', '/poster/', '/photo-print/', '/photo-border/', '/logo-mark/', '/annotate/', '/upscale/', '/datestamp/', '/face-blur/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>원서·이력서에 3×4cm 사진을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a>. 배경이 지저분하면 <a href="/bg-remove/">사진 배경 지우기</a></td></tr>
@@ -199,7 +199,7 @@ export const CATS = [
     h1: '한글·워드·엑셀 도구',
     desc: 'HWP, 워드(docx), 엑셀 파일을 프로그램 없이 여는 도구와 엑셀 합치기, CSV 한글 깨짐 고치기 도구 모음.',
     lead: '한글, 워드, 엑셀이 없는 기기에서 파일을 여는 도구입니다. 표 파일 합치기와 CSV 한글 깨짐 고치기도 있습니다.',
-    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
+    tools: ['/hwp/', '/hwp-pdf/', '/hwp-word/', '/doc-compress/', '/word/', '/ppt/', '/excel/', '/excel-merge/', '/excel-split/', '/excel-unlock/', '/budget/', '/excel-image/', '/vcf/', '/label/', '/namecard/', '/certificate/', '/csv/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>HWP 공문·공고를 받았는데 한글 프로그램이 없을 때</td><td><a href="/hwp/">HWP 파일 열기</a></td></tr>
@@ -258,6 +258,9 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/photo-print/': ['사진 인쇄', '증명사진 · A4 여러 장', '실제 크기로 앉히고 자르는 선까지'],
+  '/excel-unlock/': ['엑셀 시트 보호 풀기', 'xlsx · 비밀번호 잊었을 때', '고칠 수 없는 시트의 잠금 풀기'],
+  '/card-news/': ['카드뉴스 만들기', '인스타 4:5 · 1:1', '글을 빈 줄로 나누면 카드 여러 장'],
   '/calendar/': ['사진 달력 만들기', '2027 · A4 인쇄', '사진과 기념일을 넣은 열두 달 달력'],
   '/ppopgi/': ['뽑기판', '랜덤뽑기 · 1~200칸', '상품을 숨긴 칸을 하나씩 뜯기'],
   '/gpa/': ['학점계산기', '4.5 · 4.3 만점', '학기·전공 평점과 목표 학점'],
@@ -414,6 +417,9 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/photo-print/': '증명사진 인쇄 출력 사진인쇄 핸드폰 사진 인화 여권사진 반명함 a4 프린트',
+  '/excel-unlock/': '엑셀 비밀번호 해제 시트 보호 해제 잠금 풀기 암호 보호된 시트',
+  '/card-news/': '카드뉴스 만들기 인스타 카드 템플릿 피드 홍보',
   '/calendar/': '달력 만들기 2027년 달력 사진 포토달력 탁상달력 벽걸이 인쇄 프린트 가족',
   '/ppopgi/': '뽑기판 랜덤뽑기 추억의 뽑기판 뽑기게임 종이뽑기 상품 꽝 이벤트 제비뽑기',
   '/gpa/': '학점 계산기 평점 평균 대학교 대학생 성적 전공평점 GPA',

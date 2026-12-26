@@ -1078,3 +1078,10 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .cl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 8px}.cl-nav b{min-width:56px;text-align:center;font-size:20px}
 .tabs button{word-break:keep-all}
 @media (max-width:420px){.tabs button{padding-left:8px;padding-right:8px;font-size:14px}}
+/* 사진 인쇄·시트 보호·카드뉴스 (2026-12-27) */
+.pr-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.pr-list:empty{display:none}
+.pr-list li{display:flex;align-items:center;gap:8px}.pr-list canvas{width:auto;height:48px;border:1px solid var(--line-2)}.pr-list input{width:76px;min-height:44px}
+.xu-list{list-style:none;padding:0;margin:14px 0 0}.xu-list li{border-top:1px solid var(--line-2);padding:12px 0}.xu-list b{overflow-wrap:anywhere}.xu-list p{margin:4px 0 8px}
+.cn-out{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.cn-out canvas{display:block;width:100%;height:auto;border:1px solid var(--line-2)}
+@media (max-width:520px){.cn-out{grid-template-columns:1fr 1fr;gap:8px}}

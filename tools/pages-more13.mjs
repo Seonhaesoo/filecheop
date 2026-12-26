@@ -3,7 +3,7 @@ export default function morePages13({ drop }) {
   return [
     {
       path: '/hwp-pdf/',
-      title: 'HWP PDF 변환, 한글 파일을 PDF·JPG로 저장',
+      title: '한글 PDF 변환, HWP 파일을 PDF·JPG로 저장 (무료)',
       h1: 'HWP를 PDF로',
       desc: 'HWP·HWPX 문서를 PDF나 JPG로 바꿔요. 한글 프로그램도 가입도 필요 없고, 문서는 서버에 올라가지 않아요.',
       lead: 'HWP나 HWPX 파일을 넣으세요. 쪽 미리보기가 나온 뒤 받을 형식을 고릅니다.',
