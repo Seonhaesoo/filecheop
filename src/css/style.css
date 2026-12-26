@@ -1111,3 +1111,5 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .season{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:14px 0 0;padding:6px 14px;background:var(--y-soft);border-left:6px solid var(--navy)}.season b{font-weight:800}.season a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
 /* 축하 문구 목록 */
 .gm{list-style:none!important;padding:0!important;margin:0 0 18px}.gm li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line-2);margin:0}.gm span{flex:1 1 260px}
+/* 여권사진 본보기 그림 */
+.doc .pf,.pf{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pf li{margin:0;text-align:center;font-size:15px}.pf svg{display:block;width:100%;max-width:130px;margin:0 auto 6px}.pf b{display:block}.pf .ok{color:#1f6b45}.pf .no{color:#b3261e}@media(max-width:560px){.doc .pf,.pf{grid-template-columns:repeat(2,1fr)}}

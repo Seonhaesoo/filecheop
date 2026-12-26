@@ -65,8 +65,8 @@ ${src([['잡코리아 FAQ(이력서)', 'https://www.jobkorea.co.kr/help/faq/user
 <tr><td>인화 크기</td><td>가로 3.5cm × 세로 4.5cm</td></tr>
 <tr><td>얼굴 길이</td><td>정수리(머리카락 제외)부터 턱까지 3.2~3.6cm. 아기도 같음</td></tr>
 <tr><td>배경</td><td>고른 흰색, 테두리 없이</td></tr>
-<tr><td>표정</td><td>입을 다문 무표정. 36개월 이하 아기는 입을 조금 벌려도 됨</td></tr>
-<tr><td>머리카락</td><td>눈썹과 얼굴 윤곽을 가리지 않게</td></tr>
+<tr><td>표정</td><td>입을 다문 무표정. 36개월 이하 아기는 입을 조금 벌려도 됨 (<a href="/guide/baby-passport-photo/">아기 사진 찍는 법</a>)</td></tr>
+<tr><td>머리카락</td><td>눈썹과 얼굴 윤곽을 가리지 않게. <a href="/guide/passport-photo-clothes/">옷·앞머리·귀걸이 하나씩 보기</a></td></tr>
 <tr><td>안경·렌즈</td><td>빛 반사 없이. 컬러·서클렌즈, 색 있는 안경은 안 됨</td></tr></table></div>
 <h2>반려되는 사진</h2>
 <ul>
@@ -86,6 +86,65 @@ ${src([['잡코리아 FAQ(이력서)', 'https://www.jobkorea.co.kr/help/faq/user
 <tr><td>8세 미만 (5년)</td><td>35,000원</td><td>32,000원</td></tr></table></div>
 <p>온라인은 결제수단에 따라 1.32~3.63%의 이용료가 더 붙습니다.</p>
 ${src([['외교부 여권안내: 온라인용 사진파일 안내', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=12'], ['외교부 여권안내: 온라인 재발급', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=11'], ['외교부 여권안내: 여권사진 규격', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=32'], ['외교부 여권안내: 수수료', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=41']], '2026년 12월 26일')}`,
+  },
+  {
+    path: '/guide/passport-photo-clothes/',
+    title: '여권사진 옷·앞머리·귀걸이·안경 규정, 되는 것과 안 되는 것',
+    h1: '여권사진 옷 · 앞머리 · 귀걸이',
+    desc: '여권사진은 앞머리가 눈썹을 가리면 안 되고, 옆머리가 볼을 덮어도 안 됩니다. 흰옷, 목폴라, 귀걸이, 안경, 렌즈, 화장, 보정이 되는지 외교부 규격으로 하나씩 정리했습니다.',
+    lead: '사진관에 가기 전에 머리와 옷부터 확인하세요. 외교부 여권사진 규격을 기준으로 적었습니다.',
+    body: `<ul class="pf"><li><svg viewBox="0 0 70 90" role="img" aria-label="이마와 눈썹이 보임"><rect width="70" height="90" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M8 90c2-16 12-20 27-20s25 4 27 20z" fill="#3f5f94"/><rect x="29" y="58" width="12" height="15" fill="#eec4a4"/><ellipse cx="35" cy="42" rx="16" ry="21" fill="#f5d2b5"/><path d="M18 42c-3-24 8-28 17-28s20 4 17 28c-2-10-4-15-7-18-7 3-14 3-20 0-3 3-5 8-7 18z" fill="#3a2a22"/><circle cx="29" cy="42" r="1.6" fill="#222"/><circle cx="41" cy="42" r="1.6" fill="#222"/><path d="M25 37q4-2 7 0M38 37q4-2 7 0" stroke="#3a2a22" stroke-width="1.4" fill="none"/><path d="M31 53h8" stroke="#a4503f" stroke-width="1.6"/></svg><b class="ok">됨</b><span>이마와 눈썹이 보임</span></li><li><svg viewBox="0 0 70 90" role="img" aria-label="앞머리가 눈썹을 덮음"><rect width="70" height="90" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M8 90c2-16 12-20 27-20s25 4 27 20z" fill="#3f5f94"/><rect x="29" y="58" width="12" height="15" fill="#eec4a4"/><ellipse cx="35" cy="42" rx="16" ry="21" fill="#f5d2b5"/><circle cx="29" cy="42" r="1.6" fill="#222"/><circle cx="41" cy="42" r="1.6" fill="#222"/><path d="M31 53h8" stroke="#a4503f" stroke-width="1.6"/><path d="M18 42c-3-24 8-28 17-28s20 4 17 28c-2-10-4-15-7-18-7 3-14 3-20 0-3 3-5 8-7 18z" fill="#3a2a22"/><path d="M19 40c2-14 8-16 16-16s14 2 16 16c-9-2-23-2-32 0z" fill="#3a2a22"/></svg><b class="no">안 됨</b><span>앞머리가 눈썹을 덮음</span></li><li><svg viewBox="0 0 70 90" role="img" aria-label="옆머리가 볼을 덮음"><rect width="70" height="90" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M8 90c2-16 12-20 27-20s25 4 27 20z" fill="#3f5f94"/><rect x="29" y="58" width="12" height="15" fill="#eec4a4"/><ellipse cx="35" cy="42" rx="16" ry="21" fill="#f5d2b5"/><path d="M18 42c-3-24 8-28 17-28s20 4 17 28c-2-10-4-15-7-18-7 3-14 3-20 0-3 3-5 8-7 18z" fill="#3a2a22"/><circle cx="29" cy="42" r="1.6" fill="#222"/><circle cx="41" cy="42" r="1.6" fill="#222"/><path d="M25 37q4-2 7 0M38 37q4-2 7 0" stroke="#3a2a22" stroke-width="1.4" fill="none"/><path d="M31 53h8" stroke="#a4503f" stroke-width="1.6"/><path d="M17 28c-4 20-3 34 2 42h9c-6-10-7-24-6-38zM53 28c4 20 3 34-2 42h-9c6-10 7-24 6-38z" fill="#3a2a22"/></svg><b class="no">안 됨</b><span>옆머리가 볼을 덮음</span></li><li><svg viewBox="0 0 70 90" role="img" aria-label="치아가 보이게 웃음"><rect width="70" height="90" fill="#fff" stroke="#14213d" stroke-width="1.5"/><path d="M8 90c2-16 12-20 27-20s25 4 27 20z" fill="#3f5f94"/><rect x="29" y="58" width="12" height="15" fill="#eec4a4"/><ellipse cx="35" cy="42" rx="16" ry="21" fill="#f5d2b5"/><path d="M18 42c-3-24 8-28 17-28s20 4 17 28c-2-10-4-15-7-18-7 3-14 3-20 0-3 3-5 8-7 18z" fill="#3a2a22"/><circle cx="29" cy="42" r="1.6" fill="#222"/><circle cx="41" cy="42" r="1.6" fill="#222"/><path d="M25 37q4-2 7 0M38 37q4-2 7 0" stroke="#3a2a22" stroke-width="1.4" fill="none"/><path d="M29 51q6 7 12 0z" fill="#fff" stroke="#a4503f" stroke-width="1.4"/></svg><b class="no">안 됨</b><span>치아가 보이게 웃음</span></li></ul>
+<h2>머리</h2>
+<div class="tbl"><table><tr><th>이럴 때</th><th>되나</th></tr>
+<tr><td>앞머리</td><td><b>눈썹이 다 보이면 됨.</b> 눈썹이나 눈을 가리면 안 됨. 핀으로 넘기거나 옆으로 빗기</td></tr>
+<tr><td>옆머리</td><td>광대와 볼 윤곽을 가리면 안 됨. 귀 뒤로 넘기면 안전</td></tr>
+<tr><td>귀</td><td>꼭 보여야 한다는 규정은 지금 없음. 얼굴 윤곽이 보이면 됨</td></tr>
+<tr><td>머리띠·모자</td><td>안 됨. 머리를 가리는 것은 모두 벗기</td></tr></table></div>
+<h2>옷</h2>
+<div class="tbl"><table><tr><th>옷</th><th>되나</th></tr>
+<tr><td>흰옷</td><td>안 된다는 말은 규격에 없음. 다만 배경이 흰색이라 어깨선이 묻히기 쉬우니 <b>색 있는 옷이 낫습니다</b></td></tr>
+<tr><td>목폴라·스카프</td><td>얼굴 윤곽을 가리지 않으면 됨</td></tr>
+<tr><td>종교 의상</td><td>평소 늘 입는 사람만. 이마부터 턱까지 다 보여야 함</td></tr>
+<tr><td>후드티·민소매</td><td>따로 정한 말은 없음. 모자는 벗어 뒤로 내리기</td></tr></table></div>
+<h2>안경·렌즈·장신구</h2>
+<div class="tbl"><table><tr><th>물건</th><th>되나</th></tr>
+<tr><td>안경</td><td>빛이 비치지 않고 테가 눈을 가리지 않으면 됨. 벗고 찍는 편이 안전</td></tr>
+<tr><td>색 들어간 안경</td><td>안 됨</td></tr>
+<tr><td>컬러·서클렌즈</td><td>안 됨</td></tr>
+<tr><td>귀걸이·피어싱</td><td>빛이 반사되거나 얼굴 윤곽을 가리면 안 됨</td></tr>
+<tr><td>이어폰</td><td>안 됨</td></tr></table></div>
+<h2>표정과 보정</h2>
+<ul><li>입을 다문 무표정. 이가 보이거나 눈썹을 치켜올리면 안 됩니다</li><li>눈은 자연스럽게 뜨고 정면을 봅니다</li><li>필터, AI 보정, 배경을 지우고 흰색을 넣은 사진은 받지 않습니다. 점이나 턱선도 손대지 마세요</li><li>6개월 안에 찍은 사진이어야 합니다</li></ul>
+<h2>찍고 나서</h2>
+<p>머리 길이(정수리에서 턱까지)가 3.2~3.6cm인지 보세요. 온라인으로 신청한다면 <a href="/photo/#passport">여권 크기로 맞추기</a>에서 413×531px로 자르면 됩니다. 파일 용량과 신청 방법은 <a href="/guide/passport-photo/">여권 온라인 재발급 사진 규격</a>, 아이 사진은 <a href="/guide/baby-passport-photo/">아기 여권사진</a>에 있습니다.</p>
+${src([['외교부 여권안내: 여권사진 규격', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=32'], ['외교부 여권안내: 온라인용 사진파일 안내', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=12']], '2026년 12월 27일')}`,
+  },
+  {
+    path: '/guide/baby-passport-photo/',
+    title: '아기 여권사진 규정과 집에서 찍는 법 (신생아·36개월 이하)',
+    h1: '아기 여권사진 규정과 찍는 법',
+    desc: '아기 여권사진도 크기는 3.5×4.5cm, 머리 길이 3.2~3.6cm로 어른과 같습니다. 36개월 이하는 입을 조금 벌려도 됩니다. 보호자 손과 장난감이 나오면 안 됩니다. 집에서 눕혀 찍는 순서도 적었습니다.',
+    lead: '어른과 다른 점은 입 하나입니다. 나머지는 같은 기준으로 봅니다.',
+    body: `<h2>어른과 같은 것, 다른 것</h2>
+<div class="tbl"><table><tr><th>항목</th><th>아기 사진</th></tr>
+<tr><td>크기</td><td>가로 3.5cm × 세로 4.5cm. 같음</td></tr>
+<tr><td>머리 길이</td><td>정수리부터 턱까지 3.2~3.6cm. 같음</td></tr>
+<tr><td>입</td><td><b>36개월 이하는 조금 벌려도 됨.</b> 혀를 내민 사진은 안 됨</td></tr>
+<tr><td>눈</td><td>뜨고 정면을 보아야 함. 신생아도 같음</td></tr>
+<tr><td>함께 나오면 안 되는 것</td><td>보호자의 손과 몸, 장난감 같은 물건</td></tr>
+<tr><td>모자·머리띠</td><td>안 됨</td></tr>
+<tr><td>배경</td><td>고른 흰색. 그림자 없이</td></tr></table></div>
+<h2>집에서 찍는 순서</h2>
+<ol><li>창가 바닥에 구김 없는 흰 천을 깝니다. 햇빛이 바로 들지 않는 밝은 낮이 좋습니다</li><li>아기를 눕히고 쪽쪽이, 턱받이, 머리띠를 뺍니다. 색 있는 옷을 입히면 어깨가 배경과 나뉩니다</li><li>휴대폰을 얼굴 바로 위에 나란히 듭니다. 너무 가까우면 얼굴이 실제와 달라 보이니 조금 떨어져 확대하세요</li><li>렌즈 옆에서 소리를 내 눈을 맞추고 여러 장 이어 찍습니다</li><li>정면을 보고, 눈을 뜨고, 그림자가 없는 한 장을 고릅니다</li></ol>
+<p>목을 가누는 아기는 흰 벽 앞에서 안아 찍어도 되지만 손이 나오면 못 씁니다. 외교부는 직접 찍은 사진을 규격에 맞을 때만 받습니다. 두 번 찍어도 안 되면 아기 사진을 찍어 본 사진관에 가는 편이 빠릅니다.</p>
+<h2>하면 안 되는 보정</h2>
+<ul><li>배경을 지우고 흰색 넣기. 이불 무늬가 나왔다면 다시 찍어야 합니다</li><li>감은 눈을 AI로 뜨게 하기</li><li>머리 크기만 늘이거나 줄이기</li></ul>
+<h2>크기 맞추기</h2>
+<p><a class="btn" href="/photo/#passport">여권 크기로 맞추기</a></p>
+<p>자르기와 전체 크기 바꾸기는 괜찮습니다. 종이로 내려면 <a href="/photo-print/">사진 인쇄</a>에서 3.5×4.5cm로 앉혀 인화지에 뽑으세요. 일반 종이에 뽑은 사진은 받지 않습니다. 다른 옷과 머리 규정은 <a href="/guide/passport-photo-clothes/">여권사진 옷·앞머리</a>에 있습니다.</p>
+<h2>수수료</h2>
+<p>8세 미만은 5년짜리 여권이며 58면 35,000원, 26면 32,000원입니다. 온라인 재발급은 부모 등 법정대리인이 정부24에서 대신 신청합니다. 전자여권이 처음인 아기는 구청 같은 여권 창구에 가야 합니다.</p>
+${src([['외교부 여권안내: 여권사진 규격', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=32'], ['외교부 여권안내: 온라인용 사진파일 안내', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=12'], ['외교부 여권안내: 수수료', 'https://www.passport.go.kr/home/kor/contents.do?menuPos=41']], '2026년 12월 27일')}`,
   },
   {
     path: '/guide/kakaotalk-file/',
