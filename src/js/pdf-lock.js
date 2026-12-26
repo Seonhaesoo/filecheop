@@ -1,19 +1,24 @@
 /* PDF 비밀번호 걸기·풀기 — qpdf(웹어셈블리)로 이 브라우저 안에서. 비밀번호도 어디로 보내지 않는다 */
-import { $, $$, dropzone, isPdf, loadScript, status, download, fmtBytes, baseName } from './common.js';
+import { $, $$, dropzone, isPdf, looksPdf, loadScript, status, download, fmtBytes, baseName } from './common.js';
 
 const st = $('#status');
 let file = null, tab = 'lock';
 
-$$('.tabs button').forEach((b) => b.addEventListener('click', () => {
-  $$('.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
-  tab = b.dataset.t;
-  $$('.tab').forEach((t) => { t.hidden = t.id !== tab; });
-}));
+function show(t) {
+  $$('.tabs button').forEach((x) => x.setAttribute('aria-selected', x.dataset.t === t));
+  tab = t;
+  $$('.tab').forEach((x) => { x.hidden = x.id !== tab; });
+}
+$$('.tabs button').forEach((b) => b.addEventListener('click', () => { status(st, '', ''); show(b.dataset.t); }));
 
-dropzone($('#drop'), $('#file'), (files) => {
-  file = files.find(isPdf) || null;
-  $('#fname').textContent = file ? `${file.name} · ${fmtBytes(file.size)}` : 'PDF 파일을 넣으세요.';
+dropzone($('#drop'), $('#file'), async (files) => {
+  const f = files.find(isPdf), good = !!f && await looksPdf(f);
+  file = good ? f : null;
+  $('#fname').textContent = file ? `${file.name} · ${fmtBytes(file.size)}` : '';
   $('#go-lock').disabled = $('#go-unlock').disabled = !file;
+  if (!file) return status(st, f ? 'PDF를 열지 못했습니다. 파일이 깨졌거나 PDF가 아닙니다.' : 'PDF 파일을 넣으세요.', 'err');
+  status(st, '', '');
+  if (await encrypted(file)) { show('unlock'); status(st, '비밀번호가 걸린 PDF입니다. 비밀번호를 넣고 푸세요.'); }
 });
 
 /* PDF 끝부분 트레일러에 /Encrypt 가 있으면 암호가 걸린 파일 */
@@ -67,5 +72,5 @@ $('#go-unlock').addEventListener('click', async () => {
     const blob = new Blob([out], { type: 'application/pdf' });
     download(blob, `${baseName(file.name)}_해제.pdf`);
     status(st, `비밀번호 풀기 완료 · ${fmtBytes(blob.size)}. 비밀번호 없이 열립니다.`, 'ok');
-  } catch (e) { status(st, '비밀번호가 맞지 않습니다. 대소문자와 띄어쓰기를 확인하세요.', 'err'); }
+  } catch (e) { status(st, pw ? '비밀번호가 맞지 않습니다. 대소문자와 띄어쓰기를 확인하세요.' : '비밀번호를 넣으세요.', 'err'); }
 });

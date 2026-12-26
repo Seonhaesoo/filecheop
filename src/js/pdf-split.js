@@ -1,5 +1,5 @@
 /* PDF 나누기 — 용량(예: 10MB씩), 쪽 수(예: 5쪽씩), 직접 범위(1-3, 4-10)로. 원본 쪽을 그대로 옮겨 글자·화질 그대로 */
-import { $, $$, dropzone, isPdf, pdflib, makeZip, status, download, fmtBytes, baseName } from './common.js';
+import { $, $$, dropzone, isPdf, pdflib, loadPdfDoc, showFails, makeZip, status, download, fmtBytes, baseName } from './common.js';
 
 const st = $('#status');
 let bytes = null, n = 0, fname = 'document', size = 0;
@@ -13,24 +13,23 @@ $$('input[name=how]').forEach((r) => r.addEventListener('change', () => { ['mb',
 
 dropzone($('#drop'), $('#file'), async (files) => {
   const f = files.find(isPdf);
+  $('#plist').innerHTML = ''; $('#ps-ed').hidden = true; // 새 파일을 못 열면 앞 파일을 나누지 않게
   if (!f) return status(st, 'PDF 파일을 넣으세요.', 'err');
   try {
-    const { PDFDocument } = await pdflib();
     bytes = new Uint8Array(await f.arrayBuffer());
-    const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-    if (doc.isEncrypted) throw new Error('비밀번호가 걸린 PDF입니다. 먼저 푸세요.');
-    n = doc.getPageCount(); fname = baseName(f.name); size = f.size;
+    n = (await loadPdfDoc(bytes)).getPageCount(); fname = baseName(f.name); size = f.size;
     $('#ps-ed').hidden = false;
     $('#finfo').textContent = `${f.name} · ${n}쪽 · ${fmtBytes(f.size)}`;
-    status(st, '', '');
-  } catch (e) { status(st, e.message || 'PDF를 읽지 못했습니다.', 'err'); }
+    status(st, files.length > 1 ? `한 번에 한 개씩 나눕니다. ${f.name}만 열었습니다.` : '', '');
+  } catch (e) { showFails(st, [[f, e]]); }
 });
 
 /* "1-3, 5, 7-9" → [[0,1,2],[4],[6,7,8]] */
 export function parseRanges(s, max) {
   const out = [];
-  for (const part of s.split(/[,\s]+/).filter(Boolean)) {
-    const m = part.match(/^(\d+)(?:[-~](\d+))?$/);
+  // 「1 - 3」 「1~3쪽」 「1–3」 처럼 적어도 알아듣는다
+  for (const part of s.replace(/쪽|페이지/g, '').replace(/\s*[-~–—−～〜]\s*/g, '-').split(/[,，、\s]+/).filter(Boolean)) {
+    const m = part.match(/^(\d+)(?:-(\d+))?$/);
     if (!m) throw new Error(`「${part}」을 알아볼 수 없습니다. 1-3, 5 처럼 적으세요.`);
     const a = +m[1], b = m[2] ? +m[2] : a;
     if (a < 1 || b > max || a > b) throw new Error(`「${part}」은 1~${max}쪽 안에서 적으세요.`);
@@ -49,6 +48,7 @@ async function build(src, idx) {
 $('#go').addEventListener('click', async () => {
   $('#go').disabled = true;
   try {
+    if (how() === 'mb' && size <= +$('#mb').value * 1048576) throw new Error(`이미 ${$('#mb').value}MB보다 작습니다(${fmtBytes(size)}). 쪽 수나 범위로 나누려면 위에서 고르세요.`);
     const { PDFDocument } = await pdflib();
     const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
     let groups = [];
@@ -56,6 +56,7 @@ $('#go').addEventListener('click', async () => {
     if (how() === 'pages') {
       const k = Math.max(1, +$('#per').value || 1);
       for (let i = 0; i < n; i += k) groups.push(Array.from({ length: Math.min(k, n - i) }, (_, j) => i + j));
+      if (groups.length === 1) throw new Error(n === 1 ? '한 쪽짜리 PDF라 나눌 수 없습니다.' : `모두 ${n}쪽입니다. ${n}보다 작은 수를 적으세요.`);
     } else if (how() === 'range') groups = parseRanges($('#range').value, n);
     if (how() !== 'mb' && !groups.length) throw new Error('나눌 쪽 범위를 넣으세요. 예: 1-3, 5');
     if (how() !== 'mb') {

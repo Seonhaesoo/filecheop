@@ -1,5 +1,5 @@
 /* 공통 — 파일 받기·드롭존·이미지 읽기·용량 맞추기·zip 묶기. 모든 처리는 이 브라우저 안에서만 한다(업로드 없음) */
-import { offerNext, receive } from './handoff.js';
+import { offerNext, receive, sendTo } from './handoff.js';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -79,6 +79,9 @@ export function dropzone(zone, input, onFiles) {
 }
 
 export const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+/* 속이 정말 PDF 인지 — 이름만 .pdf 이거나 받다가 깨진 파일을 미리 거른다 */
+export async function looksPdf(f) { return new TextDecoder('latin1').decode(await f.slice(0, 1024).arrayBuffer()).includes('%PDF'); }
+const BAD_PDF = 'PDF를 열지 못했습니다. 파일이 깨졌거나 PDF가 아닙니다.';
 export const isHeic = (f) => /image\/hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
 
 /* HEIC → JPEG Blob (아이폰 사진). heic2any 는 1.3MB 라 필요할 때만 불러온다 */
@@ -190,13 +193,24 @@ export async function pdfjs() {
 }
 export async function pdflib() { await loadScript('/vendor/pdf-lib.min.js'); return window.PDFLib; }
 
+/* 쪽을 옮겨 담으려고 pdf-lib 로 열기 — 잠긴 파일은 e.locked */
+export async function loadPdfDoc(bytes) {
+  const { PDFDocument } = await pdflib();
+  let doc = null, n = 0;
+  try { doc = await PDFDocument.load(bytes, { ignoreEncryption: true }); n = doc.isEncrypted ? 1 : doc.getPageCount(); } catch (e) { console.error(e); }
+  if (!n) throw new Error(BAD_PDF);
+  if (doc.isEncrypted) throw lockedPdf();
+  return doc;
+}
+export const lockedPdf = () => Object.assign(new Error('비밀번호가 걸린 PDF입니다. 먼저 비밀번호를 푸세요.'), { locked: true });
+
 export async function openPdf(file) {
   const lib = await pdfjs();
   try {
     return await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   } catch (e) {
-    if (e && e.name === 'PasswordException') throw new Error('비밀번호가 걸린 PDF입니다. 비밀번호를 푼 뒤 다시 넣으세요.');
-    throw new Error('PDF를 읽지 못했습니다.');
+    if (e && e.name === 'PasswordException') throw lockedPdf();
+    throw new Error(BAD_PDF);
   }
 }
 
@@ -248,8 +262,22 @@ export const cleanName = (s, fb) => (String(s || '').trim() || fb).replace(/[\\/
 
 export function status(el, msg, kind = '') {
   el.textContent = msg; el.className = 'status ' + kind; el.hidden = !msg;
-  // 오류 종류만 남긴다 — 파일 이름(확장자 붙은 낱말)은 지운다
-  if (kind === 'err' && msg) track('tool_error', { msg: String(msg).replace(/\S+\.[A-Za-z0-9]{2,5}/g, '[파일]').slice(0, 80) });
+  // 오류 종류만 남긴다 — 파일 이름(확장자 붙은 낱말)은 띄어쓰기가 있어도 통째로 지운다
+  if (kind === 'err' && msg) track('tool_error', { msg: String(msg).replace(/^.*\.[A-Za-z0-9]{2,5}/s, '[파일]').slice(0, 80) });
+}
+
+/* 못 넣은 파일을 이유와 함께 그대로 남겨 둔다. fails: [[파일, 오류]] — 잠긴 PDF 가 있으면 풀러 가는 단추까지 */
+export function showFails(el, fails) {
+  status(el, fails.map(([f, e]) => `${f.name}: ${e.message || '읽지 못했습니다.'}`).join('\n'), '');
+  if (!fails.length) return;
+  el.className = 'status err'; el.style.whiteSpace = 'pre-line';
+  fails.forEach(([, e]) => track('tool_error', { msg: String(e.message || '').slice(0, 80) }));
+  const locked = fails.find(([, e]) => e.locked);
+  if (!locked) return;
+  const d = document.createElement('div'), b = document.createElement('button');
+  d.className = 'res-do'; b.type = 'button'; b.textContent = '비밀번호 풀러 가기';
+  b.addEventListener('click', () => sendTo('/pdf-lock/', [locked[0]]));
+  d.append(b); el.append(d);
 }
 
 /* 결과 한 줄 */

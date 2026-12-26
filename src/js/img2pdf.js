@@ -1,5 +1,5 @@
 /* 사진 여러 장 → PDF 하나 — 순서 바꾸기·돌리기·빼기, A4 맞춤 또는 사진 크기 그대로 */
-import { $, dropzone, loadBitmap, drawTo, canvasBlob, loadScript, status, download, fmtBytes } from './common.js';
+import { $, dropzone, isPdf, showFails, loadBitmap, drawTo, canvasBlob, loadScript, status, download, fmtBytes } from './common.js';
 
 const zone = $('#drop'), input = $('#file'), ul = $('#items'), st = $('#status'), make = $('#make');
 const items = [];
@@ -8,18 +8,19 @@ const IC = { up: svg('M6 15l6-6 6 6'), down: svg('M6 9l6 6 6-6'), rot: svg('M20 
 const QUAL = { high: [2400, 0.9], normal: [1600, 0.82], small: [1100, 0.7] };
 
 dropzone(zone, input, async (files) => {
+  const fails = [];
   for (const f of files) {
     status(st, `${f.name} 읽는 중…`, 'busy');
     try {
+      if (isPdf(f)) throw new Error('이미 PDF입니다. PDF는 「PDF 합치기」에 넣으세요.');
       const bmp = await loadBitmap(f);
       const t = drawTo(bmp, 160 * bmp.width / Math.max(bmp.width, bmp.height), 160 * bmp.height / Math.max(bmp.width, bmp.height));
       items.push({ name: f.name, bmp, rot: 0, thumb: URL.createObjectURL(await canvasBlob(t, 'image/jpeg', 0.8)) });
     } catch (e) {
-      status(st, `${f.name}: ${e.message}`, 'err');
-      await new Promise((r) => setTimeout(r, 1200));
+      fails.push([f, e]);
     }
   }
-  status(st, '', '');
+  showFails(st, fails);
   render();
 });
 

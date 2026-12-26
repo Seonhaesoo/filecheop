@@ -1,6 +1,9 @@
 /* HEIC → JPG — 아이폰 사진을 어디에나 올릴 수 있는 JPG 로 */
 import { $, dropzone, heicToJpeg, isHeic, baseName, resultRow, status, makeZip, download } from './common.js';
 
+/* 이름은 .jpg 인데 속은 HEIC 인 아이폰 사진도 받는다 */
+const heicInside = async (f) => /^ftyp(hei|hev|mif1|msf1)/.test(new TextDecoder('latin1').decode(await f.slice(4, 12).arrayBuffer()));
+
 const zone = $('#drop'), input = $('#file'), list = $('#results'), st = $('#status'), allBtn = $('#all');
 let outs = [];
 allBtn.addEventListener('click', async () => download(await makeZip(outs), '아이폰사진_JPG.zip'));
@@ -12,7 +15,7 @@ dropzone(zone, input, async (files) => {
     const f = files[i];
     status(st, `${i + 1}/${files.length} ${f.name} 바꾸는 중…`, 'busy');
     try {
-      if (!isHeic(f)) throw new Error('HEIC·HEIF 파일이 아닙니다. 다른 형식의 사진은 변환 없이 쓰세요.');
+      if (!isHeic(f) && !(await heicInside(f))) throw new Error(/^image\//.test(f.type) ? 'HEIC가 아니라서 바꿀 필요가 없습니다. 그대로 쓰세요.' : 'HEIC 사진이 아닙니다. 끝이 .heic인 아이폰 사진을 넣으세요.');
       const jpg = await heicToJpeg(f, q);
       const name = baseName(f.name) + '.jpg';
       outs.push({ name, blob: jpg });

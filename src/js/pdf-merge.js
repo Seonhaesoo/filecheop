@@ -1,5 +1,5 @@
 /* PDF 합치기 — 원본 쪽을 그대로 복사해 붙인다(글자·화질 그대로). 사진도 섞어 넣을 수 있다 */
-import { $, dropzone, isPdf, pdflib, loadBitmap, drawTo, canvasBlob, status, download, fmtBytes, cleanName } from './common.js';
+import { $, dropzone, isPdf, pdflib, loadPdfDoc, showFails, loadBitmap, drawTo, canvasBlob, status, download, fmtBytes, cleanName } from './common.js';
 import { listUI } from './list.js';
 
 const st = $('#status'), make = $('#make');
@@ -7,26 +7,23 @@ const items = [];
 const ui = listUI($('#items'), items, (it) => it.info, () => { make.disabled = items.length < 1; $('#count').textContent = items.length ? `파일 ${items.length}개 · 모두 ${items.reduce((s, x) => s + x.pages, 0)}쪽` : ''; });
 
 dropzone($('#drop'), $('#file'), async (files) => {
-  const { PDFDocument } = await pdflib();
+  const fails = [];
   for (const f of files) {
     status(st, `${f.name} 읽는 중…`, 'busy');
     try {
       if (isPdf(f)) {
         const bytes = new Uint8Array(await f.arrayBuffer());
-        const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-        if (doc.isEncrypted) throw new Error('비밀번호가 걸린 PDF입니다. 비밀번호를 푼 뒤 넣으세요.');
-        const n = doc.getPageCount();
+        const n = (await loadPdfDoc(bytes)).getPageCount();
         items.push({ name: f.name, kind: 'pdf', bytes, pages: n, info: `${n}쪽 · ${fmtBytes(f.size)}` });
       } else {
-        const bmp = await loadBitmap(f);
-        items.push({ name: f.name, kind: 'img', bmp, pages: 1, info: `사진 · ${bmp.width}×${bmp.height}` });
+        const bmp = await loadBitmap(f).catch(() => { throw new Error('PDF나 사진이 아니거나 깨진 파일입니다.'); });
+        items.push({ name: f.name, kind: 'img', icon: '사진', bmp, pages: 1, info: `사진 · ${bmp.width}×${bmp.height}` });
       }
     } catch (e) {
-      status(st, `${f.name}: ${e.message || '읽지 못했습니다'}`, 'err');
-      await new Promise((r) => setTimeout(r, 1500));
+      fails.push([f, e]);
     }
   }
-  status(st, '', '');
+  showFails(st, fails);
   ui.render();
 });
 

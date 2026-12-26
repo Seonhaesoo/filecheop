@@ -1,5 +1,5 @@
 /* 용량 줄이기 — 사진은 JPEG 화질·크기를 맞추고, PDF 는 먼저 글자를 지키며(안의 사진만) 줄이고, 모자라면 쪽마다 이미지로 다시 그린다 */
-import { $, $$, dropzone, isPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
+import { $, $$, dropzone, isPdf, looksPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
 import { sendTo } from './handoff.js';
 
 const zone = $('#drop'), input = $('#file'), list = $('#results'), st = $('#status'), allBtn = $('#all');
@@ -71,6 +71,7 @@ function nextSteps(f, r) {
 
 async function image(f) {
   if (f.size <= target && !isHeic(f)) {
+    (await loadBitmap(f)).close(); // 사진이 아니거나 깨진 파일을 「이미 작다」고 돌려주지 않게
     return { name: f.name, blob: f, note: '이미 목표보다 작아 줄이지 않았습니다.', thumb: URL.createObjectURL(f) };
   }
   const bmp = await loadBitmap(f);
@@ -87,6 +88,7 @@ const lockedErr = () => Object.assign(new Error('비밀번호가 걸린 PDF는 �
 
 /* PDF 방식 — auto: 글자 그대로 먼저, 목표에 못 미치면 쪽을 그림으로 */
 async function pdf(f, prog) {
+  if (!(await looksPdf(f))) throw new Error('PDF를 열지 못했습니다. 파일이 깨졌거나 PDF가 아닙니다.');
   if (f.size <= target) return { name: f.name, blob: f, note: '이미 목표보다 작아 줄이지 않았습니다.' };
   const mode = ($$('input[name=pmode]').find((r) => r.checked) || { value: 'auto' }).value;
   if (mode !== 'max') {
