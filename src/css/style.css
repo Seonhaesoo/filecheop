@@ -1066,3 +1066,15 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .gp-x{height:44px;border:0;background:none;font-size:22px;color:var(--sub);cursor:pointer}
 .gp-goal{display:flex;flex-wrap:wrap;gap:8px 18px}.gp-goal input{width:96px;min-height:44px}
 @media (max-width:640px){.gp-r{grid-template-columns:62px minmax(0,1fr) auto 44px;padding-bottom:8px;border-bottom:1px solid var(--line,#d9dce4)}.gp-r input[type=text]{grid-column:1/-1}.gp-sum p{padding:10px 8px}.gp-sum b{font-size:17px}.gp-sum p:first-child b{font-size:26px}}
+/* 뽑기판·달력 (2026-12-27) */
+.pp-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;padding:12px;background:var(--navy);margin:12px 0 0}
+.pp-board button{font:inherit;font-weight:800;font-size:16px;min-height:64px;border:0;background:var(--y);color:var(--navy);cursor:pointer;padding:4px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.pp-board button:hover{background:#ffe07a}.pp-board button.on{background:#fff;cursor:default;font-size:14px}.pp-board button.lose{background:#cdd3df;color:#515b70;font-weight:600}
+.pp-board button.flip{animation:pp .35s ease-out}@keyframes pp{0%{transform:scaleY(0)}60%{transform:scaleY(1.08)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pp-board button.flip{animation:none}}
+.pp-last{font-size:26px;font-weight:900;text-align:center;margin:14px 0 4px;min-height:1.4em}
+.pp-left{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:6px 0;justify-content:center;font-size:15px}.pp-left .z{color:var(--sub);text-decoration:line-through}
+#pp-wrap:fullscreen{background:#fff;padding:24px;overflow:auto}#pp-wrap:fullscreen .pp-board button{min-height:92px;font-size:20px}
+.cl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 8px}.cl-nav b{min-width:56px;text-align:center;font-size:20px}
+.tabs button{word-break:keep-all}
+@media (max-width:420px){.tabs button{padding-left:8px;padding-right:8px;font-size:14px}}

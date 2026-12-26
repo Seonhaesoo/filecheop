@@ -26,6 +26,7 @@ import morePages20 from './pages-more20.mjs';
 import morePages21 from './pages-more21.mjs';
 import morePages22 from './pages-more22.mjs';
 import morePages23 from './pages-more23.mjs';
+import morePages24 from './pages-more24.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -96,6 +97,7 @@ function shell(o) {
     o.app && { '@context': 'https://schema.org', '@type': 'WebApplication', name: o.h1, url, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: o.desc },
     f.ld,
     cat && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE.name, '/'], [cat.h1, cat.path], [o.h1, o.path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.origin + p })) },
+    o.path.startsWith('/guide/') && o.path !== '/guide/' && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[SITE.name, '/'], [GUIDE_INDEX.h1, '/guide/'], [o.h1, o.path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.origin + p })) },
     hub && { '@context': 'https://schema.org', '@type': 'ItemList', name: hub.h1, itemListElement: hub.tools.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: TOOLS[p][0], url: SITE.origin + p })) },
   ].filter(Boolean);
   return `<!doctype html>
@@ -180,7 +182,7 @@ pages.push({
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
 <tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
 <tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
-<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 36가지</a></td></tr>
+<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 38가지</a></td></tr>
 <tr><td>한글 프로그램 없이 hwp를 고치거나 워드로 넘겨야 할 때</td><td><a href="/hwp-word/">한글 ↔ 워드 변환</a></td></tr>
 <tr><td>새해 인사를 카톡으로 보낼 때</td><td><a href="/new-year-card/">연하장 만들기</a></td></tr>
 <tr><td>당첨자, 당번, 점심 메뉴를 정할 때</td><td><a href="/draw/">추첨기</a>, <a href="/roulette/">돌림판</a>, <a href="/ladder/">사다리타기</a></td></tr>
@@ -196,7 +198,7 @@ pages.push({
   path: '/compress/',
   title: 'PDF 용량 줄이기, 사진 용량 줄이기 (1MB·500KB·200KB 이하)',
   h1: 'PDF·사진 용량 줄이기',
-  desc: 'PDF와 사진을 1MB, 500KB, 200KB 아래로 줄여요. 파일을 올리지 않고 내 기기에서 처리하고, 가입도 필요 없어요.',
+  desc: 'PDF와 사진을 1MB, 500KB, 200KB 아래로 줄입니다. 파일을 올리지 않고 내 기기에서 처리하며 가입이 필요 없습니다.',
   lead: '목표 용량을 고르고 파일을 넣으세요. 여러 개도 됩니다.',
   app: true,
   script: 'compress.js',
@@ -219,8 +221,8 @@ ${drop('.pdf,application/pdf,image/*,.heic,.heif', '파일 선택', 'PDF, JPG, P
 <p>스캔한 서류나 사진이 든 PDF는 그림 방식에서 크게 줄어듭니다. 글자를 복사해야 하는 문서는 원본을 따로 보관하세요.</p>
 <h2>제출처별 용량 기준</h2>
 <div class="tbl"><table><tr><th>어디에</th><th>제한</th><th>권장 목표</th></tr>
-<tr><td>입사지원서 첨부</td><td>잡코리아 파일당 5MB<br>사람인 파일당 10MB</td><td>3~5MB</td></tr>
-<tr><td>원서 증명사진</td><td>큐넷 200KB</td><td>200KB</td></tr>
+<tr><td>입사지원서 첨부</td><td>잡코리아 파일당 <a href="/compress/5mb/">5MB 이하로</a><br>사람인 파일당 <a href="/compress/10mb/">10MB 이하로</a></td><td>3~5MB</td></tr>
+<tr><td>원서 증명사진</td><td>큐넷 <a href="/compress/200kb/">200KB 이하로</a><br>잡코리아 <a href="/compress/1mb/">1MB 이하로</a></td><td>200KB</td></tr>
 <tr><td>메일 첨부</td><td>지메일 합계 25MB</td><td>10MB</td></tr>
 </table></div>
 <p class="spec">확인한 날: 2026년 12월 26일. 출처: <a href="https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C&amp;Page=1" rel="nofollow noopener" target="_blank">잡코리아 FAQ</a>, <a href="https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871" rel="nofollow noopener" target="_blank">사람인 도움말</a>, <a href="https://www.q-net.or.kr/qnet/html/guideQnet/guide_02.html" rel="nofollow noopener" target="_blank">큐넷 사진등록</a>, <a href="https://support.google.com/mail/answer/6584?hl=ko" rel="nofollow noopener" target="_blank">Gmail 고객센터</a></p>
@@ -458,7 +460,7 @@ for (const g of GUIDES) pages.push({ ...g, body: `${g.body}\n<p class="glink"><a
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }));
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }));
 
 /* ───── 쓰기 ───── */
 fs.rmSync(DIST, { recursive: true, force: true });

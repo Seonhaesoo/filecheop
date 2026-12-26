@@ -1,6 +1,7 @@
 /* 전자 도장·서명 만들기 — 도장 찍은 사진 → 배경 투명 PNG, 손글씨 서명 → PNG */
 import { $, $$, dropzone, loadBitmap, drawTo, canvasBlob, status, download, baseName } from './common.js';
 import { inkify, sigPad } from './ink.js';
+import './stamp-text.js';
 
 const st = $('#status');
 let src = null, out = null, fname = '도장';

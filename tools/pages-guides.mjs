@@ -20,7 +20,7 @@ export const GUIDES = [
 <li>아이폰 사진(HEIC)은 형식이 맞지 않습니다. <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
 <li>증명사진 비율(3:4)로 맞추려면 <a href="/photo/#resume">증명사진 규격 맞추기</a>에서 「반명함」이나 「이력서」를 고르세요.</li>
 <li>PNG 증명사진은 사진 칸에서 거절됩니다. <a href="/convert/">이미지 형식 바꾸기</a>로 JPG로 바꾸세요.</li>
-<li>포트폴리오 PDF가 10MB를 넘으면 <a href="/compress/">용량 줄이기</a>에서 10MB 아래로 맞추거나 <a href="/pdf-split/">PDF 나누기</a>로 나누세요.</li>
+<li>포트폴리오 PDF가 10MB를 넘으면 <a href="/compress/10mb/">10MB 이하로 줄이기</a>에 넣거나 <a href="/pdf-split/">PDF 나누기</a>로 나누세요.</li>
 <li>한글(HWP) 자기소개서는 한글 프로그램의 「PDF로 저장하기」로 바꾼 뒤 올리세요.</li>
 </ul>
 ${src([['사람인 도움말: 이력서 사진', 'https://www.saramin.co.kr/zf_user/help/help-word/view?idx=524'], ['사람인 도움말: 파일 이력서', 'https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871']])}`,
@@ -43,7 +43,7 @@ ${src([['사람인 도움말: 이력서 사진', 'https://www.saramin.co.kr/zf_u
 <tr><td>문서 형식</td><td>pdf, hwp, docx, xlsx, pptx, txt, gul</td></tr>
 <tr><td>이미지 형식</td><td>jpg, jpeg, gif, bmp, png, ai</td></tr>
 <tr><td>입사지원 시</td><td>최대 30개, 전체 100MB 이하</td></tr></table></div>
-<p>5MB가 넘는 포트폴리오는 <a href="/compress/">용량 줄이기</a>에서 5MB 아래로, 쪽이 많으면 <a href="/pdf-split/">PDF 나누기</a>에서 「5MB씩」으로 나누세요.</p>
+<p>5MB가 넘는 포트폴리오는 <a href="/compress/5mb/">5MB 이하로 줄이기</a>에 넣고, 쪽이 많으면 <a href="/pdf-split/">PDF 나누기</a>에서 「5MB씩」으로 나누세요.</p>
 ${src([['잡코리아 FAQ(이력서)', 'https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C&Page=1'], ['잡코리아 증명사진 도구', 'https://www.jobkorea.co.kr/service/user/tool/photo']])}`,
   },
   {

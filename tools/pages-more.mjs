@@ -250,13 +250,25 @@ ${pgnav}
     },
     {
       path: '/stamp/',
-      title: '도장 만들기 온라인 무료, 전자도장·전자서명 투명 PNG',
+      title: '도장 만들기 무료, 이름 도장·원본대조필·전자서명 (투명 PNG)',
       h1: '전자 도장·서명 만들기',
-      desc: '종이에 찍은 도장 사진의 배경을 지워 투명 PNG로 만듭니다. 손으로 그린 서명도 PNG로 저장해 계약서·견적서·전자문서에 붙입니다.',
-      lead: '도장 사진을 넣거나, 서명을 직접 그리세요.',
+      desc: '이름을 적으면 온라인 도장 이미지가 바로 나옵니다. 원본대조필·사본 도장, 종이에 찍은 도장 사진의 배경 지우기, 손으로 그린 서명도 투명 PNG로 저장해 계약서와 견적서에 붙입니다.',
+      lead: '이름을 적어 새로 만들거나, 찍어 둔 도장 사진을 넣거나, 서명을 직접 그리세요.',
       app: true, script: 'stamp.js',
-      tool: `<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="t-stamp">도장 사진으로</button><button type="button" role="tab" aria-selected="false" data-t="t-sign">서명 그리기</button></div>
-<div class="tab" id="t-stamp">
+      tool: `<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="t-text">이름으로</button><button type="button" role="tab" aria-selected="false" data-t="t-stamp">도장 사진으로</button><button type="button" role="tab" aria-selected="false" data-t="t-sign">서명 그리기</button></div>
+<div class="tab" id="t-text"><div class="ed2">
+<div class="ed2-pv checker"><canvas id="tcv" class="pv" role="img" aria-label="만든 도장" style="max-height:300px"></canvas></div>
+<div class="ctl">
+<label class="fld"><span class="lbl">새길 글자</span><input id="tname" type="text" maxlength="14" value="김하늘"></label>
+<label id="tin-w" class="chk"><input id="tin" type="checkbox" checked> 끝에 「인」 붙이기</label>
+<div class="fld"><span class="lbl">모양</span>${radios('tsh', [['circle', '동그라미'], ['square', '네모'], ['oval', '타원'], ['bar', '가로']], 'circle')}</div>
+<div class="fld"><span class="lbl">글씨</span>${radios('tfa', [['gung', '궁서'], ['serif', '명조'], ['sans', '고딕']], 'gung')}</div>
+<div class="fld"><span class="lbl">색</span>${radios('tco', [['red', '빨강'], ['blue', '파랑'], ['black', '검정']], 'red')}</div>
+<label class="fld"><span class="lbl">테두리 굵기</span><input id="tln" type="range" min="1" max="9" value="5"></label>
+<div class="fld"><span class="lbl">자주 쓰는 도장</span><div class="fm-chips">${['원본대조필', '사본', '결재완료', '수령완료', '검토필'].map((x) => `<button type="button" class="fm-chip" data-st="${x}">${x}</button>`).join('')}</div></div>
+<div class="acts"><button class="btn" id="tsave" type="button">투명 PNG 받기</button></div>
+</div></div></div>
+<div class="tab" id="t-stamp" hidden>
 ${drop('image/*,.heic,.heif', '도장 사진 선택', '흰 종이에 찍어 밝은 곳에서 촬영한 사진', false)}
 <div id="s-ed" class="ed2" hidden>
 <div class="ed2-pv checker"><canvas id="spv" class="pv"></canvas></div>
@@ -273,7 +285,10 @@ ${drop('image/*,.heic,.heif', '도장 사진 선택', '흰 종이에 찍어 밝�
 <div class="row"><button class="btn" id="psave" type="button">서명 PNG 받기</button><button class="btn ghost" id="pclear" type="button">다시 그리기</button></div>
 </div>
 <p class="status" id="status" hidden></p>`,
-      body: `<h2>순서: 도장 사진으로</h2>
+      body: `<h2>이름으로 만들기</h2>
+<p>글자를 적으면 도장이 바로 나옵니다. 네모 도장은 오른쪽 줄부터 위에서 아래로 읽는 옛 방식으로 새깁니다. 이름 석 자에 「인」을 붙이면 네 칸이 꼭 찹니다. 회사 이름은 네모, 「원본대조필」 같은 말은 가로가 잘 어울립니다.</p>
+<p>휴대폰에 궁서 글꼴이 없으면 비슷한 글씨로 나옵니다. 컴퓨터에서 만들면 궁서가 제 모양으로 나옵니다. 여기서 만든 도장은 막도장과 같아서, 주민센터에 등록한 <b>인감도장을 대신하지 못합니다.</b> 남의 이름으로 만들어 쓰면 처벌받습니다.</p>
+<h2>순서: 도장 사진으로</h2>
 <ol>
 <li>「도장 사진으로」 탭에서 「도장 사진 선택」으로 사진을 넣으세요. JPG·PNG·HEIC를 받습니다.</li>
 <li>종이 색을 지운 결과가 바둑판 무늬 위에 나옵니다. 바둑판이 보이는 곳이 투명한 부분입니다.</li>
