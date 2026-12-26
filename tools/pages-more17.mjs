@@ -2,10 +2,10 @@
 import { FORMS, blankOf } from '../src/js/form-defs.js';
 import { docHtml, esc } from '../src/js/doc-view.js';
 
-const LAW = (href, t) => `<a href="${href}" rel="nofollow noopener" target="_blank">${t}</a>`;
+export const LAW = (href, t) => `<a href="${href}" rel="nofollow noopener" target="_blank">${t}</a>`;
 const EASY = 'https://www.easylaw.go.kr/CSA/template/hwp/csm';
-const src = (...l) => `<p class="spec">확인한 날: 2026년 12월 27일. 출처: ${l.join(', ')}</p>`;
-const tbl = (head, rows) => `<div class="tbl"><table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>\n${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}</table></div>`;
+export const src = (...l) => `<p class="spec">확인한 날: 2026년 12월 27일. 출처: ${l.join(', ')}</p>`;
+export const tbl = (head, rows) => `<div class="tbl"><table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>\n${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}</table></div>`;
 
 function field([id, label, type, ex, o = {}]) {
   if (type === 'rows') return `<div class="fld wide"><span class="lbl">${label}</span><div class="fm-rows" data-f="${id}"></div><div><button type="button" class="btn ghost sm fm-add" data-add="${id}">줄 더하기</button></div></div>`;
@@ -238,6 +238,5 @@ ${src(LAW(`${EASY}/1694/2-3-1-2/parsed/content.view.html`, '찾기쉬운 생활�
 ];
 
 export const FORM_LIST = PAGES.map((p) => `/form/${p.id}/`);
-export default function morePages17() {
-  return PAGES.map((p) => ({ path: `/form/${p.id}/`, title: p.title, h1: p.h1, desc: p.desc, lead: p.lead, app: true, script: 'form.js', tool: tool(p.id), body: p.body, faq: p.faq }));
-}
+export const formPage = (p) => ({ path: `/form/${p.id}/`, title: p.title, h1: p.h1, desc: p.desc, lead: p.lead, app: true, script: 'form.js', tool: tool(p.id), body: p.body, faq: p.faq });
+export default function morePages17() { return PAGES.map(formPage); }

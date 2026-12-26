@@ -65,17 +65,19 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 견적서 등 17가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 견적서 등 29가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resignation/', '/form/resume/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
+<tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
+<tr><td>미성년자가 일하거나 묵을 때</td><td><a href="/form/consent/">알바 동의서</a>, <a href="/form/lodging/">숙박 동의서</a></td></tr>
 <tr><td>회사를 그만둘 때</td><td><a href="/form/resignation/">사직서</a>, 나온 뒤에는 <a href="/form/career/">경력증명서</a></td></tr>
 <tr><td>프리랜서 일이 끝났을 때</td><td><a href="/form/dismissal/">해촉증명서</a></td></tr>
 <tr><td>사람을 뽑을 때</td><td><a href="/form/labor/">근로계약서</a>, 월급날에는 <a href="/form/payslip/">급여명세서</a></td></tr>
 <tr><td>돈을 빌려주거나 못 받았을 때</td><td><a href="/form/loan/">차용증</a>, <a href="/form/notice/">내용증명</a></td></tr>
 <tr><td>물건을 팔 때</td><td><a href="/form/quote/">견적서</a>, 넘길 때 <a href="/form/statement/">거래명세서</a></td></tr>
-<tr><td>다툼을 끝낼 때</td><td><a href="/form/settlement/">합의서</a>, 법원에는 <a href="/form/petition/">탄원서</a></td></tr>
+<tr><td>다툼을 끝낼 때</td><td><a href="/form/settlement/">합의서</a>, <a href="/form/nopunish/">처벌불원서</a>, 법원에는 <a href="/form/petition/">탄원서</a></td></tr>
 <tr><td>다른 사람이 대신 갈 때</td><td><a href="/form/proxy/">위임장</a></td></tr>
 </table></div>
 <h2>어떤 파일로 저장할까</h2>
@@ -232,6 +234,18 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/coverletter/': ['자기소개서 양식', '자소서 · 제목 바꾸기', '제목과 내용을 채워 자기소개서로'],
+  '/form/careerdesc/': ['경력기술서 양식', '한 일 · 결과', '회사마다 한 일과 결과를 한 장으로'],
+  '/form/consent/': ['알바 부모님 동의서', '만 18세 미만', '미성년자 알바에 내는 친권자 동의서'],
+  '/form/lodging/': ['미성년자 숙박 동의서', '호텔 · 숙소', '보호자 없이 묵을 때 내는 동의서'],
+  '/form/nopunish/': ['처벌불원서 양식', '합의 뒤에', '처벌을 바라지 않는다고 밝히는 서류'],
+  '/form/fact/': ['사실확인서 양식', '목격 · 거래', '보거나 겪은 일을 확인해 주는 서류'],
+  '/form/freelive/': ['무상거주 사실확인서', '집세 없이 살 때', '보증금·월세 없이 사는 것을 확인'],
+  '/form/receipt/': ['간이영수증 양식', '합계 자동 계산', '손님용·보관용을 A4 한 장에'],
+  '/form/seal/': ['사용인감계 양식', '입찰 · 계약', '계약에 쓸 도장을 알리는 서류'],
+  '/form/retired/': ['퇴직증명서 양식', '퇴직일 · 사유', '회사가 퇴직한 사람에게 떼어 주는 서류'],
+  '/form/report/': ['업무보고서 양식', '주간 · 일일', '결론·진행·할 일을 한 장으로'],
+  '/form/childcare/': ['육아휴직 신청서', '30일 전까지', '회사에 내는 육아휴직 신청서'],
   '/pdf-convert/': ['PDF 변환', '한글 · 워드 · 엑셀 · JPG', 'PDF를 다른 파일로, 다른 파일을 PDF로'],
   '/pdf-to-hwp/': ['PDF를 한글로', 'PDF → hwpx', 'PDF 글자와 표를 한글 파일로 옮기기'],
   '/pdf-to-excel/': ['PDF를 엑셀로', 'PDF → xlsx', 'PDF 표를 계산되는 엑셀 표로'],
@@ -350,6 +364,18 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/coverletter/': '자소서 자기소개서 양식 알바 신입 지원서',
+  '/form/careerdesc/': '경력기술서 이직 경력 양식',
+  '/form/consent/': '부모님 동의서 친권자 보호자 알바 미성년자 청소년',
+  '/form/lodging/': '미성년자 숙박 호텔 부모님 동의서',
+  '/form/nopunish/': '처벌불원서 합의 고소 취하 폭행',
+  '/form/fact/': '사실확인서 목격 진술서 확인서',
+  '/form/freelive/': '무상거주 사실확인서 무상임대 확인서',
+  '/form/receipt/': '간이영수증 영수증 양식',
+  '/form/seal/': '사용인감계 인감 법인도장',
+  '/form/retired/': '퇴직증명서 퇴사 확인서',
+  '/form/report/': '보고서 업무보고서 주간보고 일일보고 양식',
+  '/form/childcare/': '육아휴직 신청서 출산 휴직',
   '/pdf-convert/': 'pdf변환 pdf파일변환 파일 변환 컨버터 한글 워드 엑셀 jpg',
   '/pdf-to-hwp/': 'pdf 한글 변환 hwp hwpx 한글파일로',
   '/pdf-to-excel/': 'pdf 엑셀 변환 xlsx 표 추출',

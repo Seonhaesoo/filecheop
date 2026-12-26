@@ -21,6 +21,7 @@ import morePages15 from './pages-more15.mjs';
 import morePages16 from './pages-more16.mjs';
 import morePages17 from './pages-more17.mjs';
 import morePages18 from './pages-more18.mjs';
+import morePages19 from './pages-more19.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -175,7 +176,7 @@ pages.push({
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
 <tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
 <tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
-<tr><td>사직서·차용증·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 17가지</a></td></tr>
+<tr><td>사직서·차용증·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 29가지</a></td></tr>
 <tr><td>휴대폰으로 찍은 서류 여러 장을 PDF 하나로 낼 때</td><td><a href="/img2pdf/">사진을 PDF로</a></td></tr>
 </table></div>
 <h2>제출처별 규격</h2>
@@ -450,7 +451,7 @@ for (const g of GUIDES) pages.push({ ...g, body: `${g.body}\n<p class="glink"><a
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }));
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19());
 
 /* ───── 쓰기 ───── */
 fs.rmSync(DIST, { recursive: true, force: true });

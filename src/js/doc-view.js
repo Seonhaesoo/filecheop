@@ -10,7 +10,7 @@ export function docHtml(blocks) {
     if (k.gap) return `<div style="height:${em(k.gap)}"></div>`;
     if (k.rows) {
       const t = k.cols.reduce((a, b) => a + b, 0);
-      return `<table class="${k.nb ? 'nb' : ''}" style="font-size:${em(k.sz || 10)}"><colgroup>${k.cols.map((c) => `<col style="width:${((c / t) * 100).toFixed(2)}%">`).join('')}</colgroup>${k.rows.map((r) => `<tr style="height:${em(r.h || 22, k.sz || 10)}">${r.c.map((c) => `<td${c.cs > 1 ? ` colspan="${c.cs}"` : ''}${c.rs > 1 ? ` rowspan="${c.rs}"` : ''}${c.hd ? ' class="hd"' : ''} style="text-align:${AL[c.al || (c.hd ? 'c' : 'l')]}${c.b || c.hd ? ';font-weight:700' : ''}${c.sz ? `;font-size:${em(c.sz, k.sz || 10)}` : ''}">${c.img ? `<img src="${c.img.url}" alt="">` : txt(c.s) || '&nbsp;'}</td>`).join('')}</tr>`).join('')}</table>`;
+      return `<table class="${k.nb ? 'nb' : ''}" style="font-size:${em(k.sz || 10)}"><colgroup>${k.cols.map((c) => `<col style="width:${((c / t) * 100).toFixed(2)}%">`).join('')}</colgroup>${k.rows.map((r) => `<tr style="height:${em(r.h || 22, k.sz || 10)}">${r.c.map((c) => `<td${c.cs > 1 ? ` colspan="${c.cs}"` : ''}${c.rs > 1 ? ` rowspan="${c.rs}"` : ''}${c.hd ? ' class="hd"' : ''} style="text-align:${AL[c.al || (c.hd ? 'c' : 'l')]}${c.top ? ';vertical-align:top' : ''}${c.b || c.hd ? ';font-weight:700' : ''}${c.sz ? `;font-size:${em(c.sz, k.sz || 10)}` : ''}">${c.img ? `<img src="${c.img.url}" alt="">` : txt(c.s) || '&nbsp;'}</td>`).join('')}</tr>`).join('')}</table>`;
     }
     const sz = k.sz || 11;
     return `<p style="font-size:${em(sz)};text-align:${AL[k.al || 'l']};line-height:${k.lh || 1.7}${k.b ? ';font-weight:700' : ''};margin:${em(k.bf || 0, sz)} 0 ${em(k.af || 0, sz)}">${txt(k.p) || '&nbsp;'}</p>`;
