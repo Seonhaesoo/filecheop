@@ -36,6 +36,7 @@ import morePages30 from './pages-more30.mjs';
 import morePages31 from './pages-more31.mjs';
 import morePages32 from './pages-more32.mjs';
 import morePages33 from './pages-more33.mjs';
+import morePages34 from './pages-more34.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX, GUIDE_GROUPS } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -75,7 +76,7 @@ ${toolList(c.tools, { search: true })}
 </section>`).join('\n');
 /* 첫 화면: 자주 찾는 도구 — 이름 + 한 줄 설명 타일 */
 /* 철 따라 찾는 것 — until 이 지나면 site.js 가 지운다. 다음 철에는 목록과 날짜만 바꾸면 된다 */
-const SEASON = { until: '2027-02-15', name: '새해 준비', list: [['/new-year-card/', '연하장'], ['/excel-calendar/', '2027년 엑셀 달력'], ['/calendar/', '사진 달력'], ['/form/weekplan/', '연간·월간 계획표'], ['/daily-plan/', '방학 생활계획표'], ['/invitation/', '신년회 초대장'], ['/guide/yearend-pdf/', '연말정산 서류'], ['/budget/', '엑셀 가계부']] };
+const SEASON = { until: '2027-02-15', name: '새해 준비', list: [['/calendar-print/', '2027년 달력 인쇄'], ['/new-year-card/', '연하장'], ['/excel-calendar/', '2027년 엑셀 달력'], ['/calendar/', '사진 달력'], ['/form/weekplan/', '연간·월간 계획표'], ['/daily-plan/', '방학 생활계획표'], ['/invitation/', '신년회 초대장'], ['/guide/yearend-pdf/', '연말정산 서류'], ['/budget/', '엑셀 가계부']] };
 const season = () => `<nav class="season" data-until="${SEASON.until}" aria-label="${SEASON.name}"><b>${SEASON.name}</b>${SEASON.list.map(([p, t]) => `<a href="${p}">${t}</a>`).join('')}</nav>`;
 const popTiles = () => `<ul class="pop">${POPULAR.map((p) => `<li><a href="${p}"><b>${TOOLS[p][0]}</b><span>${TOOLS[p][2]}</span></a></li>`).join('')}</ul>`;
 /* 도구 쪽 아래: 같은 묶음의 다른 도구 — 묶음 순서(많이 쓰는 것부터)대로 여섯 개 */
@@ -479,7 +480,7 @@ GUIDES.forEach((g) => {
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }), ...morePages29({ drop }), ...morePages30(), ...morePages31(), ...morePages32({ drop }), ...morePages33());
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }), ...morePages29({ drop }), ...morePages30(), ...morePages31(), ...morePages32({ drop }), ...morePages33(), ...morePages34());
 /* 생활계획표 — 시간표 도구를 동그란 계획표로 열어 둔 쪽 */
 {
   const i = pages.findIndex((p) => p.path === '/timetable/'), base = pages[i];

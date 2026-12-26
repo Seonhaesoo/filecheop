@@ -34,7 +34,7 @@ export default function morePages24({ drop }) {
   const radios = (name, list, on) => `<div class="radios">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
   const row = (t, c) => `<div class="frow"><span class="frow-l">${t}</span><div class="frow-c">${c}</div></div>`;
   return [...FORMS.map(formPage), {
-    path: '/calendar/', title: '달력 만들기 무료, 2027년 사진 달력 (탁상·벽걸이 A4 인쇄)', h1: '사진 달력 만들기',
+    path: '/calendar/', title: '사진 달력 만들기 무료 (탁상·벽걸이), 가족사진·기념일 넣기', h1: '사진 달력 만들기',
     desc: '사진 열두 장과 가족 기념일을 넣어 2027년 달력을 만들고 A4로 인쇄합니다. 공휴일과 대체휴일이 들어 있고 탁상·벽걸이 모양을 고를 수 있습니다. PDF 열두 쪽이나 그림으로 저장합니다.',
     lead: '사진을 한꺼번에 고르면 1월부터 차례로 들어갑니다. 사진 없이 큰 칸 달력으로도 됩니다.',
     app: true, script: 'calendar.js',
