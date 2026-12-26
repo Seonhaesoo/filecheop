@@ -1,5 +1,5 @@
 /* 압축 풀기·만들기(zip) — 한글 파일 이름이 깨지지 않게(옛 윈도우 zip 은 CP949). 풀기는 deflate 를 브라우저 기본 기능으로 */
-import { $, $$, dropzone, status, download, fmtBytes, cleanName } from './common.js';
+import { $, $$, dropzone, status, showFails, reveal, download, fmtBytes, cleanName } from './common.js';
 
 const st = $('#status');
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
@@ -28,7 +28,7 @@ function readZip(u8) {
     const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
     const name = decodeName(u8.subarray(p + 46, p + 46 + nl), flag & 0x800);
     p += 46 + nl + xl + cl;
-    if (name.endsWith('/')) continue;
+    if (name.endsWith('/') || /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$)/.test(name)) continue; // 폴더와 맥·윈도우가 끼워 넣은 파일
     out.push({ name, method, csize, usize, off, enc: !!(flag & 1) });
   }
   return out;
@@ -40,14 +40,15 @@ async function extract(u8, en) {
   const raw = u8.subarray(ds, ds + en.csize);
   if (en.method === 0) return new Blob([raw]);
   if (en.method !== 8) throw new Error('이 압축 방식은 풀지 못합니다.');
-  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+  try { return await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob(); } catch (e) { console.error(e); throw new Error('안에 든 파일이 깨져 풀지 못했습니다. zip을 다시 받아 보세요.'); }
 }
 let zbytes = null;
 dropzone($('#drop'), $('#file'), async (files) => {
   const f = files[0];
+  if (/\.(egg|alz|a\d\d)$/i.test(f.name)) return showFails(st, files.map((x) => [x, Object.assign(new Error('egg·alz는 따로 여는 도구가 있습니다.'), { go: { to: '/egg/', text: 'egg·alz 풀러 가기' } })]));
   const list = $('#zlist'); list.innerHTML = ''; $('#zbar').hidden = true;
   try {
-    if (!/\.zip$/i.test(f.name)) throw new Error(/\.(alz|egg|7z|rar)$/i.test(f.name) ? 'zip만 풀 수 있습니다(alz·egg·7z·rar는 지원하지 않음).' : 'zip 파일을 넣으세요.');
+    if (!/\.zip$/i.test(f.name)) throw new Error(/\.(7z|rar)$/i.test(f.name) ? '7z·rar는 풀지 못합니다. zip·egg·alz만 됩니다.' : 'zip 파일을 넣으세요.');
     zbytes = new Uint8Array(await f.arrayBuffer());
     entries = readZip(zbytes); zipName = f.name.replace(/\.zip$/i, '');
     for (const en of entries) {
@@ -58,6 +59,7 @@ dropzone($('#drop'), $('#file'), async (files) => {
       list.append(li);
     }
     $('#zbar').hidden = !entries.length;
+    reveal(entries.length ? $('#zbar') : list);
     status(st, `${f.name} · 파일 ${entries.length}개 · 풀면 ${fmtBytes(entries.reduce((s, x) => s + x.usize, 0))}`, 'ok');
   } catch (e) { status(st, e.message, 'err'); }
 });

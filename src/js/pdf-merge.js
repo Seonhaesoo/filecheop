@@ -1,10 +1,10 @@
 /* PDF 합치기 — 원본 쪽을 그대로 복사해 붙인다(글자·화질 그대로). 사진도 섞어 넣을 수 있다 */
-import { $, dropzone, isPdf, pdflib, loadPdfDoc, showFails, loadBitmap, drawTo, canvasBlob, status, download, fmtBytes, cleanName } from './common.js';
+import { $, dropzone, isPdf, pdflib, loadPdfDoc, showFails, loadBitmap, drawTo, canvasBlob, status, download, fmtBytes, cleanName, baseName } from './common.js';
 import { listUI } from './list.js';
 
 const st = $('#status'), make = $('#make');
 const items = [];
-const ui = listUI($('#items'), items, (it) => it.info, () => { make.disabled = items.length < 1; $('#count').textContent = items.length ? `파일 ${items.length}개 · 모두 ${items.reduce((s, x) => s + x.pages, 0)}쪽` : ''; });
+const ui = listUI($('#items'), items, (it) => it.info, () => { make.disabled = items.length < 1; $('#name').placeholder = items.length ? `${baseName(items[0].name).slice(0, 40)}_합침` : '합친파일'; $('#count').textContent = items.length ? `파일 ${items.length}개 · 모두 ${items.reduce((s, x) => s + x.pages, 0)}쪽` : ''; });
 
 dropzone($('#drop'), $('#file'), async (files) => {
   const fails = [];
@@ -50,7 +50,7 @@ make.addEventListener('click', async () => {
       }
     }
     const blob = new Blob([await out.save({ useObjectStreams: true })], { type: 'application/pdf' });
-    const name = cleanName($('#name').value, '합친파일') + '.pdf';
+    const name = cleanName($('#name').value, $('#name').placeholder) + '.pdf';
     download(blob, name);
     status(st, `완료: ${name} · ${out.getPageCount()}쪽 · ${fmtBytes(blob.size)}`, 'ok');
   } catch (e) {

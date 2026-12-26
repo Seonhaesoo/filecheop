@@ -130,7 +130,8 @@ export default function morePages3({ drop }) {
       app: true, script: 'zip.js',
       tool: `<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="t-un">압축 풀기</button><button type="button" role="tab" aria-selected="false" data-t="t-mk">압축하기</button></div>
 <div class="tab" id="t-un">
-${drop('.zip,application/zip', 'zip 선택', 'zip 한 개 · 한글 파일 이름 유지', false)}
+${drop('.zip,application/zip,.egg,.alz', 'zip 선택', 'zip 한 개 · 한글 파일 이름 유지', false)}
+<p class="spec">egg·alz 파일은 <a href="/egg/">egg·alz 압축 풀기</a>에서 풉니다.</p>
 <p class="row" id="zbar" hidden><button class="btn" id="zall" type="button">전부 풀기</button><span class="spec">컴퓨터 크롬·엣지에서는 고른 폴더에 풉니다</span></p>
 <ul class="results" id="zlist"></ul>
 </div>
@@ -167,7 +168,8 @@ ${drop('.zip,application/zip', 'zip 선택', 'zip 한 개 · 한글 파일 이�
 <tr><td>zip 풀기·만들기</td><td>가능</td></tr>
 <tr><td>암호가 걸린 zip</td><td>목록은 보이지만 풀지 못함</td></tr>
 <tr><td>4GB가 넘는 zip</td><td>풀지 못함</td></tr>
-<tr><td>알집(alz·egg), 7z, rar</td><td>지원하지 않음</td></tr>
+<tr><td>알집(alz·egg)</td><td><a href="/egg/">egg·alz 압축 풀기</a>에서 가능</td></tr>
+<tr><td>7z, rar</td><td>지원하지 않음</td></tr>
 </table></div>
 <p>zip을 통째로 메모리에 올려 처리하므로, 수백 MB가 넘는 파일은 메모리가 넉넉한 컴퓨터에서 여세요.</p>
 <h2>줄어드는 파일과 줄지 않는 파일</h2>

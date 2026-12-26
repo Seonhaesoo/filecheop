@@ -39,7 +39,8 @@ $('#sheet').addEventListener('change', load);
 $$('#xs-ed input, #xs-ed select').forEach((el) => el.addEventListener('input', info));
 $$('input[name=how]').forEach((r) => r.addEventListener('change', () => { ['col', 'rows', 'dedupe'].forEach((k) => { $('#o-' + k).hidden = how() !== k; }); info(); }));
 
-const key = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v).trim());
+const key = (v) => (v instanceof Date ? `${v.getFullYear()}-${String(v.getMonth() + 1).padStart(2, '0')}-${String(v.getDate()).padStart(2, '0')}` : String(v).trim());
+const same = (v) => (v instanceof Date ? String(v.getTime()) : String(v).trim()); // 같은 줄 지우기 — 날짜가 같아도 시각이 다르면 다른 줄
 /* 나눈 결과 — [{ name, rows }] (제목 줄 포함) */
 export function split(rows, o) {
   const head = o.header ? [rows[0]] : [], body = o.header ? rows.slice(1) : rows;
@@ -54,7 +55,7 @@ export function split(rows, o) {
     return out;
   }
   const seen = new Set(), kept = [];
-  for (const r of body) { const k = o.dcol === 'all' ? r.map(key).join('\u0001') : key(r[+o.dcol]); if (seen.has(k)) continue; seen.add(k); kept.push(r); }
+  for (const r of body) { const k = o.dcol === 'all' ? r.map(same).join('\u0001') : same(r[+o.dcol]); if (seen.has(k)) continue; seen.add(k); kept.push(r); }
   return [{ name: '중복제거', rows: [...head, ...kept], removed: body.length - kept.length }];
 }
 const opt = () => ({ how: how(), header: $('#header').checked, col: +$('#col').value, per: Math.max(1, +$('#per').value || 100), dcol: $('#dcol').value });

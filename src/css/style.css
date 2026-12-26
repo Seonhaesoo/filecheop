@@ -326,6 +326,7 @@ main.wrap{padding-bottom:8px}
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:15px;font-weight:800;min-height:44px;border:2px solid var(--navy);border-radius:0;background:var(--navy);color:#fff;padding:0 20px;cursor:pointer;text-decoration:none}
+.doc a.btn:not(.ghost){color:#fff}
 .btn:hover{background:var(--navy-2)}
 .btn:disabled{opacity:.35;cursor:default}
 .btn.ghost{background:#fff;color:var(--navy)}
@@ -340,6 +341,9 @@ main.wrap{padding-bottom:8px}
 .status.busy{background:repeating-linear-gradient(-45deg,var(--soft) 0,var(--soft) 10px,#fff 10px,#fff 20px);background-size:28.28px 100%;animation:stripe 1s linear infinite}
 .status.ok{background:var(--y-soft);border-left-width:8px}
 .status.err{border-color:var(--red);border-left-width:8px;color:var(--red)}
+/* 화면 안에 붙여 두기 — 단추를 누른 자리에서도 진행·완료가 보이게(아래 광고 띠 위로) */
+.status.pin{position:sticky;top:8px;bottom:8px;z-index:6;box-shadow:0 2px 10px rgba(20,33,61,.18)}
+html.cp-stick-pad .status.pin{bottom:128px}
 @keyframes stripe{to{background-position:28.28px 0}}
 @media (prefers-reduced-motion:reduce){.status.busy{animation:none}}
 .spec{font-size:14px;color:var(--sub);margin:0}
@@ -385,6 +389,16 @@ p.row:has(> .btn[hidden]:only-child){display:none}
 .pg-bt button:disabled{opacity:.25;background:none}
 .pg-bt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 @media (pointer:coarse){.pg-bt button{width:44px;height:44px}.pg{gap:8px}}
+/* 휴대폰: 파일 이름을 한 줄 다 쓰고 단추는 그 아래로 */
+@media (max-width:560px){
+  .pg{display:grid;grid-template-columns:22px 40px minmax(0,1fr);gap:0 10px;padding:8px 8px 4px 12px}
+  .pg-no,.pg img,.pg-ic{grid-row:1 / span 2}
+  .pg-nm{white-space:normal;overflow-wrap:anywhere;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+  .pg-nm b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .pg-bt{grid-column:3;justify-content:flex-end}
+  .pg-bt button{height:40px}
+}
+.tool > .pg-sort{margin-bottom:0!important}
 
 /* 미리보기 — 왼쪽 그림 + 오른쪽 설정(.ed2), 그림(.pv), 투명 바탕(.checker), 쪽 넘기기(.pgnav) */
 .ed2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}

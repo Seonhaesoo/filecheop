@@ -1,5 +1,5 @@
 /* 용량 줄이기 — 사진은 JPEG 화질·크기를 맞추고, PDF 는 먼저 글자를 지키며(안의 사진만) 줄이고, 모자라면 쪽마다 이미지로 다시 그린다 */
-import { $, $$, dropzone, isPdf, looksPdf, loadPdfDoc, openPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib } from './common.js';
+import { $, $$, dropzone, isPdf, looksPdf, loadPdfDoc, openPdf, isHeic, loadBitmap, fitJpeg, canvasBlob, loadScript, baseName, resultRow, status, makeZip, download, fmtBytes, pdflib, reveal } from './common.js';
 import { sendTo } from './handoff.js';
 
 const zone = $('#drop'), input = $('#file'), list = $('#results'), st = $('#status'), allBtn = $('#all');
@@ -19,7 +19,7 @@ $$('.chip[data-kb]').forEach((b) => b.addEventListener('click', () => setTarget(
 $$('input[name=pmode]').forEach((r) => r.addEventListener('change', () => { if (files.some(isPdf)) run(); }));
 $('#custom').addEventListener('change', (e) => { const mb = parseFloat(e.target.value); if (mb > 0) setTarget(Math.round(mb * 1024)); });
 
-dropzone(zone, input, (f) => { files = f; run(); });
+dropzone(zone, input, async (f) => { files = f; if (await run()) reveal(st); });
 allBtn.addEventListener('click', async () => download(await makeZip(outs), '용량줄이기.zip'));
 
 async function run() {
@@ -48,6 +48,7 @@ async function run() {
   const over = outs.filter((o) => o.blob.size > target).length;
   status(st, !outs.length ? '' : over ? `${over}개는 목표보다 큽니다. 아래에서 다음 방법을 고르세요.` : `모두 ${fmtBytes(target)} 이하로 맞췄습니다.`, over ? 'err' : 'ok');
   allBtn.hidden = outs.length < 2;
+  return true;
 }
 
 /* 목표에 못 미친 파일 — 바로 할 수 있는 다음 방법을 단추로 */
@@ -155,6 +156,18 @@ function unpredict(d, w, ch) {
   return out;
 }
 
+/* PDF 는 사진 속 회전 정보(EXIF)를 보지 않는데 브라우저는 본다 — 떼지 않으면 휴대폰으로 찍어 넣은 쪽이 옆으로 눕고 늘어난다 */
+function noExif(u8) {
+  const out = [u8.subarray(0, 2)];
+  let i = 2;
+  while (i + 4 <= u8.length && u8[i] === 0xff && u8[i + 1] !== 0xda) {
+    const n = 2 + (u8[i + 2] << 8 | u8[i + 3]);
+    if (u8[i + 1] !== 0xe1) out.push(u8.subarray(i, i + n));
+    i += n;
+  }
+  return new Blob([...out, u8.subarray(i)]);
+}
+
 async function decodeImage(L, obj) {
   const { PDFName, PDFArray } = L;
   const d = obj.dict, get = (k) => d.lookup(PDFName.of(k));
@@ -169,7 +182,7 @@ async function decodeImage(L, obj) {
   if (comps !== 1 && comps !== 3) return null;           // CMYK·색 목록은 건너뜀
   const w = get('Width').asNumber(), h = get('Height').asNumber();
   if (Math.max(w, h) < 400) return null;                  // 작은 그림은 그대로
-  if (fname === '/DCTDecode') return createImageBitmap(new Blob([obj.contents], { type: 'image/jpeg' }));
+  if (fname === '/DCTDecode') return createImageBitmap(new Blob([noExif(obj.contents)], { type: 'image/jpeg' }));
   if (fname !== '/FlateDecode') return null;
   const bpc = get('BitsPerComponent');
   if (!bpc || bpc.asNumber() !== 8) return null;

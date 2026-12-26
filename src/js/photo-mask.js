@@ -1,9 +1,11 @@
 /* 사진 속 주민번호 자동 가리기 — 글자를 읽어(OCR) 주민번호·전화·카드·계좌 자리를 찾아 칠한다.
  * 찾은 곳은 눌러서 빼고, 빠진 곳은 끌어서 더한다 */
-import { $, $$, dropzone, loadPages, savePages, drawTo, loadScript, status, download, fmtBytes, baseName } from './common.js';
+import { $, $$, dropzone, loadPages, savePages, drawTo, loadScript, status, reveal, download, fmtBytes, baseName } from './common.js';
 import { findPII } from './pii.js';
 
 const st = $('#status'), pv = $('#pv'), ed = $('#pm-ed');
+const MAX = 40; // 번호를 자동으로 찾는 쪽 수 한도
+let more = 0; // 함께 넣었지만 처리하지 않은 파일 수
 let doc = null, fname = 'file', cur = 0, boxes = [], worker = null;
 const mode = () => $$('input[name=mode]').find((r) => r.checked).value;
 
@@ -98,6 +100,7 @@ dropzone($('#drop'), $('#file'), async (files) => {
     doc = await loadPages(files[0], (m) => status(st, m, 'busy'));
     fname = baseName(files[0].name); cur = 0; boxes = doc.pages.map(() => []);
     ed.hidden = false; preview();
+    more = files.length - 1;
     await rescan();
   } catch (e) { console.error(e); status(st, e.message || '열지 못했습니다.', 'err'); }
 });
@@ -106,14 +109,16 @@ async function rescan() {
   $('#again').disabled = true;
   try {
     let found = 0;
-    for (let i = 0; i < doc.pages.length && i < 20; i++) {
+    for (let i = 0; i < doc.pages.length && i < MAX; i++) {
       if (doc.pages.length > 1) status(st, `${i + 1}/${doc.pages.length}쪽 번호 찾는 중…`, 'busy');
       boxes[i] = [...boxes[i].filter((b) => !b.auto), ...(await scan(i))];
       found += boxes[i].filter((b) => b.auto).length;
       if (i === cur) preview();
     }
     preview();
-    status(st, found ? `${found}곳을 찾아 가렸습니다. 주황 테두리가 자동으로 가린 곳입니다. 잘못 가린 곳은 눌러서 빼고, 빠진 곳은 끌어서 가리세요.` : '자동으로 찾지 못했습니다. 사진이 흐리거나 기울었을 수 있습니다. 가릴 곳을 직접 끌어서 표시하세요.', found ? 'ok' : 'err');
+    if (doc.pages.length > MAX) { cur = MAX; preview(); reveal(pv); status(st, `앞 ${MAX}쪽에서 ${found}곳을 가렸습니다. ${MAX + 1}쪽부터는 찾지 않았으니 직접 끌어서 가리세요.`, 'err'); $('#again').disabled = false; return; }
+    if (found) reveal(pv);
+    status(st, found ? `${found}곳을 찾아 가렸습니다. 주황 테두리를 누르면 빠지고, 끌면 더 가립니다.${more ? ` 한 번에 한 개씩이라 나머지 ${more}개는 따로 넣으세요.` : ''}` : '자동으로 찾지 못했습니다. 사진이 흐리거나 기울었을 수 있습니다. 가릴 곳을 직접 끌어서 표시하세요.', found ? 'ok' : 'err');
   } catch (e) { console.error(e); status(st, '글자를 읽지 못했습니다. 가릴 곳을 직접 끌어서 표시하세요.', 'err'); }
   $('#again').disabled = false;
 }

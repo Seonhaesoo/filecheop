@@ -1,14 +1,15 @@
 /* 음악·녹음 합치기 — 여러 소리 파일(동영상의 소리도)을 순서대로 이어 MP3·M4A·WAV 하나로.
  * 사이 쉬는 시간, 겹쳐 넘어가기(크로스페이드), 소리 크기 맞추기 */
-import { $, $$, dropzone, status, download, fmtBytes, cleanName } from './common.js';
+import { $, $$, dropzone, status, showFails, download, fmtBytes, cleanName, baseName } from './common.js';
 import { listUI } from './list.js';
-import { execFF } from './ff.js';
+import { execFF, probeFF } from './ff.js';
 
 const st = $('#status'), make = $('#make');
 const items = [];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const ui = listUI($('#items'), items, (it) => it.info, () => {
   make.disabled = items.length < 2;
+  $('#name').placeholder = items.length ? `${baseName(items[0].name).slice(0, 40)}_합침` : '합친소리';
   const total = items.reduce((s, x) => s + (x.dur || 0), 0);
   $('#count').textContent = items.length ? `${items.length}개${total ? ` · 모두 약 ${mmss(total)}` : ''}` : '';
 }, { icon: '소리' });
@@ -59,9 +60,19 @@ make.addEventListener('click', async () => {
     const codec = { mp3: ['-c:a', 'libmp3lame', '-b:a', '192k'], m4a: ['-c:a', 'aac', '-b:a', '192k'], wav: ['-c:a', 'pcm_s16le'] }[fmt];
     const data = await execFF(inputs, [...inputs.flatMap((x) => ['-i', x.name]), '-filter_complex', f.join(';'), '-map', '[out]', '-vn', ...codec], `out.${fmt}`, say);
     const blob = new Blob([data.buffer], { type: { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav' }[fmt] });
-    const name = `${cleanName($('#name').value, '합친소리')}.${fmt}`;
+    const name = `${cleanName($('#name').value, $('#name').placeholder)}.${fmt}`;
     download(blob, name);
     status(st, `완료: ${name} · ${fmtBytes(blob.size)} · ${Math.round((Date.now() - t0) / 1000)}초 걸림`, 'ok');
-  } catch (e) { console.error(e); status(st, e.message || '합치지 못했습니다.', 'err'); }
+  } catch (e) {
+    console.error(e);
+    // 어느 파일 때문인지 하나씩 열어 보고 알려 준다
+    const bad = [];
+    if (/지원하지 않는/.test(e.message || '')) for (const x of items) {
+      say(`${x.name} 확인하는 중…`);
+      const r = await probeFF(`chk${(x.name.match(/\.[^.]+$/) || ['.mp3'])[0].toLowerCase()}`, x.file).catch(() => null);
+      if (!r || !r.acodec) bad.push([x.file, new Error('소리가 없거나 읽지 못하는 파일입니다. ×로 빼고 다시 합치세요.')]);
+    }
+    if (bad.length) showFails(st, bad); else status(st, e.message || '합치지 못했습니다.', 'err');
+  }
   make.disabled = items.length < 2;
 });

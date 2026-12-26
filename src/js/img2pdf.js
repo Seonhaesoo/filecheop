@@ -1,10 +1,12 @@
 /* 사진 여러 장 → PDF 하나 — 순서 바꾸기·돌리기·빼기, A4 맞춤 또는 사진 크기 그대로 */
-import { $, dropzone, isPdf, showFails, loadBitmap, drawTo, canvasBlob, loadScript, status, download, fmtBytes } from './common.js';
+import { $, dropzone, isPdf, showFails, loadBitmap, drawTo, canvasBlob, loadScript, status, download, fmtBytes, baseName } from './common.js';
+import { sortBtn } from './list.js';
 
 const zone = $('#drop'), input = $('#file'), ul = $('#items'), st = $('#status'), make = $('#make');
 const items = [];
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const IC = { up: svg('M6 15l6-6 6 6'), down: svg('M6 9l6 6 6-6'), rot: svg('M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5'), del: svg('M6 6l12 12M18 6L6 18') };
+const sorted = sortBtn(ul, items, () => render());
 const QUAL = { high: [2400, 0.9], normal: [1600, 0.82], small: [1100, 0.7] };
 
 dropzone(zone, input, async (files) => {
@@ -12,8 +14,13 @@ dropzone(zone, input, async (files) => {
   for (const f of files) {
     status(st, `${f.name} 읽는 중…`, 'busy');
     try {
-      if (isPdf(f)) throw new Error('이미 PDF입니다. PDF는 「PDF 합치기」에 넣으세요.');
-      const bmp = await loadBitmap(f);
+      if (isPdf(f)) throw Object.assign(new Error('이미 PDF입니다.'), { go: { to: '/pdf-merge/', text: 'PDF 합치기로 가져가기' } });
+      let bmp = await loadBitmap(f);
+      const big = QUAL.high[0] / Math.max(bmp.width, bmp.height);
+      if (big < 1) { // 큰 사진을 여러 장 그대로 들고 있으면 휴대폰이 멈춘다 — 「높게」 크기까지만 남긴다
+        const c = drawTo(bmp, bmp.width * big, bmp.height * big);
+        bmp.close && bmp.close(); bmp = c;
+      }
       const t = drawTo(bmp, 160 * bmp.width / Math.max(bmp.width, bmp.height), 160 * bmp.height / Math.max(bmp.width, bmp.height));
       items.push({ name: f.name, bmp, rot: 0, thumb: URL.createObjectURL(await canvasBlob(t, 'image/jpeg', 0.8)) });
     } catch (e) {
@@ -44,6 +51,8 @@ function render() {
     });
     ul.append(li);
   });
+  sorted();
+  $('#name').placeholder = items.length === 1 ? baseName(items[0].name).slice(0, 40) : '사진묶음';
   make.disabled = !items.length;
   $('#count').textContent = items.length ? `${items.length}장` : '';
 }
@@ -89,7 +98,7 @@ make.addEventListener('click', async () => {
       }
     }
     const blob = new Blob([await doc.save({ useObjectStreams: true })], { type: 'application/pdf' });
-    const name = ($('#name').value.trim() || '사진묶음').replace(/[\\/:*?"<>|]/g, '') + '.pdf';
+    const name = ($('#name').value.trim() || $('#name').placeholder).replace(/[\\/:*?"<>|]/g, '') + '.pdf';
     download(blob, name);
     status(st, `PDF 완료: ${name} · ${items.length}쪽 · ${fmtBytes(blob.size)}`, 'ok');
   } catch (e) {

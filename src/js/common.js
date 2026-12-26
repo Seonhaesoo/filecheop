@@ -22,7 +22,7 @@ export function download(blob, name) {
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   const parts = zipParts.get(blob);
-  track('download', { kind: (name.match(/\.(\w{2,5})$/) || [, 'none'])[1].toLowerCase(), size: sizeBucket(blob.size), count: parts ? parts.length : 1 });
+  track('download', { kind: extOf(name), size: sizeBucket(blob.size), count: parts ? parts.length : 1 });
   offerNext(parts ? parts.map((e) => ({ name: e.name, type: e.blob.type, blob: e.blob })) : [{ name, type: blob.type, blob }]);
 }
 
@@ -37,6 +37,7 @@ export function loadScript(src) {
 
 /* 드롭존 — 클릭·끌어다 놓기·붙여넣기 모두 받는다 */
 /* 사용 통계 — 도구 이름·파일 종류·크기 구간·오류 종류만. 파일 이름·내용은 보내지 않는다(통계 도구가 있을 때만) */
+const extOf = (name) => { const m = String(name).toLowerCase().match(/\.([a-z0-9]{2,5})$/); return !m ? 'none' : /^(pdf|jpe?g|png|webp|gif|bmp|hei[cf]|tiff?|svg|mp[34]|m4[av]|mov|mkv|webm|avi|wav|ogg|aac|flac|amr|xlsx?|xlsm|ods|csv|docx?|pptx?|hwpx?|txt|srt|vtt|vcf|zip|7z|rar|egg|alz)$/.test(m[1]) ? m[1] : 'etc'; }; // 점 뒤에 이름이 붙은 파일도 있어 아는 확장자만
 const sizeBucket = (n) => (n < 2e5 ? '~200KB' : n < 1e6 ? '~1MB' : n < 1e7 ? '~10MB' : n < 1e8 ? '~100MB' : '100MB~');
 export function track(name, params = {}) {
   try { if (window.gtag) window.gtag('event', name, { tool: location.pathname, ...params }); } catch (_) { /* 무시 */ }
@@ -49,7 +50,7 @@ export function dropzone(zone, input, onFiles) {
   const take = (list) => {
     const f = [...(list || [])];
     if (!f.length) return;
-    track('file_in', { count: f.length, kind: (f[0].name.match(/\.(\w{2,5})$/) || [, 'none'])[1].toLowerCase(), size: sizeBucket(f.reduce((a, x) => a + x.size, 0)) });
+    track('file_in', { count: f.length, kind: extOf(f[0].name), size: sizeBucket(f.reduce((a, x) => a + x.size, 0)) });
     onFiles(f);
   };
   const acceptsImage = /image|heic|\.jpe?g|\.png/i.test(input.accept || '');
@@ -261,22 +262,40 @@ export async function savePages(pages, asPdf, q = 0.9) {
 export const cleanName = (s, fb) => (String(s || '').trim() || fb).replace(/[\\/:*?"<>|]/g, '');
 
 export function status(el, msg, kind = '') {
+  if (kind === 'err' && msg && !/[가-힣]/.test(msg)) { console.error(msg); msg = '처리하지 못했습니다. 파일이 깨졌거나 지원하지 않는 형식일 수 있습니다.'; }
   el.textContent = msg; el.className = 'status ' + kind; el.hidden = !msg;
-  // 오류 종류만 남긴다 — 파일 이름(확장자 붙은 낱말)은 띄어쓰기가 있어도 통째로 지운다
-  if (kind === 'err' && msg) track('tool_error', { msg: String(msg).replace(/^.*\.[A-Za-z0-9]{2,5}/s, '[파일]').slice(0, 80) });
+  pin(el, kind);
+  // 오류 종류만 남긴다 — 파일 이름은 띄어쓰기가 있어도, 확장자가 없어도(「이름: 까닭」) 통째로 지운다
+  if (kind === 'err' && msg) track('tool_error', { msg: String(msg).replace(/^.*\.[A-Za-z0-9]{2,5}/s, '[파일]').replace(/^.*: /s, '').slice(0, 80) });
 }
 
-/* 못 넣은 파일을 이유와 함께 그대로 남겨 둔다. fails: [[파일, 오류]] — 잠긴 PDF 가 있으면 풀러 가는 단추까지 */
+/* 단추가 저 아래 있어도 진행·완료·오류가 보이게 화면 안에 붙여 둔다. 끝난 안내는 잠시 뒤 제자리로 */
+const pins = new WeakMap();
+function pin(el, kind) {
+  clearTimeout(pins.get(el));
+  el.classList.toggle('pin', !!kind);
+  if (kind && kind !== 'busy') pins.set(el, setTimeout(() => el.classList.remove('pin'), kind === 'err' ? 9000 : 5000));
+}
+
+/* 파일을 넣은 뒤 결과·편집 칸이 화면 아래에 있으면 거기까지 내려 준다 */
+export function reveal(el) {
+  const y = el.getBoundingClientRect().top;
+  if (y >= 0 && y < innerHeight * 0.5) return;
+  window.scrollTo({ top: scrollY + y - 76, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+
+/* 못 넣은 파일을 이유와 함께 그대로 남겨 둔다. fails: [[파일, 오류]] — 잠긴 PDF 나 다른 도구로 갈 파일(e.go)이 있으면 가는 단추까지 */
 export function showFails(el, fails) {
   status(el, fails.map(([f, e]) => `${f.name}: ${e.message || '읽지 못했습니다.'}`).join('\n'), '');
   if (!fails.length) return;
-  el.className = 'status err'; el.style.whiteSpace = 'pre-line';
+  el.className = 'status err'; el.style.whiteSpace = 'pre-line'; pin(el, 'err');
   fails.forEach(([, e]) => track('tool_error', { msg: String(e.message || '').slice(0, 80) }));
-  const locked = fails.find(([, e]) => e.locked);
-  if (!locked) return;
+  const go = fails.map(([, e]) => (e.locked ? { to: '/pdf-lock/', text: '비밀번호 풀러 가기', one: true } : e.go)).find(Boolean);
+  if (!go) return;
+  const send = fails.filter(([, e]) => (e.locked ? go.to === '/pdf-lock/' : e.go && e.go.to === go.to)).map(([f]) => f);
   const d = document.createElement('div'), b = document.createElement('button');
-  d.className = 'res-do'; b.type = 'button'; b.textContent = '비밀번호 풀러 가기';
-  b.addEventListener('click', () => sendTo('/pdf-lock/', [locked[0]]));
+  d.className = 'res-do'; b.type = 'button'; b.textContent = go.text;
+  b.addEventListener('click', () => sendTo(go.to, go.one ? send.slice(0, 1) : send));
   d.append(b); el.append(d);
 }
 

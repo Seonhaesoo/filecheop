@@ -1,9 +1,10 @@
 /* 증명사진 규격 맞추기 — 규격 틀 안에서 사진을 끌어 옮기고 확대해 정확한 픽셀로 받는다 */
-import { $, dropzone, loadBitmap, canvasBlob, status, download, fmtBytes, baseName } from './common.js';
+import { $, dropzone, loadBitmap, canvasBlob, status, reveal, download, fmtBytes, baseName } from './common.js';
 
 const sel = $('#preset'), stage = $('#stage'), zoom = $('#zoom'), st = $('#status');
 const g = stage.getContext('2d');
 let src = null, srcName = 'photo', rot = 0, base = null;
+let autoKb = '';
 let cx = 0, cy = 0, z = 1, cover = 1;
 
 function preset() {
@@ -22,9 +23,9 @@ function sizeStage() {
   stage.style.aspectRatio = `${p.w} / ${p.h}`;
   $('#custom-box').hidden = sel.value !== 'custom';
   const kb = sel.selectedOptions[0].dataset.kb; // 용량 상한이 정해진 규격(중국 비자 온라인 40~120KB → 110KB)은 칸을 채워 둔다
-  if (kb) $('#maxkb').value = kb;
+  if (kb) $('#maxkb').value = autoKb = kb; else if ($('#maxkb').value === autoKb) $('#maxkb').value = autoKb = ''; // 앞 규격 때문에 채운 값은 지운다
   const dpi300 = p.mm && Math.abs(p.mm[0] / 25.4 * 300 - p.w) < 3; // 픽셀이 300dpi 인화 크기와 같을 때만 dpi를 적는다(HSK 115×150은 아님)
-  $('#spec').textContent = p.mm ? `${p.mm[0] / 10}×${p.mm[1] / 10}cm · ${p.w}×${p.h}px${dpi300 ? ' (300dpi)' : ''}` : `${p.w}×${p.h}px`;
+  $('#spec').textContent = p.mm ? `${p.mm[0] / 10}×${p.mm[1] / 10}cm · ${p.w}×${p.h}px${dpi300 ? ' (300dpi)' : ''}${sel.selectedOptions[0].dataset.note ? ` · ${sel.selectedOptions[0].dataset.note}` : ''}` : `${p.w}×${p.h}px`;
   if (src) fitCover();
   draw();
 }
@@ -72,6 +73,7 @@ dropzone($('#drop'), $('#file'), async (files) => {
     applyRot();
     status(st, '', '');
     $('#editor').hidden = false;
+    reveal($('#editor'));
   } catch (e) { status(st, e.message, 'err'); }
 });
 
@@ -154,7 +156,7 @@ async function toJpeg(c) {
 async function atLeast(c, b, minKB) {
   const min = (minKB + 2) * 1024; // 경계값에서 걸리지 않게 2KB 여유
   if (!minKB || b.size >= min) return b;
-  b = await canvasBlob(c, 'image/jpeg', 1);
+  b = await withDpi(await canvasBlob(c, 'image/jpeg', 1), preset());
   if (b.size >= min) return b;
   const buf = new Uint8Array(await b.arrayBuffer()), parts = [buf.subarray(0, 2)];
   let need = min - buf.length + 16;
@@ -167,10 +169,19 @@ async function atLeast(c, b, minKB) {
   return new Blob(parts, { type: 'image/jpeg' });
 }
 
+/* 인화 크기가 있는 규격은 파일에 해상도(dpi)도 적는다 — 그림판·접수 사이트가 3.5×4.5cm 로 읽게. 픽셀은 그대로 */
+async function withDpi(b, p) {
+  if (!p.mm) return b;
+  const u = new Uint8Array(await b.arrayBuffer()), d = Math.round(p.w / p.mm[0] * 25.4);
+  if (u[2] !== 0xff || u[3] !== 0xe0 || u[6] !== 0x4a) return b; // JFIF 머리가 없으면 둔다
+  u[13] = 1; u[14] = u[16] = d >> 8; u[15] = u[17] = d & 255;
+  return new Blob([u], { type: 'image/jpeg' });
+}
+
 $('#save').addEventListener('click', async () => {
   if (!src) return;
   try {
-    const p = preset(), c = await render(), b = await atLeast(c, await toJpeg(c), Number(sel.selectedOptions[0].dataset.minkb || 0));
+    const p = preset(), c = await render(), b = await atLeast(c, await withDpi(await toJpeg(c), p), Number(sel.selectedOptions[0].dataset.minkb || 0));
     download(b, `${srcName}_${p.w}x${p.h}.jpg`);
     status(st, `${p.w}×${p.h}px, ${fmtBytes(b.size)} 사진 완료`, 'ok');
   } catch (e) { status(st, e.message, 'err'); }

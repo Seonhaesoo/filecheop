@@ -1,5 +1,5 @@
 /* PDF에 서명·도장 붙이기 — 원본 PDF 위에 투명 PNG를 얹는다(글자는 그대로 남는다) */
-import { $, $$, dropzone, isPdf, openPdf, renderPage, pdflib, loadBitmap, drawTo, canvasBlob, status, download, fmtBytes, baseName } from './common.js';
+import { $, $$, dropzone, isPdf, openPdf, renderPage, pdflib, loadBitmap, drawTo, canvasBlob, status, reveal, download, fmtBytes, baseName } from './common.js';
 import { inkify, sigPad } from './ink.js';
 
 const st = $('#status'), stage = $('#sg-stage'), pv = $('#sg-pv');
@@ -16,8 +16,10 @@ dropzone($('#drop'), $('#file'), async (files) => {
     pdf = await openPdf(f); fname = baseName(f.name); cur = 0; placed = [];
     sizes = [];
     for (let i = 1; i <= pdf.numPages; i++) { const p = await pdf.getPage(i); const v = p.getViewport({ scale: 1 }); sizes.push([v.width, v.height]); }
-    $('#sg-ed').hidden = false; status(st, '', '');
+    $('#sg-ed').hidden = false; $('#padbox').open = !mark;
     await show();
+    reveal($('#sg-ed'));
+    status(st, mark ? '「이 쪽에 찍기」를 누르세요.' : '아래 칸에 서명을 그리거나, 도장 이미지를 고르세요.', '');
   } catch (e) { status(st, e.message, 'err'); }
 });
 
@@ -68,7 +70,11 @@ function setMark(c) {
   mark = { canvas: c, url: c.toDataURL('image/png'), ratio: c.height / c.width };
   $('#mk-pv').src = mark.url; $('#mk-pv').hidden = false;
   $('#put').disabled = false;
-  status(st, '「이 쪽에 찍기」를 누르고 자리를 옮기세요.', '');
+  if (!pdf) return;
+  $('#padbox').open = false;
+  put();
+  reveal(stage);
+  status(st, '끌어서 자리를 옮기고, 파란 점으로 크기를 바꾸세요.', '');
 }
 
 /* 도장·서명 이미지 — PNG 투명이면 그대로, 아니면 종이 배경을 지운다 */
@@ -95,15 +101,16 @@ $('#mkfile').addEventListener('change', async (e) => {
 
 const pad = sigPad($('#pad'), () => ({ color: '#111', width: 3 }));
 $('#pclear').addEventListener('click', () => pad.clear());
-$('#puse').addEventListener('click', () => { const c = pad.result(); if (!c) return status(st, '서명을 먼저 그리세요.', 'err'); setMark(c); $('#padbox').open = false; });
+$('#puse').addEventListener('click', () => { const c = pad.result(); if (!c) return status(st, '서명을 먼저 그리세요.', 'err'); setMark(c); });
 
-$('#put').addEventListener('click', () => {
+$('#put').addEventListener('click', put);
+function put() {
   if (!mark || !pdf) return;
   const [W, H] = sizes[cur];
   const w = Math.min(0.3, 120 / W * (mark.ratio > 0.8 ? 0.8 : 1.4));
   placed.push({ page: cur, x: 0.5 - w / 2, y: 0.5 - (w * W * mark.ratio / H) / 2, w, ratio: mark.ratio, url: mark.url, canvas: mark.canvas });
   drawMarks();
-});
+}
 $('#prev').addEventListener('click', () => { if (cur > 0) { cur--; show(); } });
 $('#next').addEventListener('click', () => { if (cur < pdf.numPages - 1) { cur++; show(); } });
 
@@ -119,7 +126,7 @@ $('#save').addEventListener('click', async () => {
       const img = cache.get(m.url);
       const page = doc.getPage(m.page);
       const rot = ((page.getRotation().angle % 360) + 360) % 360;
-      const mb = page.getMediaBox();
+      const mb = page.getCropBox(); // 화면(pdf.js)도 잘라 낸 뒤의 쪽을 보여 준다
       const [Wv, Hv] = sizes[m.page];
       const bw = m.w * Wv, bh = bw * m.ratio;
       const u = m.x * Wv, v = m.y * Hv + bh;  // 화면에서 이미지 왼쪽 아래

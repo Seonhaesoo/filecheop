@@ -7,6 +7,14 @@ const progress = (label) => (p) => {
   if (p.status === 'progress' && p.total) self.postMessage({ type: 'load', label, file: p.file, loaded: p.loaded, total: p.total });
 };
 
+/* 화질 개선 모델 — 그래픽 장치(WebGPU)를 쓰면 조각 하나에 1초도 안 걸린다. 못 쓰는 기기에서는 느리게라도 돈다 */
+const SR = 'Xenova/swin2SR-lightweight-x2-64';
+async function loadSR(gpu) {
+  const opt = { dtype: 'fp32', progress_callback: progress('화질 개선 모델') };
+  if (gpu) { try { return await pipeline('image-to-image', SR, { ...opt, device: 'webgpu' }); } catch (e) { console.warn(e); } }
+  return pipeline('image-to-image', SR, opt);
+}
+
 self.onmessage = async ({ data }) => {
   try {
     if (data.task === 'asr') {
@@ -24,11 +32,12 @@ self.onmessage = async ({ data }) => {
       self.postMessage({ type: 'end' });
     }
     if (data.task === 'sr') {
-      if (!sr) sr = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { dtype: 'q8', progress_callback: progress('화질 개선 모델') });
+      if (!sr) sr = await loadSR(data.gpu);
       self.postMessage({ type: 'ready' });
       const { tile } = data;
       const img = new RawImage(tile.data, tile.w, tile.h, 4).rgb();
-      const out = await sr(img);
+      let out;
+      try { out = await sr(img); } catch (e) { if (!data.gpu) throw e; console.warn(e); sr = await loadSR(false); out = await sr(img); }
       self.postMessage({ type: 'tile', id: tile.id, w: out.width, h: out.height, ch: out.channels, data: out.data }, [out.data.buffer]);
     }
   } catch (e) {

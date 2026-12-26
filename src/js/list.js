@@ -5,7 +5,18 @@ export const IC = {
   rot: svg('M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5'), del: svg('M6 6l12 12M18 6L6 18'),
 };
 
+/* 파일 이름이 뒤섞여 들어왔을 때만 나오는 「이름순으로」 단추 — 사진1·사진2·사진10 순서 */
+const byName = (a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true });
+export function sortBtn(ul, items, render) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn ghost sm pg-sort'; b.textContent = '이름순으로 놓기'; b.hidden = true;
+  b.addEventListener('click', () => { items.sort(byName); render(); });
+  ul.before(b);
+  return () => { b.hidden = !items.some((x, i) => i && byName(items[i - 1], x) > 0); };
+}
+
 export function listUI(ul, items, sub, after, opts = {}) {
+  const sorted = sortBtn(ul, items, () => render());
   function render() {
     ul.innerHTML = '';
     items.forEach((it, i) => {
@@ -28,6 +39,7 @@ export function listUI(ul, items, sub, after, opts = {}) {
       });
       ul.append(li);
     });
+    sorted();
     after();
   }
   return { render };

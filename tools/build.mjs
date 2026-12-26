@@ -229,7 +229,7 @@ pages.push({
   app: true,
   script: 'photo.js',
   tool: `<div class="frow"><label class="frow-l" for="preset">규격</label><div class="frow-c"><div class="row"><select id="preset">
-<option data-hash="passport" data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.76">여권 3.5×4.5cm</option>
+<option data-hash="passport" data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.76" data-kb="480" data-note="여권은 배경을 지우거나 보정한 사진을 받지 않습니다.">여권 3.5×4.5cm</option>
 <option data-hash="id-card" data-w="413" data-h="531" data-mw="35" data-mh="45" data-head="0.72">주민등록증·운전면허 3.5×4.5cm</option>
 <option data-hash="resume" data-w="354" data-h="472" data-mw="30" data-mh="40" data-head="0.66" selected>반명함(이력서·원서) 3×4cm</option>
 <option data-hash="us-visa" data-w="600" data-h="600" data-mw="51" data-mh="51" data-head="0.6">미국 비자 5×5cm</option>
@@ -274,7 +274,7 @@ ${drop('image/*,.heic,.heif', '사진 선택', 'JPG, PNG, HEIC · 밝은 벽 앞
 <p>「배경 바꾸기 (AI)」는 배경을 흰색·연한 하늘색·연한 회색으로 바꿉니다. 처음 한 번은 모델을 내려받으므로 인터넷 연결이 필요합니다. 바꾼 뒤에는 머리카락 가장자리를 확인하세요.</p>
 <p>「용량 제한」에 KB 숫자를 넣으면 픽셀 크기는 두고 화질만 낮춰 그 아래로 맞춥니다. 배경만 지우려면 <a href="/bg-remove/">사진 배경 지우기</a>를 쓰세요.</p>
 <h2>여권 사진의 기준</h2>
-<p>여권 사진은 얼굴 길이(정수리~턱 3.2~3.6cm), 배경색, 표정, 귀 노출 기준이 까다로워 반려가 잦습니다. 이 도구는 크기만 맞춥니다. 나머지 기준은 외교부 여권 안내에서 확인하세요.</p>
+<p>여권 사진은 얼굴 길이(정수리~턱 3.2~3.6cm), 배경색, 표정, 귀 노출 기준이 까다로워 반려가 잦습니다. 이 도구는 크기만 맞춥니다. 나머지 기준은 <a href="/guide/passport-photo/">여권 사진 규격</a>에 있습니다.</p>
 <h2>인화해서 붙일 때</h2>
 <p>「인화용 10×15cm」는 같은 사진 여러 장을 4×6(10×15cm) 인화지 한 장에 배치한 파일을 만듭니다. 편의점·사진관 인화에 맡긴 뒤 가위로 자르세요. 인화 설정은 「여백 없이」 「원본 크기」로 고르세요.</p>`,
 });
