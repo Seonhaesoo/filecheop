@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 46가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 47가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/sale/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -258,6 +258,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/sale/': ['부동산 매매계약서', '아파트 · 주택 · 토지', '한글 금액과 잔금이 저절로 들어가는 매매계약서'],
   '/math-sheet/': ['구구단표·연산 문제지', '덧셈 · 뺄셈 · 나눗셈', '정답이 붙은 문제지를 새로 뽑아 인쇄'],
   '/birthday-card/': ['생일 축하 카드·메시지', '부모님 · 친구 · 연인', '문구를 골라 케이크·풍선·꽃 카드로'],
   '/form/meal/': ['일주일 식단표', '아침 · 점심 · 저녁', '장 볼 것까지 적는 한 주 식단'],
@@ -436,6 +437,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/sale/': '부동산 매매계약서 부동산계약서 아파트 토지 매매 집 계약서 양식',
   '/math-sheet/': '구구단 구구단표 곱셈 덧셈 뺄셈 나눗셈 연산 수학 문제지 학습지 초등',
   '/birthday-card/': '생일카드 생일축하 메시지 문구 생신 축하 카드 인사말 편지',
   '/form/meal/': '식단표 주간식단표 일주일식단표 다이어트 가정 어린이집 메뉴',

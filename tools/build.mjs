@@ -193,7 +193,7 @@ ${season()}</section>
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
 <tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
 <tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
-<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 46가지</a></td></tr>
+<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 47가지</a></td></tr>
 <tr><td>한글 프로그램 없이 hwp를 고치거나 워드로 넘겨야 할 때</td><td><a href="/hwp-word/">한글 ↔ 워드 변환</a></td></tr>
 <tr><td>새해 인사를 카톡으로 보낼 때</td><td><a href="/new-year-card/">연하장 만들기</a></td></tr>
 <tr><td>당첨자, 당번, 점심 메뉴를 정할 때</td><td><a href="/draw/">추첨기</a>, <a href="/roulette/">돌림판</a>, <a href="/ladder/">사다리타기</a></td></tr>
