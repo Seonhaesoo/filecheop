@@ -61,6 +61,29 @@ export const CATS = [
 <p>검게 칠한 부분은 그림 자체를 덮어써서 받은 사람이 되돌릴 수 없습니다. 보내기 전에 결과 파일을 열어 확인하세요.</p>`,
   },
   {
+    id: 'form', path: '/tools/forms/', name: '서류 양식', nav: '양식',
+    blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
+    title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
+    h1: '서류 양식',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 견적서 등 17가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
+    tools: ['/form/resignation/', '/form/resume/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/'],
+    body: `<h2>상황별 양식</h2>
+<div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
+<tr><td>회사를 그만둘 때</td><td><a href="/form/resignation/">사직서</a>, 나온 뒤에는 <a href="/form/career/">경력증명서</a></td></tr>
+<tr><td>프리랜서 일이 끝났을 때</td><td><a href="/form/dismissal/">해촉증명서</a></td></tr>
+<tr><td>사람을 뽑을 때</td><td><a href="/form/labor/">근로계약서</a>, 월급날에는 <a href="/form/payslip/">급여명세서</a></td></tr>
+<tr><td>돈을 빌려주거나 못 받았을 때</td><td><a href="/form/loan/">차용증</a>, <a href="/form/notice/">내용증명</a></td></tr>
+<tr><td>물건을 팔 때</td><td><a href="/form/quote/">견적서</a>, 넘길 때 <a href="/form/statement/">거래명세서</a></td></tr>
+<tr><td>다툼을 끝낼 때</td><td><a href="/form/settlement/">합의서</a>, 법원에는 <a href="/form/petition/">탄원서</a></td></tr>
+<tr><td>다른 사람이 대신 갈 때</td><td><a href="/form/proxy/">위임장</a></td></tr>
+</table></div>
+<h2>어떤 파일로 저장할까</h2>
+<p>그대로 인쇄하거나 메일로 보낼 거라면 PDF, 문장을 더 고칠 거라면 워드나 한글을 고르세요. 한글 파일은 hwpx 형식이라 한글 2014 이후 버전에서 열립니다. 휴대폰에서는 PDF가 가장 잘 열립니다.</p>
+<h2>적은 내용은 어디로 가나</h2>
+<p>이름과 주소, 금액은 이 화면 안에서만 쓰이고 서버로 보내지 않습니다. 저장해 두지도 않으니 창을 닫으면 사라집니다. 고칠 일이 있으면 워드나 한글 파일로도 하나 받아 두세요.</p>`,
+  },
+  {
     id: 'photo', path: '/tools/photo/', name: '사진', nav: '사진',
     blurb: '규격·형식 변환·자르기·보정·가리기',
     title: '사진 도구 모음 (증명사진·HEIC 변환·자르기·크기 바꾸기)',
@@ -209,6 +232,23 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/resignation/': ['사직서 양식', 'PDF · 워드 · 한글', '사유를 골라 넣고 바로 저장'],
+  '/form/resume/': ['이력서 양식', '사진 넣기 · 한 장', '알바·신입용 한 장짜리 이력서'],
+  '/form/loan/': ['차용증 양식', '한글 금액 · 이자', '빌린 돈과 갚는 날을 적은 차용증'],
+  '/form/employment/': ['재직증명서 양식', 'PDF · 워드 · 한글', '회사가 직원에게 떼어 주는 증명서'],
+  '/form/career/': ['경력증명서 양식', '근무 기간 자동 계산', '그만둔 직원의 일한 기간과 맡은 일'],
+  '/form/dismissal/': ['해촉증명서 양식', '프리랜서 · 건강보험료', '프리랜서 일이 끝났음을 증명'],
+  '/form/proxy/': ['위임장 양식', '위임인 · 대리인', '다른 사람에게 일을 맡길 때'],
+  '/form/labor/': ['근로계약서 양식', '알바 · 2027 최저임금', '알바·직원 근로계약서'],
+  '/form/quote/': ['견적서 양식', '부가세 자동 계산', '품목만 넣으면 세액과 합계까지'],
+  '/form/statement/': ['거래명세서 양식', '미수금 계산', '물건과 함께 보내는 거래명세서'],
+  '/form/notice/': ['내용증명 양식', '예시 · 보내는 법', '돈·계약 문제를 글로 알릴 때'],
+  '/form/settlement/': ['합의서 양식', '합의금 · 갑과 을', '있었던 일과 합의금을 적은 합의서'],
+  '/form/petition/': ['탄원서 양식', '예시 · 쓰는 법', '법원·경찰서에 내는 탄원서'],
+  '/form/incident/': ['경위서·시말서 양식', '둘 중 골라 쓰기', '있었던 일과 재발 방지를 적는 글'],
+  '/form/payslip/': ['급여명세서 양식', '합계 · 실지급액', '지급·공제 합계를 계산한 명세서'],
+  '/form/expense/': ['지출결의서 양식', '결재 칸 · 합계', '쓴 돈을 정리해 결재 올리기'],
+  '/form/minutes/': ['회의록 양식', '안건 · 할 일', '결정 사항과 할 일까지 한 장에'],
   '/hwp-pdf/': ['HWP를 PDF로', 'PDF · JPG · HWPX', '한글 문서를 한글 프로그램 없이 PDF·사진으로'],
   '/egg/': ['EGG·ALZ 압축 풀기', '알집 없이', '알집으로 만든 egg·alz 파일을 설치 없이 풀기'],
   '/kakao-chat/': ['카톡 대화 PDF·엑셀로', '내보낸 대화 정리', '카카오톡 대화 내보내기 파일을 읽기 좋은 PDF·엑셀로'],
@@ -305,6 +345,23 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/resignation/': '사직서 양식 사직원 퇴사 퇴직원',
+  '/form/resume/': '이력서 양식 서식 알바이력서 자기소개서 무료이력서',
+  '/form/loan/': '차용증 양식 쓰는법 금전 차용 돈 빌려주기 이자',
+  '/form/employment/': '재직증명서 양식 은행 제출',
+  '/form/career/': '경력증명서 양식 퇴직증명서',
+  '/form/dismissal/': '해촉증명서 프리랜서 건강보험 조정 3.3',
+  '/form/proxy/': '위임장 양식 대리인 위임',
+  '/form/labor/': '근로계약서 양식 알바 표준근로계약서 단시간',
+  '/form/quote/': '견적서 양식 견적 부가세',
+  '/form/statement/': '거래명세서 양식 거래명세표 납품서',
+  '/form/notice/': '내용증명 양식 작성 우체국 쓰는법',
+  '/form/settlement/': '합의서 양식 합의금 각서',
+  '/form/petition/': '탄원서 양식 엄벌탄원서 선처',
+  '/form/incident/': '경위서 시말서 양식 사유서 반성문',
+  '/form/payslip/': '급여명세서 임금명세서 양식 월급',
+  '/form/expense/': '지출결의서 양식 품의서 경비',
+  '/form/minutes/': '회의록 양식 회의 정리',
   '/hwp-pdf/': 'hwp pdf 변환 한글 파일 pdf 한글 jpg hwpx 변환 한글 없이',
   '/egg/': 'egg 파일 풀기 alz 알집 압축 해제 알집 없이 맥 아이폰',
   '/kakao-chat/': '카톡 대화 내보내기 pdf 엑셀 카카오톡 대화 저장 출력 증거',
