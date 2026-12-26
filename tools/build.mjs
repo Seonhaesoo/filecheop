@@ -69,12 +69,14 @@ ${toolList(c.tools, { search: true })}
 /* 첫 화면: 자주 찾는 도구 — 이름 + 한 줄 설명 타일 */
 const popTiles = () => `<ul class="pop">${POPULAR.map((p) => `<li><a href="${p}"><b>${TOOLS[p][0]}</b><span>${TOOLS[p][2]}</span></a></li>`).join('')}</ul>`;
 /* 도구 쪽 아래: 같은 묶음의 다른 도구 — 묶음 순서(많이 쓰는 것부터)대로 여섯 개 */
+/* 많이 쓰는 셋 + 목록에서 바로 뒤 여섯 — 어느 쪽이든 들어오는 링크가 고르게 생긴다 */
+const near = (all, p, others) => { const i = all.indexOf(p), next = [...all.slice(i + 1), ...all.slice(0, i)]; return [...new Set([...others.slice(0, 3), ...next])].slice(0, 9); };
 const relatedHtml = (p) => {
   const c = CAT_OF[p];
   if (!c) return '';
   const others = c.tools.filter((x) => x !== p);
   return `<nav class="rel" aria-label="같은 묶음 도구">${catHead(`${c.name} 도구`, '', [c.path, `${c.tools.length}개 전체`])}
-${toolList(others.slice(0, 6))}
+${toolList(near(c.tools, p, others))}
 </nav>`;
 };
 
@@ -418,7 +420,10 @@ pages.push({
 
 /* 제출처별 안내 */
 pages.push({ ...GUIDE_INDEX, body: `<ul class="index full">${GUIDES.map((g) => `<li><a href="${g.path}"><span class="ix-t">${g.h1}</span><span class="ix-d">${g.desc}</span></a></li>`).join('')}</ul>` });
-for (const g of GUIDES) pages.push({ ...g, body: `${g.body}\n<p class="glink"><a href="/guide/">제출처별 규격 모두 보기</a></p>` });
+GUIDES.forEach((g) => {
+  const isPhoto = (x) => /photo/.test(x.path), same = GUIDES.filter((x) => isPhoto(x) === isPhoto(g)), k = same.indexOf(g), next = [...same.slice(k + 1), ...same.slice(0, k)].slice(0, 5);
+  pages.push({ ...g, body: `${g.body}\n<h2>다른 곳에 낼 때</h2>\n<ul class="glist">${next.map((x) => `<li><a href="${x.path}">${x.h1}</a></li>`).join('')}</ul>\n<p class="glink"><a href="/guide/">제출처별 규격 모두 보기</a></p>` });
+});
 
 /* 목표 용량 쪽 — 용량 줄이기 도구를 그 숫자로 맞춰 둔다(compress.js 가 body data-kb 를 읽는다) */
 {
