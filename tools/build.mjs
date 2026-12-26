@@ -69,7 +69,9 @@ ${toolList(others.slice(0, 6))}
 };
 
 const NOTE = '<p class="note">파일은 이 기기 밖으로 나가지 않습니다. <a href="/about/#check">직접 확인하는 법</a></p>';
-const BANNER = `<aside class="cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){if(!window.PartnersCoupang)return;var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"${SITE.subId}","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 영역은 쿠팡 파트너스 활동의 일환이며, 이에 따라 파일첩이 일정액의 수수료를 받습니다.</p></aside>`;
+/* 광고 차례(2026-12-26) — 한 번 들어올 때 쿠팡과 네이버 쇼핑 중 하나만. 네이버 차례면 쿠팡은 부르지 않고 nshop.js 가 첫 배너 자리에 한 칸 그린다. 시험: ?ad=n / ?ad=c */
+const AD_TURN = '<script>(function(w,d){var later=[],wait=[],turn=/[?&]ad=([nc])/.exec(location.search);w.__adN=turn?turn[1]===\'n\':Math.random()<.5;w.__cpLater=function(f){later.push(f)};w.__cpRun=function(){w.__adN=false;while(later.length)later.shift()()};function g(cb){if(w.PartnersCoupang)return cb();wait.push(cb);if(wait.length>1)return;var s=d.createElement(\'script\');s.src=\'https://ads-partners.coupang.com/g.js\';s.onload=function(){while(wait.length)wait.shift()()};d.head.appendChild(s)}w.__cpSlot=function(sub){var slot=d.currentScript.parentNode,box=slot.parentNode;function go(){box.style.display=\'\';g(function(){new w.PartnersCoupang.G({id:1019568,trackingCode:"AF3659962",subId:sub,template:"carousel",width:String(Math.min(680,Math.max(280,slot.clientWidth||680))),height:"200",container:slot})})}if(w.__adN){box.style.display=\'none\';later.push(go)}else go()}})(window,document)</script>';
+const BANNER = `<aside class="cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("${SITE.subId}")</script></div><p class="cp-note">이 영역은 쿠팡 파트너스 활동의 일환이며, 이에 따라 파일첩이 일정액의 수수료를 받습니다.</p></aside>`;
 
 /* 문답 — 늘 펼친 줄 목록. 구조화 데이터(FAQPage)는 질문이 셋 이상일 때만 넣는다 */
 function faqBlock(faq) {
@@ -116,6 +118,7 @@ function shell(o) {
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/css/style.css?v=${TODAY}">
 ${lds.map((l) => `<script type="application/ld+json">${JSON.stringify(l)}</script>`).join('\n')}
+${!o.noBanner ? AD_TURN : ''}
 </head>
 <body${o.bodyAttr || ''}${o.app ? ` data-tool="${esc(o.h1)}"` : ''}>
 <header class="top"><div class="wrap"><a class="logo" href="/">${SITE.name}</a><nav class="nav" aria-label="도구 묶음">${CATS.map((c) => `<a href="${c.path}"${c === cur ? ` class="on"${hub ? ' aria-current="page"' : ''}` : ''}>${c.nav}</a>`).join('')}</nav></div></header>
@@ -138,7 +141,8 @@ ${o.noBanner ? '' : BANNER}
 </div></footer>
 ${o.script ? `<script type="module" src="/js/${o.script}?v=${TODAY}"></script>` : ''}
 <script type="module" src="/js/site.js?v=${TODAY}"></script>${o.noBanner ? '' : `
-<script src="/js/cp-stick.js?v=${TODAY}" data-sub="${SITE.subId}" defer></script>`}
+<script src="/js/cp-stick.js?v=${TODAY}" data-sub="${SITE.subId}" defer></script>
+<script src="https://sajucheop.com/js/nshop.js" defer></script>`}
 </body>
 </html>
 `;
