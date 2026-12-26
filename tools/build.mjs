@@ -546,4 +546,10 @@ fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
   const sw = fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace('__VERSION__', ver).replace('__PRECACHE__', JSON.stringify(pre));
   fs.writeFileSync(path.join(DIST, 'sw.js'), sw);
 }
+/* 안쪽 링크가 없는 주소를 가리키면 멈춘다 */
+{
+  const dead = new Set();
+  for (const p of pages) { const f = path.join(DIST, p.path, 'index.html'); if (!fs.existsSync(f)) continue; for (const m of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)/g)) if (!fs.existsSync(path.join(DIST, m[1]))) dead.add(`${p.path} → ${m[1]}`); }
+  if (dead.size) { console.error(`없는 주소로 가는 링크 ${dead.size}개:\n${[...dead].join('\n')}`); process.exit(1); }
+}
 console.log(`빌드 끝: ${pages.length}쪽 → dist/`);
