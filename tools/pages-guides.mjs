@@ -231,16 +231,25 @@ ${src([['큐넷 길라잡이: 사진등록', 'https://www.q-net.or.kr/qnet/html/
   },
   {
     path: '/guide/gosi-photo/',
-    title: '공무원 시험 원서 사진 규격, 국가직 350KB·지방직 100DPI 정리',
+    title: '공무원 시험 원서 사진 규격, 국가직 350KB·지방직 100DPI (2027년 접수일)',
     h1: '공무원 시험 원서 사진 규격',
-    desc: '국가직 원서 사진은 JPG·PNG, 3.5×4.5cm(137×177px) 기준, 350KB 미만입니다. 지방직은 100DPI 이상 3.5×4.5cm, 3개월 이내 촬영입니다.',
-    lead: '국가공무원 채용시스템의 응시원서 제출 안내와 지방자치단체 인터넷원서접수센터의 사진등록 예시·FAQ에서 확인한 기준입니다. 국가직과 지방직은 접수 사이트와 기준이 다릅니다.',
+    desc: '국가직 원서 사진은 JPG·PNG, 3.5×4.5cm(137×177px) 기준, 350KB 미만입니다. 지방직은 100DPI 이상 3.5×4.5cm, 3개월 이내 촬영입니다. 2027년 국가직 9급 원서는 1월 25일부터 29일까지 받습니다.',
+    lead: '국가직과 지방직은 접수 사이트도, 사진 기준도 다릅니다.',
     body: `<h2>국가직 (국가공무원 채용시스템)</h2>
 <div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
 <tr><td>형식</td><td>JPG, PNG</td></tr>
 <tr><td>크기</td><td>3.5×4.5cm, 137×177px 기준</td></tr>
 <tr><td>용량</td><td>350KB 미만 (중증장애인 선발시험은 예외)</td></tr></table></div>
 <p>국가직 원서는 국가공무원 채용시스템(gongmuwon.gosi.kr)에서 받습니다. 촬영 시점 등 나머지 조건은 시험 공고문을 확인하세요.</p>
+<h2>2027년 국가직 원서 접수일</h2>
+<div class="tbl"><table><tr><th>시험</th><th>원서 접수</th><th>필기</th></tr>
+<tr><td>PSAT 심화 (5급)</td><td>1월 18일 ~ 22일</td><td>2월 27일</td></tr>
+<tr><td><b>9급</b></td><td><b>1월 25일 ~ 29일</b></td><td>3월 27일</td></tr>
+<tr><td>5급</td><td>3월 4일 ~ 8일</td><td>7월</td></tr>
+<tr><td>PSAT 기본 (7급)</td><td>5월 17일 ~ 21일</td><td>7월 10일</td></tr>
+<tr><td>7급</td><td>7월 12일 ~ 16일</td><td>-</td></tr></table></div>
+<p>첫날 오전 9시에 열고 마지막 날 오후 6시에 닫습니다. PSAT 원서와 5급·7급 원서는 따로 냅니다. 인사혁신처가 2026년 11월에 미리 알린 날짜라서 1월 초 공고문을 한 번 더 확인하세요.</p>
+<p><b>9급 한국사는 이제 시험 대신 등급으로 냅니다.</b> 한국사능력검정시험 3급 이상이 필요하고, 필기시험 전날까지 발표된 등급만 인정합니다. 한능검 원서 사진은 <a href="/guide/history-exam-photo/">한국사능력검정시험 사진 규격</a>에 정리했습니다.</p>
 <h2>지방직 (지방자치단체 인터넷원서접수센터)</h2>
 <div class="tbl"><table><tr><th>항목</th><th>기준</th></tr>
 <tr><td>크기</td><td>3.5×4.5cm. 증명사진·반명함판 모두 가능</td></tr>
@@ -258,7 +267,7 @@ ${src([['큐넷 길라잡이: 사진등록', 'https://www.q-net.or.kr/qnet/html/
 </ul>
 <h2>사진 고치는 기간 (지방직)</h2>
 <p>결제 전에는 마이페이지의 「접수중인 원서」, 결제 후에는 「접수완료 원서」에서 고칩니다. 결제 후 수정 기간은 시·도마다 다르고, 원서접수 기간이 끝나면 사진을 고칠 수 없습니다. 등록 뒤 마이페이지에서 사진이 제대로 보이는지 확인하세요.</p>
-${src([['국가공무원 채용시스템: 응시원서 제출', 'https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do'], ['지방자치단체 인터넷원서접수센터: 사진등록 예시', 'https://local.gosi.go.kr/klid/regs/photoExample.do'], ['지방자치단체 인터넷원서접수센터: FAQ', 'https://local.gosi.go.kr/klid/qa/faq.do']])}`,
+${src([['국가공무원 채용시스템: 응시원서 제출', 'https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do'], ['지방자치단체 인터넷원서접수센터: 사진등록 예시', 'https://local.gosi.go.kr/klid/regs/photoExample.do'], ['지방자치단체 인터넷원서접수센터: FAQ', 'https://local.gosi.go.kr/klid/qa/faq.do'], ['인사혁신처: 내년도 국가공무원 시험 일정 발표 (2026.11.5)', 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787998'], ['한국세정신문: 2027년 국가직 원서접수 일정', 'https://www.taxtimes.co.kr/news/article.html?no=277612']], '2026년 12월 26일')}`,
   },
   {
     path: '/guide/driver-license-photo/',
