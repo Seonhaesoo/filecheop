@@ -49,5 +49,5 @@ jobs:
       - name: 바깥에서 열리는지 확인 (첫 화면과 도구 몇 쪽)
         run: |
           sleep 15
-          for p in / /tools/etc/ /typing/ /form/handover/ /photo-print/ /excel-calendar/ /wordcloud/ /voice-change/ /sitemap.xml /robots.txt; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://filecheop.com$p"; done
+          for p in / /tools/etc/ /typing/ /form/handover/ /photo-print/ /excel-calendar/ /wordcloud/ /voice-change/ /pdf-viewer/ /shift/ /daily-plan/ /form/trip/ /sitemap.xml /robots.txt; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://filecheop.com$p"; done
         continue-on-error: true

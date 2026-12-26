@@ -14,7 +14,7 @@ export const CATS = [
     h1: 'PDF 도구',
     desc: 'PDF 합치기, 나누기, 용량 줄이기, 페이지 편집, 양식 글자 쓰기, 서명·도장, 비밀번호 도구 모음. 상황별로 쓸 도구를 표로 정리했습니다.',
     lead: 'PDF 합치기·나누기·용량 줄이기와 양식 작성, 서명, 비밀번호 도구를 모았습니다.',
-    tools: ['/compress/', '/pdf-merge/', '/pdf-convert/', '/pdf-split/', '/pdf-edit/', '/pdf-to-jpg/', '/img2pdf/', '/pdf-to-hwp/', '/pdf-to-word/', '/pdf-to-excel/', '/pdf-to-ppt/', '/pdf-write/', '/text-pdf/', '/pdf-sign/', '/pdf-annotate/', '/pdf-number/', '/pdf-lock/', '/pdf-nup/', '/pdf-gray/', '/pdf-crop/', '/pdf-a4/', '/pdf-compare/', '/pdf-text/'],
+    tools: ['/compress/', '/pdf-merge/', '/pdf-convert/', '/pdf-viewer/', '/pdf-split/', '/pdf-edit/', '/pdf-to-jpg/', '/img2pdf/', '/pdf-to-hwp/', '/pdf-to-word/', '/pdf-to-excel/', '/pdf-to-ppt/', '/pdf-write/', '/text-pdf/', '/pdf-sign/', '/pdf-annotate/', '/pdf-number/', '/pdf-lock/', '/pdf-nup/', '/pdf-gray/', '/pdf-crop/', '/pdf-a4/', '/pdf-compare/', '/pdf-text/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>"○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a>. 그래도 크면 <a href="/pdf-split/">PDF 나누기</a></td></tr>
@@ -65,9 +65,9 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 44가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 46가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/'],
+    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -220,7 +220,7 @@ export const CATS = [
     h1: '추첨·시간표 도구',
     desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
     lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
-    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/calendar/', '/typing/', '/paper/', '/device-test/', '/gpa/', '/sticker-board/'],
+    tools: ['/draw/', '/roulette/', '/ladder/', '/ppopgi/', '/timer/', '/timetable/', '/daily-plan/', '/shift/', '/calendar/', '/typing/', '/paper/', '/device-test/', '/gpa/', '/sticker-board/'],
     body: `<h2>무엇으로 뽑을까</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
@@ -258,6 +258,11 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/meal/': ['일주일 식단표', '아침 · 점심 · 저녁', '장 볼 것까지 적는 한 주 식단'],
+  '/form/trip/': ['여행 일정표 양식', '계획표 · 준비물', '날짜별 일정과 돈, 예약 번호를 한 장에'],
+  '/pdf-viewer/': ['PDF 뷰어', '열기 · 찾기 · 인쇄', '설치 없이 바로 열어 보기'],
+  '/shift/': ['교대근무표 만들기', '4조3교대 · 4조2교대', '근무 순서만 넣으면 열두 달 표'],
+  '/daily-plan/': ['생활계획표 만들기', '방학 · 24시간 원형', '동그란 하루 계획표를 색칠해 인쇄'],
   '/excel-calendar/': ['2027년 엑셀 달력', '공휴일 · 일정 입력', '달마다 한 시트, 일정이 저절로 보임'],
   '/wordcloud/': ['워드클라우드 만들기', '한글 조사 떼고 세기', '자주 나온 낱말을 한 장 그림으로'],
   '/voice-change/': ['음성 변조', '높게 · 낮게 · 로봇', '녹음한 목소리를 다르게 바꾸기'],
@@ -429,6 +434,11 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/meal/': '식단표 주간식단표 일주일식단표 다이어트 가정 어린이집 메뉴',
+  '/form/trip/': '여행일정표 여행계획표 여행 계획 준비물 스케줄',
+  '/pdf-viewer/': 'pdf 뷰어 보기 열기 리더 뷰어 다운로드',
+  '/shift/': '교대근무표 4조3교대 4조2교대 3조2교대 근무표 스케줄표 교대 달력',
+  '/daily-plan/': '생활계획표 방학계획표 하루 계획표 원형 일과표',
   '/excel-calendar/': '엑셀 달력 2027 엑셀달력 만들기 캘린더 일정표 xlsx 월간',
   '/wordcloud/': '워드클라우드 단어구름 낱말 빈도 텍스트 분석 태그',
   '/voice-change/': '음성변조 목소리 변조 변환 보이스체인저 로봇 목소리',

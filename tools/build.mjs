@@ -30,6 +30,7 @@ import morePages24 from './pages-more24.mjs';
 import morePages25 from './pages-more25.mjs';
 import morePages26 from './pages-more26.mjs';
 import morePages27 from './pages-more27.mjs';
+import morePages28 from './pages-more28.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
@@ -187,7 +188,7 @@ pages.push({
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
 <tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
 <tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
-<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 44가지</a></td></tr>
+<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 46가지</a></td></tr>
 <tr><td>한글 프로그램 없이 hwp를 고치거나 워드로 넘겨야 할 때</td><td><a href="/hwp-word/">한글 ↔ 워드 변환</a></td></tr>
 <tr><td>새해 인사를 카톡으로 보낼 때</td><td><a href="/new-year-card/">연하장 만들기</a></td></tr>
 <tr><td>당첨자, 당번, 점심 메뉴를 정할 때</td><td><a href="/draw/">추첨기</a>, <a href="/roulette/">돌림판</a>, <a href="/ladder/">사다리타기</a></td></tr>
@@ -468,7 +469,23 @@ GUIDES.forEach((g) => {
   })));
 }
 
-pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }));
+pages.splice(pages.findIndex((p) => p.path === '/about/'), 0, ...morePages({ drop, SITE }), ...morePages2({ drop, SITE }), ...morePages3({ drop, SITE }), ...morePages4({ drop, SITE }), ...morePages5(), ...morePages6({ drop }), ...morePages7({ drop }), ...morePages8({ drop }), ...morePages9({ drop }), ...morePages10({ drop }), ...morePages11({ drop }), ...morePages12({ drop }), ...morePages13({ drop }), ...morePages14({ drop }), ...morePages15({ drop }), ...morePages16({ drop }), ...morePages17(), ...morePages18({ drop }), ...morePages19(), ...morePages20({ drop }), ...morePages21({ drop }), ...morePages22(), ...morePages23({ drop }), ...morePages24({ drop }), ...morePages25({ drop }), ...morePages26(), ...morePages27({ drop }), ...morePages28({ drop }));
+/* 생활계획표 — 시간표 도구를 동그란 계획표로 열어 둔 쪽 */
+{
+  const i = pages.findIndex((p) => p.path === '/timetable/'), base = pages[i];
+  pages.splice(i + 1, 0, { ...base, path: '/daily-plan/', title: '생활계획표 만들기, 방학 계획표 양식 원형 24시간 인쇄', h1: '생활계획표 만들기',
+    desc: '방학 숙제로 내는 동그란 생활계획표를 만듭니다. 시작 시각과 할 일만 적으면 24시간 원에 저절로 나뉘고, 색을 칠하거나 흑백으로 비워 A4 PDF로 인쇄합니다.',
+    lead: '시각과 할 일을 적으세요. 다음 일이 시작될 때까지 한 조각이 됩니다.',
+    tool: base.tool.replace('value="school" checked', 'value="school"').replace('value="day"', 'value="day" checked'),
+    body: `<h2>나이에 맞는 하루</h2>
+<div class="tbl"><table><thead><tr><th scope="col">누구</th><th scope="col">먼저 넣을 것</th><th scope="col">공부 한 번</th></tr></thead><tbody><tr><td>초등 1~2학년</td><td>자는 시간, 밥, 바깥 놀이</td><td>20분쯤</td></tr><tr><td>초등 3~6학년</td><td>자는 시간, 학원, 책 읽기</td><td>30~40분</td></tr><tr><td>중·고등학생</td><td>자는 시간, 학원, 쉬는 날</td><td>50분, 10분 쉬기</td></tr><tr><td>어른</td><td>자는 시간, 오가는 시간, 집안일</td><td>한 가지만</td></tr></tbody></table></div>
+<h2>지킬 수 있게 짜기</h2>
+<ol><li>어제 하루를 그대로 적어 봅니다. 바꿀 곳이 보입니다</li><li>한 번에 하나만 바꿉니다. 이번 주는 자는 시간, 다음 주는 책 읽기</li><li>「공부」보다 「수학 문제집 두 쪽」처럼 끝이 보이게 적습니다</li><li>아무것도 안 하는 시간을 한 조각 남깁니다</li></ol>
+<h2>숙제로 낼 때</h2>
+<p>손으로 색칠하라고 했다면 「색 칠하기」를 끄고 인쇄하세요. 글씨까지 직접 써야 하면 「칸 비우기」 뒤 시각만 적습니다. 지킨 날마다 <a href="/sticker-board/">칭찬스티커판</a>에 하나씩 붙이면 오래갑니다. 요일마다 다른 계획은 <a href="/timetable/">주간 계획표</a>가 맞습니다.</p>`,
+    faq: [['다음 날로 넘어가는 잠은 어떻게 적나요?', '「22:00 잠」만 적으면 다음 날 첫 일까지 저절로 이어집니다.'], ['조각이 좁아 글씨가 작습니다.', '30분보다 짧은 일은 앞뒤 일과 묶어 「씻고 아침」처럼 한 조각으로 만드세요.'], ['적은 계획은 남아 있나요?', '같은 기기, 같은 브라우저에서는 다시 열어도 남아 있습니다.']] });
+}
+
 
 /* ───── 쓰기 ───── */
 fs.rmSync(DIST, { recursive: true, force: true });

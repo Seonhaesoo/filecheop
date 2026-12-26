@@ -11,7 +11,7 @@ const SET = {
   week: { days: 7, rows: Array.from({ length: 15 }, (_, i) => `${7 + i}:00`), cells: [], title: '주간 계획표' },
   day: { list: [['07:00', '일어나기·아침'], ['08:30', '학교'], ['15:00', '학원'], ['17:00', '숙제'], ['18:30', '저녁'], ['19:30', '자유 시간'], ['21:00', '책 읽기'], ['22:00', '잠']], title: '생활계획표' },
 };
-let kind = 'school', all = {}; try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { all = {}; }
+let kind = $$('input[name=ttk]').find((r) => r.checked)?.value || 'school', all = {}; try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { all = {}; }
 const cur = () => (all[kind] ||= structuredClone(SET[kind]));
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (_) { /* 저장 막힘 */ } };
 const colors = (names) => { const m = new Map(); for (const n of names) if (n && !m.has(n)) m.set(n, PAL[m.size % PAL.length]); return m; };
