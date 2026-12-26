@@ -20,6 +20,34 @@ async function loadFont() {
   await ff.load(); document.fonts.add(ff);
 }
 
+/* ── 같은 글자로 채우기 / 라벨지 고르기 ── */
+const same = () => $$('input[name=lbmode]').find((r) => r.checked).value === 'same';
+async function setMode() {
+  const s = same();
+  for (const e of $$('.lb-list')) e.hidden = s;
+  for (const e of $$('.lb-only')) e.hidden = !s;
+  $('#lb-fs').value = s ? '28' : '12';
+  $$('input[name=lbalign]').find((r) => r.value === (s ? 'center' : 'left')).checked = true;
+  $('#lb-sheet').closest('.opts').hidden = s || !wb || wb.SheetNames.length < 2;
+  page = 0;
+  if (!s) { $('#lb-ed').hidden = !rows.length; status(st, '', ''); if (rows.length) update(); return; }
+  try {
+    await loadFont();
+    if (!same()) return;
+    $('#lb-ed').hidden = false; status(st, '', ''); update();
+  } catch (e) { status(st, e.message || '글꼴을 받지 못했습니다.', 'err'); }
+}
+$$('input[name=lbmode]').forEach((r) => r.addEventListener('change', setMode));
+$('#lb-same').addEventListener('input', () => update());
+$('#lb-pre').addEventListener('change', () => {
+  if (!$('#lb-pre').value) { $('#lb-dim').open = true; return; }
+  const [c, r, w, h, gx] = $('#lb-pre').value.split(',').map(Number), f1 = (x) => Math.max(0, Math.round(x * 10) / 10);
+  const V = { cols: c, rows: r, w, h, gx, gy: 0, top: f1((297 - r * h) / 2), left: f1((210 - c * w - (c - 1) * gx) / 2), start: 1 };
+  for (const k in V) $('#lb-' + k).value = V[k];
+  page = 0;
+});
+$('#lb-dim').addEventListener('input', (e) => { if (e.target.id !== 'lb-start') $('#lb-pre').value = ''; });
+
 /* ── 명단 읽기 ── */
 dropzone($('#drop'), $('#file'), async (files) => {
   const f = files[0];
@@ -151,6 +179,11 @@ function fit(lines, maxW, maxH, maxS) {
 }
 
 function labels() {
+  if (same()) {
+    const ls = $('#lb-same').value.split('\n').map((l) => l.trim()).filter(Boolean), L = layout();
+    if (!ls.length || L.err) return [];
+    return Array(Math.min(MAXN, L.per * Math.min(50, Math.max(1, Math.round(n('lb-pages')) || 1)) - L.start + 1)).fill(ls);
+  }
   const cols = [1, 2, 3, 4].map((k) => { const v = $('#lb-c' + k).value; return { c: v === '' ? -1 : +v, sfx: $('#lb-s' + k).value.trim() }; });
   const out = [];
   for (const r of rows.slice(1)) {
@@ -178,7 +211,7 @@ function compute() {
     items.push({ pg, x, y, f });
   });
   const pages = list.length ? Math.floor((L.start - 1 + list.length - 1) / L.per) + 1 : 1;
-  return { L, items, pages, count: list.length, shrunk, over, center, padX, padY, wPt, hPt, truncated: rows.length - 1 > MAXN };
+  return { L, items, pages, count: list.length, shrunk, over, center, padX, padY, wPt, hPt, truncated: !same() && rows.length - 1 > MAXN };
 }
 
 /* 한 라벨의 줄 자리 — 칸 가운데에 세로로 모은다. 반환: [글, x(왼쪽 pt), 바닥선 y(위에서 pt)] */
@@ -195,13 +228,13 @@ function placeLines(it, P) {
 function update() {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    if (!rows.length) return;
+    if (!rows.length && !same()) return;
     plan = compute();
     if (plan.err) { $('#lb-info').textContent = ''; $('#lb-go').disabled = true; status(st, plan.err, 'err'); return; }
     $('#lb-go').disabled = !plan.count;
     if (page >= plan.pages) page = plan.pages - 1;
     const P = plan;
-    $('#lb-info').textContent = `${P.count.toLocaleString()}명 · 쪽당 ${P.L.per}칸 · ${P.pages}쪽${P.L.start > 1 ? ` · 첫 쪽은 ${P.L.start}번 칸부터` : ''}${P.shrunk ? ` · 글자를 줄인 라벨 ${P.shrunk}개` : ''}${P.over ? ` · 칸을 넘는 라벨 ${P.over}개` : ''}${P.truncated ? ` · 앞 ${MAXN.toLocaleString()}명만` : ''}`;
+    $('#lb-info').textContent = `${P.count.toLocaleString()}${same() ? '칸' : '명'} · 쪽당 ${P.L.per}칸 · ${P.pages}쪽${P.L.start > 1 ? ` · 첫 쪽은 ${P.L.start}번 칸부터` : ''}${P.shrunk ? ` · 글자를 줄인 라벨 ${P.shrunk}개` : ''}${P.over ? ` · 칸을 넘는 라벨 ${P.over}개` : ''}${P.truncated ? ` · 앞 ${MAXN.toLocaleString()}명만` : ''}`;
     if (st.classList.contains('err')) status(st, '', '');
     draw();
   }, 80);
@@ -243,7 +276,7 @@ $('#lb-go').addEventListener('click', async () => {
   clearTimeout(timer);
   plan = compute();
   if (plan.err) return status(st, plan.err, 'err');
-  if (!plan.count) return status(st, '찍을 내용이 없습니다. 찍을 칸을 고르세요.', 'err');
+  if (!plan.count) return status(st, same() ? '채울 글자를 적으세요.' : '찍을 내용이 없습니다. 찍을 칸을 고르세요.', 'err');
   const btn = $('#lb-go');
   btn.disabled = true;
   try {
@@ -272,7 +305,7 @@ $('#lb-go').addEventListener('click', async () => {
     }
     const blob = new Blob([await doc.save({ useObjectStreams: true })], { type: 'application/pdf' });
     download(blob, '라벨.pdf');
-    status(st, `완료: 라벨.pdf · ${plan.count.toLocaleString()}명 · ${plan.pages}쪽 · ${fmtBytes(blob.size)}. 인쇄할 때 「실제 크기(100%)」를 고르세요.`, 'ok');
+    status(st, `완료: 라벨.pdf · ${plan.count.toLocaleString()}${same() ? '칸' : '명'} · ${plan.pages}쪽 · ${fmtBytes(blob.size)}. 인쇄할 때 「실제 크기(100%)」를 고르세요.`, 'ok');
   } catch (e) { console.error(e); status(st, e.message && /[가-힣]/.test(e.message) ? e.message : 'PDF를 만들지 못했습니다.', 'err'); }
   btn.disabled = false;
 });

@@ -1,5 +1,6 @@
 /* 열두째 묶음 — PDF 쪽 크기 A4로, 글을 PDF로, 엑셀 표를 사진으로, 연락처 엑셀 ↔ 휴대폰, 주소 라벨 인쇄 */
 export default function morePages11({ drop }) {
+  const PRE = [['5,13,38.1,21.2,2.5', '65칸 · 38.1×21.2mm · 바코드·이름표'], ['3,8,63.5,33.9,2.5', '24칸 · 63.5×33.9mm · 주소'], ['3,7,63.5,38.1,2.5', '21칸 · 63.5×38.1mm · 주소'], ['3,6,63.5,46.6,2.5', '18칸 · 63.5×46.6mm · 주소'], ['2,8,99.1,33.9,2.5', '16칸 · 99.1×33.9mm · 주소'], ['2,7,99.1,38.1,2.5', '14칸 · 99.1×38.1mm · 주소'], ['2,6,99.1,42.3,2.5', '12칸 · 99.1×42.3mm · 주소'], ['2,5,99.1,57,2.5', '10칸 · 99.1×57mm · 택배'], ['2,4,99.1,67.7,2.5', '8칸 · 99.1×67.7mm · 택배'], ['2,2,99.1,139,2.5', '4칸 · 99.1×139mm · 큰 스티커'], ['1,1,210,297,0', '1칸 · 210×297mm · 전체']];
   const radios = (name, list, on) => `<div class="radios">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
   const pgnav = '<div class="pgnav" id="pgnav" hidden><button type="button" class="btn ghost sm" id="prev">이전</button><span class="spec" id="pgno"></span><button type="button" class="btn ghost sm" id="next">다음</button></div>';
   const opt = (list, on) => list.map(([v, t]) => `<option value="${v}"${v === on ? ' selected' : ''}>${t}</option>`).join('');
@@ -207,38 +208,47 @@ ${drop('.xlsx,.xls,.csv,.vcf,text/vcard,text/x-vcard', '파일 선택', 'xlsx, c
     },
     {
       path: '/label/',
-      title: '라벨지 인쇄, 엑셀 명단으로 주소 라벨 만들기 (A4 PDF)',
-      h1: '주소 라벨 인쇄',
-      desc: '엑셀 명단의 우편번호·주소·이름을 A4 라벨지 칸에 맞춰 PDF로 만듭니다. 칸 수와 크기를 mm로 넣어 가지고 있는 라벨지에 맞추고, 이미 쓴 칸은 건너뜁니다.',
-      lead: '명단 엑셀을 넣거나 표를 붙여 넣고 라벨지 치수를 맞추세요.',
+      title: '라벨지 인쇄·스티커 라벨 만들기, 엑셀 명단 주소 라벨 (A4 PDF)',
+      h1: '라벨지 인쇄',
+      desc: 'A4 라벨지 칸에 맞춰 스티커와 주소 라벨을 PDF로 만듭니다. 21칸·24칸·65칸 등에서 고르고, 같은 글자로 모두 채우거나 엑셀 명단의 주소를 칸마다 다르게 찍습니다. 이미 쓴 칸은 건너뜁니다.',
+      lead: '이름표나 제품 스티커는 「같은 글자로」, 주소는 「명단으로」 만듭니다. 폼텍 같은 A4 라벨지에 씁니다.',
       app: true, script: 'label.js',
-      tool: `${drop('.xlsx,.xls,.csv', '엑셀 파일 선택', 'xlsx, xls, csv · 첫 줄은 제목 줄', false)}
-<div class="frow"><span class="frow-l">붙여넣기</span><div class="frow-c"><textarea id="lb-paste" class="ta lb-ta" rows="4" placeholder="엑셀에서 제목 줄부터 표를 복사해 여기에 붙여 넣어도 됩니다" spellcheck="false"></textarea></div></div>
+      tool: `<div class="frow"><span class="frow-l">만들기</span><div class="frow-c">${radios('lbmode', [['list', '명단으로 (칸마다 다르게)'], ['same', '같은 글자로 채우기']], 'list')}</div></div>
+<div class="lb-list">${drop('.xlsx,.xls,.csv', '엑셀 파일 선택', 'xlsx, xls, csv · 첫 줄은 제목 줄', false)}</div>
+<div class="frow lb-only" hidden><span class="frow-l">글자</span><div class="frow-c"><textarea id="lb-same" class="ta lb-ta" rows="3" maxlength="200" aria-label="칸마다 찍을 글자">김하늘
+2학년 3반</textarea></div></div>
+<div class="frow lb-list"><span class="frow-l">붙여넣기</span><div class="frow-c"><textarea id="lb-paste" class="ta lb-ta" rows="4" placeholder="엑셀에서 제목 줄부터 표를 복사해 여기에 붙여 넣어도 됩니다" spellcheck="false"></textarea></div></div>
 <p class="status" id="status" hidden></p>
 <div id="lb-ed" hidden>
 <div class="ed2">
 <div class="ed2-pv"><canvas id="lb-pv" class="pv lb-pv"></canvas>${pgnav}<p class="spec" id="lb-info"></p></div>
 <div class="ctl">
-<div class="opts" style="margin:0"><label>시트<select id="lb-sheet"></select></label></div>
-<div class="fld"><span class="lbl">찍을 칸 (위에서부터)</span>${[1, 2, 3, 4].map(line).join('')}</div>
+<label class="lb-prel">라벨지<select id="lb-pre">${opt([...PRE, ['', '직접 치수 넣기']], '2,8,99.1,33.9,2.5')}</select></label>
+<div class="opts" style="margin:0" hidden><label>시트<select id="lb-sheet"></select></label></div>
+<div class="opts lb-only" style="margin:0" hidden><label>몇 장<input id="lb-pages" type="number" min="1" max="50" step="1" value="1" inputmode="numeric"></label></div>
+<div class="fld lb-list"><span class="lbl">찍을 칸 (위에서부터)</span>${[1, 2, 3, 4].map(line).join('')}</div>
 <div class="fld"><span class="lbl">정렬</span>${radios('lbalign', [['left', '왼쪽'], ['center', '가운데']], 'left')}</div>
-<div class="opts" style="margin:0"><label>최대 글자 크기<select id="lb-fs">${opt([['9', '9pt'], ['10', '10pt'], ['11', '11pt'], ['12', '12pt'], ['14', '14pt'], ['16', '16pt']], '12')}</select></label></div>
+<div class="opts" style="margin:0"><label>최대 글자 크기<select id="lb-fs">${opt([['9', '9pt'], ['10', '10pt'], ['11', '11pt'], ['12', '12pt'], ['14', '14pt'], ['16', '16pt'], ['20', '20pt'], ['28', '28pt'], ['40', '40pt'], ['72', '72pt']], '12')}</select></label></div>
 <label><input id="lb-border" type="checkbox"> 칸 테두리 그리기 (시험 인쇄용)</label>
 </div></div>
-<div class="opts lb-dim">
+<details id="lb-dim"><summary>치수 맞추기 · 쓰다 남은 라벨지</summary><div class="opts lb-dim">
 ${num('lb-cols', '칸 수(열)', 2, '1', '1')}${num('lb-rows', '줄 수(행)', 8, '1', '1')}
 ${num('lb-top', '위 여백 mm', 12.9)}${num('lb-left', '왼쪽 여백 mm', 4.6)}
 ${num('lb-w', '칸 가로 mm', 99.1)}${num('lb-h', '칸 세로 mm', 33.9)}
 ${num('lb-gx', '가로 간격 mm', 2.5)}${num('lb-gy', '세로 간격 mm', 0)}
 ${num('lb-start', '시작 칸', 1, '1', '1')}
-</div>
+</div></details>
 <div class="row"><button class="btn" id="lb-go" type="button">라벨 PDF 만들기</button></div>
 </div>`,
-      body: `<h2>순서</h2>
+      body: `<h2>같은 글자로 채우기</h2>
+<p>아이 이름표, 반찬통 이름, 제품 스티커, 「취급 주의」처럼 똑같은 라벨이 여러 장 필요할 때 씁니다. 글자를 적고 라벨지를 고르면 한 장이 모두 찹니다. 긴 글은 칸에 맞춰 저절로 작아집니다.</p>
+<h2>라벨지 고르기</h2>
+<p>포장에 적힌 칸 수와 <b>한 칸의 크기</b>가 같은 것을 고르세요. 여백은 칸들이 종이 한가운데 있다고 보고 계산했습니다. 처음에는 일반 A4에 찍어 라벨지와 겹쳐 보고, 어긋나면 「치수 맞추기」에서 고칩니다. 같은 칸 수라도 크기가 다르면 「직접 치수 넣기」를 고르세요.</p>
+<h2>명단으로 주소 라벨 만들기</h2>
 <ol>
 <li>「엑셀 파일 선택」으로 명단을 넣거나, 엑셀에서 제목 줄부터 복사해 「붙여넣기」 칸에 붙여 넣으세요.</li>
 <li>「1줄」~「4줄」에 찍을 칸을 고르세요. 제목 줄에 주소·우편번호·이름이 있으면 미리 골라 둡니다. 이름 줄 옆 칸에는 「귀하」가 들어가 있으며, 지우거나 「님」으로 바꿔도 됩니다.</li>
-<li>가지고 있는 라벨지의 칸 수, 줄 수, 여백, 칸 크기, 간격을 재어 mm로 넣으세요. 왼쪽 그림에 한 쪽이 그대로 그려집니다.</li>
+<li>「라벨지」를 고릅니다. 맞는 것이 없으면 칸 수, 여백, 칸 크기, 간격을 재어 mm로 넣으세요. 그림에 한 쪽이 그대로 그려집니다.</li>
 <li>쓰다 남은 라벨지면 「시작 칸」에 첫 빈칸 번호를 넣으세요. 왼쪽 위가 1번이고 오른쪽으로 셉니다.</li>
 <li>「라벨 PDF 만들기」를 누르면 「라벨.pdf」로 저장됩니다.</li>
 </ol>
@@ -249,7 +259,7 @@ ${num('lb-start', '시작 칸', 1, '1', '1')}
 <tr><td>칸 가로 / 칸 세로</td><td>라벨 한 칸의 폭과 높이</td><td>99.1mm × 33.9mm</td></tr>
 <tr><td>가로 간격 / 세로 간격</td><td>옆 칸, 아래 칸과 떨어진 거리</td><td>2.5mm / 0mm</td></tr>
 </table></div>
-<p>처음 값은 A4 한 장에 16칸이 들어가는 배치를 예로 넣은 것입니다. 특정 회사 제품과 맞는지 확인한 값이 아니므로 가지고 있는 라벨지를 재어 고치세요. 라벨지 포장에 치수표가 있으면 그 값을 넣습니다.</p>
+<p>라벨지 포장에 치수표가 있으면 그 값을 넣습니다.</p>
 <h2>인쇄할 때</h2>
 <p>PDF를 열어 인쇄 창에서 크기를 「실제 크기(100%)」로 고르세요. 「용지에 맞춤」이 켜져 있으면 전체가 조금 줄어 아래쪽 칸으로 갈수록 글자가 칸에서 벗어납니다. 처음에는 일반 A4 용지에 한 장 찍어 라벨지와 겹쳐 불빛에 비춰 보고 위치를 확인한 뒤 라벨지에 찍으세요. 「칸 테두리 그리기」를 켜면 시험 인쇄에서 칸 위치를 보기 쉽습니다.</p>
 <h2>글자 크기</h2>
@@ -258,7 +268,8 @@ ${num('lb-start', '시작 칸', 1, '1', '1')}
 <p>동창회 소식지, 관공서 안내문, 쇼핑몰 사은품 발송처럼 봉투 수십·수백 통에 주소를 붙일 때 씁니다. 명단은 한 사람이 한 줄인 엑셀이면 됩니다. 지역별로 나눠 보내려면 <a href="/excel-split/">엑셀 나누기·중복 지우기</a>로 먼저 나누세요. 한 번에 5,000명까지 만듭니다.</p>`,
       faq: [
         ['글자가 칸 아래로 조금씩 밀립니다', '인쇄 배율이 100%가 아니거나 위 여백·칸 세로 값이 실제와 다른 경우입니다. 시험 인쇄한 종이를 라벨지에 대 보고 어긋난 만큼 mm 값을 고치세요.'],
-        ['라벨지 제품 번호로 고를 수 있나요?', '제품 번호 목록은 넣지 않았습니다. 포장의 치수표나 자로 잰 값을 넣으세요.'],
+        ['라벨지 제품 번호로 고를 수 있나요?', '칸 수와 한 칸의 크기로 고릅니다. 제품 번호는 회사마다 달라 넣지 않았습니다. 포장에 적힌 크기를 보세요.'],
+        ['칸에 그림도 넣을 수 있나요?', '글자만 넣습니다. 그림이 있는 이름표나 명함은 <a href="/namecard/">명함·명찰 만들기</a>를 쓰세요.'],
       ],
     },
   ];
