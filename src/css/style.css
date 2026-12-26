@@ -1115,3 +1115,6 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .doc .pf,.pf{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pf li{margin:0;text-align:center;font-size:15px}.pf svg{display:block;width:100%;max-width:130px;margin:0 auto 6px}.pf b{display:block}.pf .ok{color:#1f6b45}.pf .no{color:#b3261e}@media(max-width:560px){.doc .pf,.pf{grid-template-columns:repeat(2,1fr)}}
 /* PPT 템플릿 미리보기 */
 .pt-view{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.pt-view figure{margin:0}.pt-view canvas{display:block;width:100%;border:1px solid var(--line-2)}.pt-view figcaption{font-size:14px;margin-top:4px}@media(max-width:700px){.pt-view{grid-template-columns:repeat(2,1fr);gap:10px}}
+/* 묶음으로 가기 */
+.gnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.gnav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--navy);font-weight:700;color:var(--navy);text-decoration:none}.gnav a:hover{background:var(--y-soft)}.gnav span{font-weight:500;font-size:14px}
+.gnav~.index .ix-h{display:none}

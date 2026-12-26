@@ -67,7 +67,8 @@ export const CATS = [
     h1: '서류 양식',
     desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 54가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    tools: ['/form/resume/', '/form/coverletter/', '/form/resignation/', '/form/loan/', '/form/employment/', '/form/career/', '/form/dismissal/', '/form/proxy/', '/form/labor/', '/form/quote/', '/form/statement/', '/form/notice/', '/form/settlement/', '/form/petition/', '/form/incident/', '/form/payslip/', '/form/expense/', '/form/minutes/', '/form/careerdesc/', '/form/consent/', '/form/lodging/', '/form/nopunish/', '/form/fact/', '/form/freelive/', '/form/receipt/', '/form/seal/', '/form/retired/', '/form/report/', '/form/childcare/', '/form/lease/', '/form/sale/', '/form/landuse/', '/form/service/', '/form/order/', '/form/partner/', '/form/carlog/', '/form/transfer/', '/form/bizplan/', '/form/fieldtrip/', '/form/invoice/', '/form/worklog/', '/form/duty/', '/form/approval/', '/form/freehouse/', '/form/gift/', '/form/letter/', '/form/handover/', '/form/privacy/', '/form/pledge/', '/form/vacation/', '/form/delivery/', '/form/interview/', '/form/meal/', '/form/trip/'],
+    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/payslip/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/letter/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/meal/', '/form/trip/']]],
+    get tools() { return this.groups.flatMap((g) => g[2]); },
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
 <tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
@@ -76,8 +77,11 @@ export const CATS = [
 <tr><td>프리랜서 일이 끝났을 때</td><td><a href="/form/dismissal/">해촉증명서</a></td></tr>
 <tr><td>사람을 뽑을 때</td><td><a href="/form/labor/">근로계약서</a>, 월급날에는 <a href="/form/payslip/">급여명세서</a></td></tr>
 <tr><td>돈을 빌려주거나 못 받았을 때</td><td><a href="/form/loan/">차용증</a>, <a href="/form/notice/">내용증명</a></td></tr>
-<tr><td>물건을 팔 때</td><td><a href="/form/quote/">견적서</a>, 넘길 때 <a href="/form/statement/">거래명세서</a></td></tr>
+<tr><td>물건을 사고팔 때</td><td><a href="/form/quote/">견적서</a>, 주문할 때 <a href="/form/order/">발주서</a>, 넘길 때 <a href="/form/statement/">거래명세서</a></td></tr>
+<tr><td>일을 맡기거나 맡을 때</td><td><a href="/form/service/">용역·프리랜서 계약서</a></td></tr>
+<tr><td>가게를 함께 하거나 넘길 때</td><td><a href="/form/partner/">동업계약서</a>, <a href="/form/transfer/">양도양수계약서</a></td></tr>
 <tr><td>집을 빌리거나 빌려줄 때</td><td><a href="/form/lease/">임대차계약서</a>, 돈을 안 받으면 <a href="/form/freehouse/">무상임대차계약서</a></td></tr>
+<tr><td>집이나 땅을 사고팔 때</td><td><a href="/form/sale/">부동산 매매계약서</a></td></tr>
 <tr><td>아이가 학교를 빠지고 여행 갈 때</td><td><a href="/form/fieldtrip/">체험학습 신청서·보고서</a></td></tr>
 <tr><td>회사에서 일을 나누고 남길 때</td><td><a href="/form/duty/">업무분장표</a>, <a href="/form/worklog/">업무일지</a>, 돈을 쓰기 전에는 <a href="/form/approval/">품의서</a></td></tr>
 <tr><td>해외 거래처에 청구할 때</td><td><a href="/form/invoice/">인보이스</a></td></tr>

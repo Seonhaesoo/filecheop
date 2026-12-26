@@ -368,7 +368,7 @@ pages.push({
 
 /* 묶음 안내 쪽 — 도구 목록(형식까지) + 고르는 법 */
 for (const c of CATS) {
-  pages.push({ path: c.path, title: c.title, h1: c.h1, desc: c.desc, lead: c.lead, body: `${toolList(c.tools, { full: true })}\n${c.body}` });
+  pages.push({ path: c.path, title: c.title, h1: c.h1, desc: c.desc, lead: c.lead, body: `${c.groups ? `<nav class="gnav" aria-label="묶음으로 가기">${c.groups.map(([id, n, l]) => `<a href="#g-${id}">${n} <span>${l.length}</span></a>`).join('')}</nav>\n${c.groups.map(([id, n, l]) => `<h2 id="g-${id}">${n}</h2>\n${toolList(l, { full: true })}`).join('\n')}` : toolList(c.tools, { full: true })}\n${c.body}` });
 }
 
 pages.push({
