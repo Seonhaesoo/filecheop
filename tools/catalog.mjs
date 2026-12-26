@@ -65,13 +65,13 @@ export const CATS = [
     blurb: '사직서·이력서·차용증·견적서, 칸 채워 저장',
     title: '서류 양식 무료 모음 (사직서·이력서·차용증·위임장), 한글·워드·PDF',
     h1: '서류 양식',
-    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 54가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
+    desc: '사직서, 이력서, 차용증, 재직증명서, 위임장, 근로계약서, 임대차계약서, 견적서 등 55가지 양식. 칸을 채우면 바로 완성되고 PDF·워드(docx)·한글(hwpx)로 저장합니다. 가입은 없습니다.',
     lead: '칸을 채우면 종이에 바로 보이고, PDF·워드·한글 파일로 저장합니다. 비워 두면 손으로 쓰는 빈 양식이 됩니다.',
-    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/payslip/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/letter/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/meal/', '/form/trip/']]],
+    groups: [['job', '취업·퇴사', ['/form/resume/', '/form/parttime/', '/form/coverletter/', '/form/careerdesc/', '/form/resignation/', '/form/career/', '/form/employment/', '/form/dismissal/', '/form/retired/', '/form/interview/', '/form/handover/']], ['work', '회사 일', ['/form/labor/', '/form/payslip/', '/form/vacation/', '/form/worklog/', '/form/report/', '/form/minutes/', '/form/approval/', '/form/expense/', '/form/duty/', '/form/carlog/', '/form/incident/', '/form/letter/']], ['trade', '거래·돈', ['/form/quote/', '/form/order/', '/form/statement/', '/form/delivery/', '/form/invoice/', '/form/receipt/', '/form/service/', '/form/bizplan/']], ['deal', '계약·부동산', ['/form/loan/', '/form/lease/', '/form/freehouse/', '/form/sale/', '/form/transfer/', '/form/partner/', '/form/landuse/', '/form/gift/']], ['agree', '동의·위임·확인', ['/form/proxy/', '/form/seal/', '/form/consent/', '/form/lodging/', '/form/privacy/', '/form/pledge/', '/form/freelive/', '/form/childcare/', '/form/fact/']], ['law', '다툼·법원', ['/form/notice/', '/form/settlement/', '/form/nopunish/', '/form/petition/']], ['life', '학교·생활', ['/form/fieldtrip/', '/form/meal/', '/form/trip/']]],
     get tools() { return this.groups.flatMap((g) => g[2]); },
     body: `<h2>상황별 양식</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>양식</th></tr>
-<tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
+<tr><td>일자리에 지원할 때</td><td><a href="/form/resume/">이력서</a>, <a href="/form/parttime/">알바 이력서</a>, <a href="/form/coverletter/">자기소개서</a>, <a href="/form/careerdesc/">경력기술서</a></td></tr>
 <tr><td>미성년자가 일하거나 묵을 때</td><td><a href="/form/consent/">알바 동의서</a>, <a href="/form/lodging/">숙박 동의서</a></td></tr>
 <tr><td>회사를 그만둘 때</td><td><a href="/form/resignation/">사직서</a>, 나온 뒤에는 <a href="/form/career/">경력증명서</a></td></tr>
 <tr><td>프리랜서 일이 끝났을 때</td><td><a href="/form/dismissal/">해촉증명서</a></td></tr>
@@ -262,6 +262,7 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/form/parttime/': ['알바 이력서 양식', '요일·시간 · 보건증', '편의점·카페·식당에 내는 한 장'],
   '/form/landuse/': ['토지사용승낙서', '건축허가 · 진입로', '땅 주인에게 받는 사용 승낙'],
   '/form/service/': ['용역·프리랜서 계약서', '범위 · 대금 · 저작권', '외주를 맡기거나 맡을 때'],
   '/form/order/': ['발주서 양식', '합계 자동 계산', '물건을 주문할 때 보내는 서류'],
@@ -337,7 +338,7 @@ export const TOOLS = {
   '/pdf-to-ppt/': ['PDF를 PPT로', 'PDF → pptx', 'PDF 쪽마다 슬라이드 한 장으로'],
   '/doc-compress/': ['한글·PPT 용량 줄이기', 'hwp · pptx · docx · xlsx', '문서 속 사진만 줄여 같은 형식으로'],
   '/form/resignation/': ['사직서 양식', 'PDF · 워드 · 한글', '사유를 골라 넣고 바로 저장'],
-  '/form/resume/': ['이력서 양식', '사진 넣기 · 한 장', '알바·신입용 한 장짜리 이력서'],
+  '/form/resume/': ['이력서 양식', '사진 넣기 · 한 장', '기본·신입용 한 장짜리 이력서'],
   '/form/loan/': ['차용증 양식', '한글 금액 · 이자', '빌린 돈과 갚는 날을 적은 차용증'],
   '/form/employment/': ['재직증명서 양식', 'PDF · 워드 · 한글', '회사가 직원에게 떼어 주는 증명서'],
   '/form/career/': ['경력증명서 양식', '근무 기간 자동 계산', '그만둔 직원의 일한 기간과 맡은 일'],
@@ -449,6 +450,7 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/form/parttime/': '알바이력서 아르바이트 이력서 편의점 카페 지원서 양식 서식',
   '/form/landuse/': '토지사용승낙서 토지 승낙서 건축 도로 땅',
   '/form/service/': '용역계약서 프리랜서 계약서 외주 도급 디자인 개발',
   '/form/order/': '발주서 주문서 구매 발주 양식',
