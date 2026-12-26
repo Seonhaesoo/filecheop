@@ -1002,3 +1002,53 @@ ol.dr-l li::before{content:counter(o) ". ";font-weight:600}
 .cp-stage{position:relative;overflow:hidden;border:1px solid var(--line-2);cursor:crosshair;touch-action:none;user-select:none}
 .cp-stage canvas{display:block;width:100%;height:auto}
 .cp-sel{position:absolute;outline:2px solid var(--y);box-shadow:0 0 0 9999px rgba(20,33,61,.5);pointer-events:none}
+
+/* ===== 돌림판 rl- · 사다리 ld- · 타이머 tm- · 시간표 tt- · 이름 ne- ===== */
+.rl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.rl-side{display:grid;gap:12px}
+.rl-side .row,.rl-side .ta{margin:0}
+.rl-stage{position:relative;background:#fff}
+.rl-stage canvas{display:block;width:100%;height:auto;cursor:pointer}
+.rl-pin{position:absolute;z-index:1;top:-6px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:28px solid var(--red);border-bottom:0}
+.rl-out{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:max-content;max-width:92%;padding:12px 24px;background:var(--y);border:3px solid var(--navy);font-size:30px;font-weight:800;text-align:center;word-break:keep-all;overflow-wrap:anywhere;pointer-events:none}
+.rl-stage:fullscreen{display:grid;place-items:center;width:100%;height:100%}
+.rl-stage:fullscreen canvas{width:min(94vh,94vw)}
+.rl-stage:fullscreen .rl-pin{top:calc(50vh - min(47vh,47vw) - 4px)}
+.rl-stage:fullscreen .rl-out{font-size:8vh}
+@media (max-width:760px){.rl{grid-template-columns:minmax(0,1fr)}}
+.ld-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ld-stage{overflow-x:auto;border:1px solid var(--line-2);background:#fff}
+.ld-stage canvas{display:block;margin:0 auto;cursor:pointer}
+.ld-res{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ld-res:empty{display:none}
+.ld-res li{margin:0;padding:8px 14px;background:var(--y-soft);font-size:16px}
+.tm-stage{padding:28px 12px 24px;text-align:center;background:var(--navy);color:#fff}
+.tm-face{margin:0;font-size:clamp(60px,17vw,150px);font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.tm-sub{margin:8px 0 0;min-height:1.6em;color:#dfe4f0}
+.tm-track{height:10px;margin:14px auto 0;max-width:560px;background:var(--navy-2)}
+.tm-track i{display:block;height:100%;width:0;background:var(--y)}
+.tm-stage:fullscreen{display:grid;align-content:center;width:100%;height:100%}
+.tm-stage:fullscreen .tm-face{font-size:24vw}
+.tm-stage:fullscreen .tm-sub{font-size:3vw}
+.tm-stage.ring{background:var(--y)}
+.tm-stage.ring .tm-face,.tm-stage.ring .tm-sub{color:var(--navy)}
+.tm-laps{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.tt-tbl{overflow-x:auto}
+.tt-tbl table{border-collapse:collapse;width:100%;min-width:520px;table-layout:fixed}
+.tt-tbl td{border:1px solid var(--line-2);padding:0;text-align:center;font-weight:800}
+.tt-tbl tr:first-child td{padding:8px 0;background:var(--navy);color:#fff}
+.tt-tbl input{width:100%;min-width:0;border:0;padding:10px 4px;text-align:center;font-size:16px;background:#fff}
+.tt-tbl input.h{background:var(--soft);font-weight:800}
+.tt-list{display:grid;gap:6px}
+.tt-list > div{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:6px}
+.tt-list input{min-width:0;width:100%}
+.tt-prev{background:var(--soft);padding:10px}
+.tt-prev canvas{display:block;margin:0 auto;width:100%;max-width:760px;height:auto;max-height:900px;object-fit:contain;border:1px solid var(--line-2)}
+.ne-big{margin:14px 0;font-size:clamp(30px,8vw,46px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ne-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ne-pick b{min-width:90px}
+.ne-b{font:inherit;font-weight:600;min-height:40px;padding:6px 12px;border:2px solid var(--navy);background:#fff;color:var(--ink);cursor:pointer}
+.ne-b.on{background:var(--navy);color:#fff}
+.ne-l{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.ne-l li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.ne-l strong{overflow-wrap:anywhere}

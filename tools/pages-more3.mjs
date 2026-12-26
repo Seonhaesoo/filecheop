@@ -347,7 +347,7 @@ ${drop('.zip,application/zip,.egg,.alz', 'zip 선택', 'zip 한 개 · 한글 �
 <div class="tbl"><table><tr><th>탭</th><th>하는 일</th><th>결과</th></tr>
 <tr><td>용량 줄이기</td><td>해상도와 화질을 낮춰 다시 압축. 「소리 빼기」를 켜면 소리 없이 저장</td><td>MP4</td></tr>
 <tr><td>GIF로</td><td>시작 시간부터 최대 20초 구간을 움짤로</td><td>GIF (계속 반복)</td></tr>
-<tr><td>소리만 MP3</td><td>영상의 소리만 꺼냄</td><td>MP3 (160kbps)</td></tr>
+<tr><td>소리만 MP3</td><td>영상의 소리만 꺼냄. 여러 개나 음질 고르기는 <a href="/mp4-to-mp3/">MP4를 MP3로</a></td><td>MP3 (160kbps)</td></tr>
 <tr><td>소리·회전</td><td>소리 없애기, 소리 2배·3배, 90°·180° 회전, 좌우 반전 중 하나</td><td>MP4</td></tr>
 </table></div>
 <h2>용량 줄이기 설정</h2>

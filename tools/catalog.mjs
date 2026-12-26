@@ -127,7 +127,7 @@ export const CATS = [
     tools: ['/video/', '/video-trim/', '/video-merge/', '/video-speed/', '/video-vertical/', '/video-logo/', '/video-music/', '/video-blur/', '/video-frame/', '/slideshow/', '/subtitle/', '/screen-record/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
-<tr><td>영상이 커서 메신저·메일로 안 보내질 때</td><td><a href="/video/">동영상 용량 줄이기·GIF</a>. 소리만 MP3로 뽑기, 일부를 움짤로 만들기도 여기서</td></tr>
+<tr><td>영상이 커서 메신저·메일로 안 보내질 때</td><td><a href="/video/">동영상 용량 줄이기·GIF</a>. 일부를 움짤로 만들기도 여기서. 소리만 꺼내기는 <a href="/mp4-to-mp3/">MP4를 MP3로</a></td></tr>
 <tr><td>앞뒤 필요 없는 부분 잘라 내기</td><td><a href="/video-trim/">동영상 자르기</a></td></tr>
 <tr><td>나눠 찍은 영상을 하나로 잇기</td><td><a href="/video-merge/">동영상 합치기</a></td></tr>
 <tr><td>빠르게 돌리기, 느리게 보기</td><td><a href="/video-speed/">동영상 속도 바꾸기</a></td></tr>
@@ -148,7 +148,7 @@ export const CATS = [
     h1: '소리·녹음 도구',
     desc: 'MP3 자르기와 변환, 여러 녹음 합치기, 브라우저 녹음기, 잡음 줄이기, 녹음 받아쓰기 도구 모음. 녹음 파일은 기기 안에서만 처리합니다.',
     lead: '음악·녹음 파일 자르기와 합치기, 브라우저 녹음, 받아쓰기 도구입니다.',
-    tools: ['/audio/', '/audio-merge/', '/recorder/', '/denoise/', '/loudness/', '/stt/', '/transcript/'],
+    tools: ['/mp4-to-mp3/', '/audio/', '/audio-merge/', '/recorder/', '/denoise/', '/loudness/', '/stt/', '/transcript/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>녹음에서 필요한 구간만 남기기, 아이폰 벨소리 만들기</td><td><a href="/audio/">음악·녹음 자르기·변환</a></td></tr>
@@ -174,7 +174,7 @@ export const CATS = [
     h1: '글자 도구',
     desc: '자기소개서 글자 수 세기, 수정 전후 글 비교, 끊긴 줄 정리, 사진 속 글자 뽑기(OCR), 글 읽어주기 도구 모음. 글자 수와 바이트 기준의 차이도 설명합니다.',
     lead: '글자 수 세기, 글 비교, 글 정리, 사진 속 글자 뽑기 도구입니다.',
-    tools: ['/count/', '/symbols/', '/diff/', '/text-clean/', '/kakao-chat/', '/ocr/', '/tts/'],
+    tools: ['/count/', '/symbols/', '/name-en/', '/diff/', '/text-clean/', '/kakao-chat/', '/ocr/', '/tts/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>자기소개서·지원서 칸의 글자 수 제한</td><td><a href="/count/">글자 수 세기</a></td></tr>
@@ -210,13 +210,32 @@ export const CATS = [
 <p>CSV 파일에는 글자 저장 방식(인코딩)이 적혀 있지 않습니다. 요즘 사이트는 대부분 UTF-8로 내보내는데, 엑셀은 표시가 없으면 예전 한글 방식으로 읽어 글자가 깨집니다. 엑셀이 알아보는 표시를 붙여 다시 저장하면 정상으로 열립니다.</p>`,
   },
   {
+    id: 'pick', path: '/tools/pick/', name: '추첨·시간표', nav: '추첨·시간',
+    blurb: '추첨기·돌림판·사다리타기·타이머·시간표',
+    title: '추첨기·돌림판·사다리타기·타이머 모음 (모임·수업용)',
+    h1: '추첨·시간표 도구',
+    desc: '당첨자 추첨, 돌림판, 사다리타기, 타이머·스톱워치, 시간표와 생활계획표 만들기 모음. 모임과 수업, 이벤트에서 설치나 가입 없이 씁니다.',
+    lead: '뽑고, 정하고, 시간을 재는 도구입니다. 전체 화면으로 띄워 여럿이 함께 봐도 됩니다.',
+    tools: ['/draw/', '/roulette/', '/ladder/', '/timer/', '/timetable/'],
+    body: `<h2>무엇으로 뽑을까</h2>
+<div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
+<tr><td>수십 명에서 몇만 명 가운데 당첨자를 뽑고 명단을 남길 때</td><td><a href="/draw/">추첨기</a></td></tr>
+<tr><td>점심 메뉴처럼 하나만 고를 때, 다 같이 보며 돌릴 때</td><td><a href="/roulette/">돌림판</a></td></tr>
+<tr><td>사람마다 하나씩 나눠 가질 때, 커피 내기</td><td><a href="/ladder/">사다리타기</a></td></tr>
+<tr><td>발표나 시험 시간을 잴 때</td><td><a href="/timer/">타이머·스톱워치</a></td></tr>
+<tr><td>학기 시간표, 방학 생활계획표</td><td><a href="/timetable/">시간표 만들기</a></td></tr>
+</table></div>
+<h2>공정한가</h2>
+<p>추첨기, 돌림판, 사다리타기는 모두 브라우저의 암호용 난수로 결과를 정합니다. 적은 순서나 누르는 때와 상관없이 확률이 같습니다. 이름과 명단은 서버로 보내지 않습니다.</p>`,
+  },
+  {
     id: 'etc', path: '/tools/etc/', name: '압축·QR·바코드', nav: '압축·QR',
     blurb: 'zip 풀기·파일 이름 바꾸기·QR·바코드',
     title: '압축·QR·바코드 도구 모음 (zip 풀기·파일 이름 바꾸기·QR 만들기)',
     h1: '압축·QR·바코드 도구',
     desc: 'zip 압축 풀기와 만들기, 파일 이름 한꺼번에 바꾸기, QR코드 만들기와 읽기, 바코드 만들기 도구 모음. 설치 없이 브라우저에서 씁니다.',
     lead: '파일 압축과 이름 정리 도구, QR코드·바코드를 만들고 읽는 도구입니다.',
-    tools: ['/zip/', '/egg/', '/rename/', '/qr/', '/qr-read/', '/draw/', '/barcode/'],
+    tools: ['/zip/', '/egg/', '/rename/', '/qr/', '/qr-read/', '/barcode/'],
     body: `<h2>상황별 도구</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
 <tr><td>압축 프로그램 없는 컴퓨터에서 zip 풀기, 여러 파일 묶기</td><td><a href="/zip/">압축 풀기·만들기</a></td></tr>
@@ -234,6 +253,12 @@ export const CATS = [
 
 /* 도구 — 주소: [이름, 형식·특징, 한 줄 설명] */
 export const TOOLS = {
+  '/roulette/': ['돌림판·룰렛', '칸 크기 · 전체 화면', '항목을 적으면 바로 돌리는 판'],
+  '/ladder/': ['사다리타기', '스무 명 · 그림 저장', '이름과 결과를 적어 만드는 사다리'],
+  '/timer/': ['타이머·스톱워치', '뽀모도로 · 큰 시계', '큰 숫자로 보고 소리로 알림'],
+  '/timetable/': ['시간표·생활계획표', 'A4 PDF · 그림', '학교·대학·방학 계획표를 칸에 적어 인쇄'],
+  '/mp4-to-mp3/': ['MP4를 MP3로', 'MP3 · M4A · WAV', '동영상에서 소리만 꺼내기'],
+  '/name-en/': ['한글 이름 영문 변환', '여권 · 카드 · 명단', '한글 이름을 로마자 표기로'],
   '/hwp-word/': ['한글 ↔ 워드 변환', 'hwp → docx · docx → hwpx', '한글을 워드로, 워드를 한글로'],
   '/symbols/': ['특수문자·이모지 복사', '별 · 하트 · 화살표', '눌러서 복사하는 특수문자와 이모지'],
   '/draw/': ['추첨기·제비뽑기', '엑셀 목록 · 번호', '당첨자·번호·순서·조를 무작위로'],
@@ -369,6 +394,12 @@ export const TOOLS = {
 
 /* 첫 화면 검색에서만 쓰는 비슷한 말 — 사람들이 실제로 치는 말 */
 export const KW = {
+  '/roulette/': '돌림판 룰렛 돌리기 원판 점심 메뉴 뽑기 랜덤',
+  '/ladder/': '사다리타기 사다리게임 내기 당번',
+  '/timer/': '타이머 스톱워치 초시계 뽀모도로 시계 알람 공부',
+  '/timetable/': '시간표 생활계획표 주간계획표 스케줄 방학 계획표',
+  '/mp4-to-mp3/': 'mp4 mp3 변환 음원 소리 추출 동영상',
+  '/name-en/': '영어 이름 변환 영문 이름 로마자 여권',
   '/hwp-word/': '한글 워드 변환 hwp docx hwpx doc 워드 한글 변환',
   '/symbols/': '특수문자 특수기호 이모지 이모티콘 별 하트 화살표 체크 당구장 참고표',
   '/draw/': '추첨 추첨기 제비뽑기 당첨자 랜덤 뽑기 번호 뽑기 사다리 룰렛 조 나누기 순서 로또',
