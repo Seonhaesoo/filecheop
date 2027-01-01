@@ -43,6 +43,8 @@ import morePages37 from './pages-more37.mjs';
 import { CATS, TOOLS, KW, POPULAR, NOINDEX } from './catalog.mjs';
 import { GUIDES, GUIDE_INDEX, GUIDE_GROUPS } from './pages-guides.mjs';
 import { dateOf } from './dates.mjs';
+import sitePages from './pages-site.mjs';
+import { SIZE_PAGES } from './pages-size.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src'), DIST = path.join(ROOT, 'dist');
@@ -54,6 +56,7 @@ const SITE = {
   tagline: '제출 전, 파일첩',
   ga: 'G-L6QQLW3Z52', // 구글 애널리틱스 측정 ID(G-XXXX). 비워 두면 통계 코드를 넣지 않는다
   bing: '170CF3A1C37FEB9608FC69B176949846', // 빙 웹마스터 msvalidate.01 확인값
+  adsense: 'pub-9924140539322407', // 구글 애드센스 게시자 번호 — 소유 확인 메타와 ads.txt 에만 쓴다(광고 코드는 아직 없음)
   naver: '46d51c0721dab0256521ec76ef648f2ff8e68cd3', // 네이버 서치어드바이저 'HTML 태그' 확인값(content="…" 안의 값). 비워 두면 넣지 않는다
 };
 const HOST = new URL(SITE.origin).hostname;
@@ -137,7 +140,8 @@ function shell(o) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">${SITE.bing ? `
 <meta name="msvalidate.01" content="${SITE.bing}">` : ''}${SITE.naver ? `
-<meta name="naver-site-verification" content="${SITE.naver}">` : ''}${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
+<meta name="naver-site-verification" content="${SITE.naver}">` : ''}${SITE.adsense ? `
+<meta name="google-adsense-account" content="ca-${SITE.adsense}">` : ''}${o.robots ? `\n<meta name="robots" content="${o.robots}">` : ''}${SITE.ga ? `\n<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga}')</script>` : ''}
 <meta name="theme-color" content="#14213d">
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -162,7 +166,7 @@ ${o.noBanner ? '' : BANNER}
 </main>
 <footer class="foot"><div class="wrap">
 <nav class="foot-c" aria-label="도구 묶음">${CATS.map((c) => `<a href="${c.path}">${c.name}<span>${c.tools.length}</span></a>`).join('')}</nav>
-<p class="links"><a href="/">${SITE.name} 처음</a><a href="/#tools">도구 찾기</a><a href="/guide/">사진 규격·서류 안내</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a></p>
+<p class="links"><a href="/">${SITE.name} 처음</a><a href="/#tools">도구 찾기</a><a href="/guide/">사진 규격·서류 안내</a><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a></p>
 <p>${o.tool ? '제출 전에 결과 파일을 한 번 열어 확인하세요.' : '파일은 이 기기 밖으로 나가지 않습니다.'}</p>
 <p class="foot-d">최근 고침 ${TODAY} · © ${TODAY.slice(0, 4)} ${SITE.name}</p>
 </div></footer>
@@ -196,12 +200,12 @@ ${season()}</section>
 <div class="install" id="install" hidden><div><b>앱으로 설치</b><span>홈 화면에서 엽니다. 한 번 연 도구는 인터넷 없이도 작동합니다.</span></div><button class="btn ghost sm" type="button">설치</button><p class="spec ib-tip" hidden>아이폰: 사파리 아래 공유 버튼 → 「홈 화면에 추가」. 안드로이드: 브라우저 메뉴 → 「홈 화면에 추가」 또는 「앱 설치」.</p></div>
 <h2>자주 막히는 곳</h2>
 <div class="tbl"><table class="guide"><tr><th>상황</th><th>도구</th></tr>
-<tr><td>청약홈·정부24·학교 사이트에 "○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a></td></tr>
+<tr><td>신청 화면에 "○MB 이하만 첨부할 수 있습니다"가 뜰 때</td><td><a href="/compress/">용량 줄이기</a></td></tr>
 <tr><td>입사지원서·원서에 3×4cm 증명사진 파일을 넣을 때</td><td><a href="/photo/">증명사진 규격 맞추기</a></td></tr>
 <tr><td>아이폰 사진(HEIC)을 골랐더니 "지원하지 않는 파일"이 뜰 때</td><td><a href="/heic/">HEIC를 JPG로</a></td></tr>
 <tr><td>한글 파일이나 PPT가 커서 메일에 안 붙을 때</td><td><a href="/doc-compress/">한글·PPT 용량 줄이기</a></td></tr>
 <tr><td>PDF만 있는데 한글이나 엑셀로 고쳐야 할 때</td><td><a href="/pdf-convert/">PDF 변환</a></td></tr>
-<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 63가지</a></td></tr>
+<tr><td>사직서·임대차계약서·위임장을 당장 써야 할 때</td><td><a href="/tools/forms/">서류 양식 ${CAT_BY_PATH['/tools/forms/'].tools.length}가지</a></td></tr>
 <tr><td>한글 프로그램 없이 hwp를 고치거나 워드로 넘겨야 할 때</td><td><a href="/hwp-word/">한글 ↔ 워드 변환</a></td></tr>
 <tr><td>새해 인사를 카톡으로 보낼 때</td><td><a href="/new-year-card/">연하장 만들기</a></td></tr>
 <tr><td>당첨자, 당번, 점심 메뉴를 정할 때</td><td><a href="/draw/">추첨기</a>, <a href="/roulette/">돌림판</a>, <a href="/ladder/">사다리타기</a>, <a href="/pinball/">핀볼 추첨</a></td></tr>
@@ -328,15 +332,25 @@ ${drop('.heic,.heif,image/heic,image/heif', '사진 선택', '여러 장 가능 
 <ul class="results" id="results"></ul>
 <p class="row"><button class="btn ghost" id="all" type="button" hidden>전부 받기 (zip)</button></p>`,
   body: `<h2>HEIC란</h2>
-<p>아이폰이 기본으로 쓰는 사진 형식입니다. JPG보다 용량이 절반쯤 작지만, 윈도우 일부 프로그램과 관공서·쇼핑몰 사이트에서는 열리지 않거나 업로드가 막힙니다.</p>
-<h2>화질과 용량</h2>
-<p>기본값 92%에서는 눈으로 차이를 알기 어렵습니다. 용량이 더 작아야 하면 화질을 낮추거나 <a href="/compress/">용량 줄이기</a>를 쓰세요. 라이브 포토는 대표 사진 한 장만 바뀝니다.</p>
+<p>아이폰이 기본으로 쓰는 사진 형식입니다. 용량을 아끼려고 만든 형식이라 윈도우 일부 프로그램과 관공서·쇼핑몰 사이트에서는 열리지 않거나 업로드가 막힙니다.</p>
+<h2>화질 숫자 고르기</h2>
+<p>3840×2400px, 1.22MB HEIC 한 장을 화질만 바꿔 가며 변환했습니다.</p>
+<div class="tbl"><table><tr><th>JPG 화질</th><th>결과</th><th>맞는 용도</th></tr>
+<tr><td>92% (기본값)</td><td><span class="nw">1.23MB</span></td><td>인화, 보관, 용량 제한이 넉넉한 곳</td></tr>
+<tr><td>80%</td><td>681KB</td><td>메일, 게시판, 쇼핑몰 후기</td></tr>
+<tr><td>60%</td><td>325KB</td><td>작은 화면에서 한 번 보고 말 사진</td></tr></table></div>
+<p>92%로 바꾸면 용량은 거의 줄지 않습니다. JPG가 HEIC보다 자리를 더 쓰는 형식이라 원본보다 커질 때도 있습니다. 200KB나 1MB처럼 정해진 숫자에 맞춰야 하면 HEIC를 <a href="/compress/">용량 줄이기</a>에 바로 넣으세요. 변환과 줄이기를 한 번에 합니다.</p>
+<h2>이름만 바꾸면 안 되는 까닭</h2>
+<p>파일 이름 끝의 .heic를 .jpg로 고쳐도 속은 그대로라 업로드가 막힙니다. 거꾸로 이름은 .jpg인데 속이 HEIC인 사진도 있습니다. 이름이 JPG인데 「지원하지 않는 형식」이라고 나오면 위 칸에 끌어다 넣어 보세요. 속이 HEIC면 바꾸고, 진짜 JPG면 바꿀 필요가 없다고 알려 줍니다.</p>
+<h2>바꾸면 달라지는 것</h2>
+<ul><li>사진 크기(픽셀)는 그대로입니다</li><li>촬영 날짜와 위치 정보는 JPG에 옮겨지지 않습니다. 날짜순으로 정리할 사진은 원본을 지우지 마세요</li><li>라이브 포토는 움직임 없이 대표 사진 한 장만 바뀝니다</li></ul>
 <h2>아이폰 설정으로 해결하기</h2>
 <div class="tbl"><table><tr><th>하려는 일</th><th>설정 위치</th><th>고를 값</th></tr>
 <tr><td>앞으로 JPG로 찍기</td><td>설정 → 카메라 → 포맷</td><td>높은 호환성</td></tr>
 <tr><td>컴퓨터로 옮길 때 JPG로 넘기기</td><td>설정 → 사진 → Mac 또는 PC로 전송</td><td>자동</td></tr>
 </table></div>
-<p>이미 찍은 사진은 HEIC로 남으므로 이 도구로 바꾸세요.</p>`,
+<p>이미 찍은 사진은 HEIC로 남으므로 이 도구로 바꾸세요. 증명사진으로 낼 사진이라면 바꾸지 않고 <a href="/photo/">증명사진 규격 맞추기</a>에 바로 넣어도 JPG로 저장됩니다.</p>
+<p class="spec">잰 날 2027년 1월 2일, 윈도우 11 컴퓨터의 엣지. 시험한 HEIC는 윈도우 배경 그림을 윈도우에서 HEIC로 저장한 것입니다. 아이폰으로 찍은 사진은 장면에 따라 용량이 다릅니다.</p>`,
 });
 
 pages.push({
@@ -358,12 +372,12 @@ pages.push({
 </div>
 <div class="row"><button class="btn" id="make" type="button" disabled>PDF 만들기</button><span class="spec" id="count"></span></div>`,
   body: `<h2>화질 선택</h2>
-<div class="tbl"><table><tr><th>화질</th><th>긴 쪽 크기</th><th>맞는 용도</th></tr>
-<tr><td>높게</td><td>2400px</td><td>인쇄할 서류, 작은 글씨가 많은 서류</td></tr>
-<tr><td>보통</td><td>1600px</td><td>대부분의 온라인 제출, 메일 첨부</td></tr>
-<tr><td>낮게</td><td>1100px</td><td>용량 제한이 작은 곳</td></tr>
-</table></div>
-<p>만든 PDF가 제한보다 크면 <a href="/compress/">용량 줄이기</a>에 한 번 더 넣으세요.</p>
+<p>서류 그림 10장(3.69MB)과 사진 10장(9.42MB)을 세 가지로 묶어 봤습니다. 모두 A4, 여백 「좁게」입니다.</p>
+<div class="tbl"><table><tr><th>화질</th><th>긴 쪽 크기</th><th>서류 10장</th><th>사진 10장</th><th>맞는 용도</th></tr>
+<tr><td>높게</td><td><span class="nw">2400px</span></td><td><span class="nw">2.26MB</span></td><td><span class="nw">2.91MB</span></td><td>인쇄할 서류, 작은 글씨가 많은 서류</td></tr>
+<tr><td>보통</td><td><span class="nw">1600px</span></td><td><span class="nw">1.09MB</span></td><td><span class="nw">973KB</span></td><td>대부분의 온라인 제출, 메일 첨부</td></tr>
+<tr><td>낮게</td><td><span class="nw">1100px</span></td><td><span class="nw">585KB</span></td><td><span class="nw">408KB</span></td><td>용량 제한이 작은 곳</td></tr></table></div>
+<p>5MB나 10MB까지 받는 곳이면 「높게」로 만드세요. 열 장쯤은 줄이지 않아도 들어갑니다. 만든 PDF가 제한보다 클 때만 화질을 한 칸 낮춰 다시 만드세요. 만든 PDF를 <a href="/compress/">용량 줄이기</a>에 또 넣으면 사진을 두 번 압축해 글씨가 더 흐려집니다.</p>
 <h2>서류 사진 찍는 법</h2>
 <ul>
 <li>서류를 어두운 책상 위에 놓으면 종이 경계가 또렷합니다.</li>
@@ -371,7 +385,13 @@ pages.push({
 <li>조명 바로 아래는 그림자가 지므로 피하세요.</li>
 </ul>
 <h2>장수와 방향</h2>
-<p>장수 제한은 없지만 휴대폰에서는 50장을 넘으면 나눠서 만드세요. 「A4에 맞춤」에서 가로 사진은 가로 방향 A4 쪽에 들어갑니다. 방향이 틀리면 회전 버튼으로 돌리세요.</p>`,
+<p>장수 제한은 없지만 휴대폰에서는 50장을 넘으면 나눠서 만드세요. 「A4에 맞춤」에서 가로 사진은 가로 방향 A4 쪽에 들어갑니다. 방향이 틀리면 회전 버튼으로 돌리세요.</p>
+<h2>용지 고르기</h2>
+<ul><li><b>A4에 맞춤</b>: 신분증 사본, 통장 사본, 계약서처럼 인쇄해서 볼 서류</li><li><b>사진 크기대로</b>: 캡처 화면이나 긴 영수증처럼 흰 여백이 없어야 할 때</li></ul>
+<h2>제출 전에 볼 것</h2>
+<ul><li>서류 네 귀퉁이가 다 나왔는지, 손가락이나 그림자가 글씨를 가리지 않았는지</li><li>쪽 순서. 이름순으로 들어가지 않았으면 목록의 위아래 단추로 옮깁니다</li><li>사진으로 만든 PDF는 글자를 복사하거나 검색할 수 없습니다. 글자가 필요하면 <a href="/ocr/">글자 읽기</a>를 쓰세요</li></ul>
+<p>종이가 비뚤게 찍혔거나 바닥이 함께 나왔다면 <a href="/scan/">문서 스캔</a>이 맞습니다. 귀퉁이를 맞춰 펴고 바탕을 희게 만듭니다. 이미 PDF인 서류와 묶을 때는 <a href="/pdf-merge/">PDF 합치기</a>를 쓰세요.</p>
+<p class="spec">잰 날 2027년 1월 2일, 윈도우 11 컴퓨터의 엣지. 서류는 이 사이트 양식을 300dpi 그림으로 바꾼 것, 사진은 윈도우에 들어 있는 배경 그림입니다.</p>`,
 });
 
 /* 묶음 안내 쪽 — 도구 목록(형식까지) + 고르는 법 */
@@ -379,49 +399,8 @@ for (const c of CATS) {
   pages.push({ path: c.path, title: c.title, h1: c.h1, desc: c.desc, lead: c.lead, body: `${c.groups ? `<nav class="gnav" aria-label="묶음으로 가기">${c.groups.map(([id, n, l]) => `<a href="#g-${id}">${n} <span>${l.length}</span></a>`).join('')}</nav>\n${c.groups.map(([id, n, l]) => `<h2 id="g-${id}">${n}</h2>\n${toolList(l, { full: true })}`).join('\n')}` : toolList(c.tools, { full: true })}\n${c.body}` });
 }
 
-pages.push({
-  path: '/about/',
-  title: `${SITE.name} 소개`,
-  h1: `${SITE.name} 소개`,
-  desc: `${SITE.name}은 제출용 파일의 용량·규격·형식을 맞추는 무료 도구 모음입니다. 변환은 브라우저 안에서 하고 파일을 서버로 보내지 않습니다.`,
-  lead: `${SITE.tagline}. 관공서·학교·회사에 파일을 낼 때 막히는 문제를 푸는 도구를 모았습니다.`,
-  noBanner: true,
-  body: `<h2>운영</h2>
-<div class="tbl"><table><tr><th>이름</th><td>${SITE.name} (개인이 운영하는 사이트)</td></tr>
-<tr><th>문의</th><td><a href="mailto:${EMAIL}">${EMAIL}</a></td></tr>
-<tr><th>도구</th><td>${Object.keys(TOOLS).length}개, 무료, 가입 없음</td></tr></table></div>
-<p>도구 오류, 안 되는 파일, 필요한 기능을 메일로 보내 주세요. 받은 파일을 다시 보내 달라고 하지 않습니다.</p>
-<h2 id="check">직접 확인하는 법</h2>
-<p>파일이 서버로 가지 않는다는 것은 직접 확인할 수 있습니다.</p>
-<ol>
-<li>도구 페이지를 엽니다. 처음 한 번은 도구 코드를 받아야 하니 인터넷이 연결된 상태여야 합니다.</li>
-<li>휴대폰은 비행기 모드를 켜고, 컴퓨터는 와이파이·랜선을 끊습니다.</li>
-<li>파일을 넣고 결과를 받아 봅니다. 인터넷 없이도 결과가 나오면 처리가 이 기기 안에서 일어난 것입니다.</li>
-</ol>
-<p>AI 배경 지우기·받아쓰기·글자 읽기처럼 모델을 쓰는 도구는 처음 한 번 모델 파일을 받습니다. 받은 뒤에는 같은 방법으로 확인할 수 있습니다. 컴퓨터라면 브라우저 개발자 도구(F12)의 「네트워크」 탭에서 파일을 넣는 동안 바깥으로 나가는 요청이 없는 것도 볼 수 있습니다.</p>
-<h2>만드는 방식</h2>
-<p>PDF는 pdf-lib·pdf.js, 동영상·소리는 ffmpeg.wasm, 글자 읽기는 tesseract.js, 받아쓰기·배경 지우기는 transformers.js로 처리합니다. 모두 브라우저에서 돌아가는 공개 라이브러리입니다.</p>
-<p><a href="/privacy/">개인정보처리방침</a> · <a href="/guide/">사진 규격·서류 안내</a></p>`,
-});
-
-pages.push({
-  path: '/privacy/',
-  title: '개인정보처리방침',
-  h1: '개인정보처리방침',
-  desc: `${SITE.name}의 개인정보처리방침입니다. 파일은 수집하지 않으며, 방문 통계와 광고 쿠키에 대해 설명합니다.`,
-  noBanner: true,
-  body: `<h2>파일</h2>
-<p>넣은 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ${SITE.name}은 파일과 파일 이름을 받거나 저장하지 않습니다.</p>
-<h2>사용 통계</h2>
-<p>도구를 고치는 데 쓰려고 다음 정보만 모을 수 있습니다: 연 도구, 넣은 파일의 확장자와 크기 구간(예: 1MB~10MB), 결과를 받았는지, 오류 문구(파일 이름은 지움). 파일 내용과 이름, 개인을 알아볼 수 있는 정보는 보내지 않습니다. 통계는 구글 애널리틱스로 모으며 이때 쿠키가 쓰일 수 있습니다. 쿠키는 브라우저 설정에서 끌 수 있습니다.</p>
-<h2>브라우저에 남는 것</h2>
-<p>최근 쓴 도구 목록(이 기기에만 저장)과, 「이어서」 기능으로 다음 도구에 넘기는 결과 파일(이 기기에 10분 동안만 보관)이 있습니다.</p>
-<h2>광고</h2>
-<p>페이지에 쿠팡 파트너스 등 제휴 광고가 나옵니다. 광고를 거쳐 구매하면 ${SITE.name}이 일정액의 수수료를 받습니다. 광고 제공자는 자체 쿠키를 쓸 수 있습니다.</p>
-<h2>문의</h2>
-<p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-<p>시행일: 2026-11-28</p>`,
-});
+/* 소개·문의·이용약관·개인정보처리방침 */
+pages.push(...sitePages({ SITE, EMAIL, toolCount: Object.keys(TOOLS).length, formCount: CAT_BY_PATH['/tools/forms/'].tools.length }));
 
 pages.push({
   path: '/404.html',
@@ -444,40 +423,8 @@ GUIDES.forEach((g) => {
 /* 목표 용량 쪽 — 용량 줄이기 도구를 그 숫자로 맞춰 둔다(compress.js 가 body data-kb 를 읽는다) */
 {
   const base = pages.find((p) => p.path === '/compress/');
-  const T = [
-    { kb: 200, path: '/compress/200kb/', title: '사진 200KB 이하로 줄이기 (원서·지원서 증명사진)', h1: '사진 200KB 이하로 줄이기',
-      desc: '증명사진·원서 사진을 200KB 아래로 줄입니다. 화질을 먼저 낮추고 모자라면 크기를 줄여 JPG로 저장합니다.',
-      lead: '사진을 넣으면 200KB 아래로 맞춥니다. 다른 숫자가 필요하면 위에서 고르세요.',
-      body: `<h2>200KB 사진이 되는 과정</h2>
-<p>휴대폰 사진은 보통 2~5MB입니다. 먼저 JPG 화질을 낮춰 보고, 그래도 크면 가로세로를 줄입니다. 증명사진 크기(가로 수백 px)라면 화질을 거의 잃지 않고 200KB 아래로 들어갑니다.</p>
-<h2>규격도 맞춰야 할 때</h2>
-<p>원서 사진 칸은 용량과 함께 픽셀 크기나 비율(3×4, 3.5×4.5)을 보는 곳이 많습니다. 먼저 <a href="/photo/">증명사진 규격 맞추기</a>에서 크기를 맞춘 뒤 여기서 용량을 줄이세요. 여권은 <a href="/guide/passport-photo/">여권 사진 규격</a>을 보세요.</p>
-<h2>PNG·HEIC 사진</h2>
-<p>PNG와 아이폰 HEIC 사진도 넣을 수 있고, 결과는 JPG로 나옵니다. JPG만 받는 원서 칸에 그대로 올릴 수 있습니다.</p>` },
-    { kb: 1024, path: '/compress/1mb/', title: '1MB 이하로 줄이기 (이력서 사진·첨부 서류)', h1: '1MB 이하로 줄이기',
-      desc: '사진과 PDF를 1MB 아래로 줄입니다. 잡코리아 증명사진(1MB 이내)처럼 1MB 제한이 있는 곳에 맞춥니다.',
-      lead: '파일을 넣으면 1MB 아래로 맞춥니다. 여러 개도 됩니다.',
-      body: `<h2>1MB 제한이 있는 곳</h2>
-<p>잡코리아 증명사진 도구는 1MB 이내 사진을 받습니다(<a href="/guide/jobkorea/">잡코리아 규격</a>). 휴대폰 사진 한 장이나 몇 쪽짜리 스캔 PDF는 대부분 1MB 아래로 들어갑니다.</p>
-<h2>PDF를 1MB로</h2>
-<p>스캔 PDF는 「자동」으로 두면 됩니다. 글자 복사가 필요한 문서는 「글자 유지」를 고르세요. 글자 유지로 1MB가 안 되면 <a href="/pdf-split/">PDF 나누기</a>로 나누거나 필요 없는 쪽을 <a href="/pdf-edit/">PDF 페이지 편집</a>에서 빼세요.</p>` },
-    { kb: 5120, path: '/compress/5mb/', title: '5MB 이하로 줄이기 (입사지원 첨부·포트폴리오 PDF)', h1: '5MB 이하로 줄이기',
-      desc: 'PDF와 사진을 5MB 아래로 줄입니다. 잡코리아 첨부파일(개별 5MB 이내)처럼 5MB 제한이 있는 곳에 맞춥니다.',
-      lead: '파일을 넣으면 5MB 아래로 맞춥니다.',
-      body: `<h2>5MB 제한이 있는 곳</h2>
-<p>잡코리아 이력서 첨부파일은 개별 5MB 이내입니다(<a href="/guide/jobkorea/">잡코리아 규격</a>). 사진이 많은 포트폴리오 PDF가 자주 걸립니다.</p>
-<h2>포트폴리오 PDF</h2>
-<p>작품 사진이 중요하면 「글자 유지」로 사진만 다시 압축하세요. 쪽을 그림으로 바꾸는 「최대로 줄이기」는 용량은 가장 작지만 글자 복사가 안 됩니다. 그래도 5MB가 넘으면 <a href="/pdf-split/">PDF 나누기</a>에서 「5MB씩」으로 나누세요.</p>` },
-    { kb: 10240, path: '/compress/10mb/', title: '10MB 이하로 줄이기 (사람인 파일 이력서·메일 첨부)', h1: '10MB 이하로 줄이기',
-      desc: 'PDF와 사진을 10MB 아래로 줄입니다. 사람인 파일 이력서(파일당 10MB 이하)처럼 10MB 제한이 있는 곳에 맞춥니다.',
-      lead: '파일을 넣으면 10MB 아래로 맞춥니다.',
-      body: `<h2>10MB 제한이 있는 곳</h2>
-<p>사람인 파일 이력서는 파일당 10MB 이하이고 문서는 PDF만 받습니다(<a href="/guide/saramin/">사람인 규격</a>).</p>
-<h2>큰 PDF를 줄이는 순서</h2>
-<ol><li>「글자 유지」로 먼저 줄여 봅니다. 글자와 검색이 그대로 남습니다.</li><li>안 되면 「자동」으로 바꿉니다. 목표에 못 미치는 쪽은 그림으로 바뀝니다.</li><li>그래도 크면 <a href="/pdf-split/">PDF 나누기</a>로 10MB씩 나눕니다.</li></ol>` },
-  ];
   const at = pages.findIndex((p) => p.path === '/compress/') + 1;
-  pages.splice(at, 0, ...T.map((t) => ({
+  pages.splice(at, 0, ...SIZE_PAGES.map((t) => ({
     ...base, path: t.path, title: t.title, h1: t.h1, desc: t.desc, lead: t.lead, body: t.body, faq: null, bodyAttr: ` data-kb="${t.kb}"`,
     tool: base.tool.replace(/class="chip on" data-kb="1024"/, 'class="chip" data-kb="1024"').replace(`class="chip" data-kb="${t.kb}"`, `class="chip on" data-kb="${t.kb}"`).replace('<b id="cur">1.00 MB</b>', `<b id="cur">${t.kb >= 1024 ? (t.kb / 1024).toFixed(2) + ' MB' : t.kb + ' KB'}</b>`),
   })));
@@ -539,6 +486,7 @@ ${items.map(({ g, d }) => `<item><title>${esc(g.title)}</title><link>${SITE.orig
 </rss>
 `);
 }
+if (SITE.adsense) fs.writeFileSync(path.join(DIST, 'ads.txt'), `google.com, ${SITE.adsense}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n\n#DaumWebMasterTool:7bb19cba2f96747b0db1ea0ee32b9acaea1cb71b717b61ecbf1e1a472847025f:XWSu46agU1ZL7AzpmFyrow==\n`);
 if (new URL(SITE.origin).hostname) fs.writeFileSync(path.join(DIST, 'CNAME'), new URL(SITE.origin).hostname + '\n');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');

@@ -257,6 +257,13 @@ export const CATS = [
 <tr><td>컴퓨터 화면에 뜬 QR을 휴대폰 없이 확인</td><td><a href="/qr-read/">QR·바코드 읽기</a></td></tr>
 <tr><td>재고·상품에 붙일 바코드</td><td><a href="/barcode/">바코드 만들기</a></td></tr>
 </table></div>
+<h2>zip으로 묶으면 작아지나</h2>
+<p>파일 종류에 따라 다릅니다. 직접 묶어 봤습니다.</p>
+<div class="tbl"><table><tr><th>넣은 것</th><th>원래</th><th>zip</th></tr>
+<tr><td>JPG 사진 10장</td><td>9.42MB</td><td>9.08MB (4% 감소)</td></tr>
+<tr><td>사진이 든 PDF</td><td>11.6MB</td><td>11.2MB (3% 감소)</td></tr>
+<tr><td>글만 든 텍스트 파일</td><td>79KB</td><td>23KB (71% 감소)</td></tr></table></div>
+<p>사진과 PDF는 이미 압축된 파일이라 zip은 묶는 데만 쓸모가 있습니다. 용량이 문제라면 <a href="/compress/">PDF·사진 용량 줄이기</a>나 <a href="/doc-compress/">한글·PPT 용량 줄이기</a>를 먼저 하고 묶으세요.</p>
 <h2>zip 안의 한글 파일 이름이 깨질 때</h2>
 <p>윈도우에서 만든 zip을 맥이나 휴대폰에서 풀면 한글 이름이 깨지는 일이 많습니다. <a href="/zip/">압축 풀기·만들기</a>는 한글 이름을 알아보고 풉니다.</p>
 <h2>만료되지 않는 QR</h2>

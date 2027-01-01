@@ -130,6 +130,10 @@ main.wrap{padding-bottom:8px}
 .doc table.guide th:first-child,.doc table.guide td:first-child{width:56%;padding-right:20px}
 .doc table.guide td + td{font-weight:700}
 .doc .src{font-size:13px;color:var(--sub)}
+.nw{white-space:nowrap}
+.doc .fig{margin:16px 0}
+.doc .fig img{display:block;max-width:100%;height:auto}
+.doc .fig figcaption{margin-top:8px;font-size:14px;color:var(--sub)}
 
 /* 문답 — 늘 펼쳐 둔 줄 목록 */
 .faq{margin-top:40px}
