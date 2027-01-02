@@ -390,7 +390,7 @@ ${src([['국민콜110: TOPIK 사진 규격', 'https://110.go.kr/data/counselView
 <h2>안 올라갈 때</h2>
 <ul>
 <li>BMP나 PNG 파일의 이름만 .jpg로 바꾸면 오류가 납니다. FAQ에도 같은 사례가 있습니다. <a href="/convert/">이미지 형식 바꾸기</a>로 실제 JPG로 다시 저장하세요.</li>
-<li>3×4cm로 맞추려면 <a href="/photo/#resume">증명사진 규격 맞추기</a>에서 「반명함(이력서·원서) 3×4cm」(354×472px)를 고르세요.</li>
+<li>3×4cm로 맞추려면 <a href="/photo/#toeic">증명사진 규격 맞추기</a>에서 「토익 접수 3×4cm」(354×472px)를 고르세요. 머리 길이가 3.2~3.6cm라 사진 높이의 80~90%를 얼굴이 차지합니다. 「반명함」 안내선에 맞추면 얼굴이 이보다 작게 나옵니다.</li>
 <li>아이폰 사진(HEIC)은 <a href="/heic/">HEIC를 JPG로</a> 바꾸세요.</li>
 <li>휴대폰 원본이 6MB를 넘으면 <a href="/compress/">용량 줄이기</a>에서 「1MB」로 줄이세요.</li>
 </ul>
@@ -400,7 +400,7 @@ ${src([['국민콜110: TOPIK 사진 규격', 'https://110.go.kr/data/counselView
 <li>신분증 사진의 주민등록번호 뒷자리는 가리거나 지워서 보내야 합니다. <a href="/redact/">개인정보 가리기</a>로 칠하세요.</li>
 <li>휴대폰으로 찍은 신분증이 비뚤면 <a href="/scan/">서류 사진을 스캔처럼</a> 도구로 반듯하게 편 뒤 가리세요.</li>
 </ul>
-${src([['YBM 한국TOEIC위원회 고객센터 FAQ(어학시험 사진)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=28'], ['YBM 고객센터 FAQ(TOEIC 사진 변경)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=22']])}`,
+${src([['YBM 한국TOEIC위원회 고객센터 FAQ(어학시험 사진)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=28'], ['YBM 고객센터 FAQ(TOEIC 사진 변경)', 'https://www.toeic.co.kr/customer/csFaq.php?currentPage=22']], '2027년 1월 2일')}`,
   },
   {
     path: '/guide/qnet-photo/',
